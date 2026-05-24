@@ -30,5 +30,25 @@
   <link rel="preload" as="font" href="{{ font_heading | font_url }}" type="font/woff2" crossorigin>
 {%- endif -%}
 
-{%- if font_heading -%}{{ font_heading | font_face: font_display: 'swap' }}{%- endif -%}
-{%- if font_body -%}{{ font_body | font_face: font_display: 'swap' }}{%- endif -%}
+{%- style -%}
+  {%- if font_heading -%}
+    @font-face {
+      font-family: {{ font_heading.family }};
+      font-weight: {{ font_heading.weight }};
+      font-style: {{ font_heading.style }};
+      font-display: swap;
+      src: url('{{ font_heading | font_url: format: 'woff2' }}') format('woff2'),
+           url('{{ font_heading | font_url: format: 'woff' }}') format('woff');
+    }
+  {%- endif -%}
+  {%- if font_body and font_body.family != font_heading.family -%}
+    @font-face {
+      font-family: {{ font_body.family }};
+      font-weight: {{ font_body.weight }};
+      font-style: {{ font_body.style }};
+      font-display: swap;
+      src: url('{{ font_body | font_url: format: 'woff2' }}') format('woff2'),
+           url('{{ font_body | font_url: format: 'woff' }}') format('woff');
+    }
+  {%- endif -%}
+{%- endstyle -%}

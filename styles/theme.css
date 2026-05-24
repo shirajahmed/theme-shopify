@@ -4,11 +4,9 @@
  * Architecture: Tailwind utilities + custom design system layers.
  * Layer order matters: base → tokens → components → utilities
  * Why layers: prevents specificity wars and enables predictable overrides.
+ *
+ * NOTE: @import must come before @tailwind directives for postcss-import to work.
  */
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 /* Design system layers */
 @import url('./base/reset.css');
 @import url('./base/typography.css');
@@ -21,5 +19,11 @@
 @import url('./components/cards.css');
 @import url('./components/badges.css');
 @import url('./components/skeleton.css');
+@import url('./components/header.css');
+@import url('./components/footer.css');
 @import url('./utilities/layout.css');
 @import url('./utilities/sr-only.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

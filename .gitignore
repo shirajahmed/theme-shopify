@@ -1,10 +1,7 @@
 node_modules/
 .env
 .shopify/
-assets/theme.css
-assets/theme.css.map
-assets/*.js
-assets/*.js.map
+assets/*.map
 *.log
 .DS_Store
 Thumbs.db
