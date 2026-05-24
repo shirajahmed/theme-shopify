@@ -4,9 +4,9 @@
   "description": "Premium production-grade Shopify theme targeting Shopify Theme Store",
   "private": true,
   "scripts": {
-    "dev": "shopify theme dev --store=$SHOPIFY_STORE",
-    "push": "shopify theme push --store=$SHOPIFY_STORE",
-    "pull": "shopify theme pull --store=$SHOPIFY_STORE",
+    "dev": "shopify theme dev --store=mydemoplus1.myshopify.com",
+    "push": "shopify theme push --store=mydemoplus1.myshopify.com",
+    "pull": "shopify theme pull --store=mydemoplus1.myshopify.com",
     "check": "shopify theme check",
     "build:css": "npx tailwindcss -i ./styles/theme.css -o ./assets/theme.css --minify",
     "build:css:watch": "npx tailwindcss -i ./styles/theme.css -o ./assets/theme.css --watch",

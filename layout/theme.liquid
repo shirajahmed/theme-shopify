@@ -25,15 +25,7 @@
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endif -%}
 
-    {%- comment -%}
-      Critical CSS: inlined to eliminate render-blocking.
-      Only base tokens and above-the-fold styles belong here.
-      Full stylesheet loads async below.
-    {%- endcomment -%}
-    <style>
-      /* TODO: Inline critical CSS here during build step */
-      {{ 'theme.css' | asset_url | stylesheet_tag }}
-    </style>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
 
     {%- comment -%} Design tokens injected from theme settings {%- endcomment -%}
     {%- render 'css-variables' -%}

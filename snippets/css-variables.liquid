@@ -1,10 +1,3 @@
-{%- comment -%}
-  Snippet: css-variables
-  Injects merchant-configured design tokens as CSS custom properties.
-  Rendered in <head> so tokens are available before any CSS renders.
-  Why: CSS vars update instantly in theme editor without page reload.
-{%- endcomment -%}
-
 {%- liquid
   assign font_heading = settings.font_heading
   assign font_body = settings.font_body
@@ -12,33 +5,30 @@
 
 {%- style -%}
   :root {
-    --color-primary: {{ settings.color_primary.red }} {{ settings.color_primary.green }} {{ settings.color_primary.blue }};
-    --color-secondary: {{ settings.color_secondary.red }} {{ settings.color_secondary.green }} {{ settings.color_secondary.blue }};
-    --color-accent: {{ settings.color_accent.red }} {{ settings.color_accent.green }} {{ settings.color_accent.blue }};
-    --color-background: {{ settings.color_background.red }} {{ settings.color_background.green }} {{ settings.color_background.blue }};
-    --color-foreground: {{ settings.color_foreground.red }} {{ settings.color_foreground.green }} {{ settings.color_foreground.blue }};
-    --color-border: {{ settings.color_border.red }} {{ settings.color_border.green }} {{ settings.color_border.blue }};
-    --page-width: {{ settings.page_width }}px;
-    --section-spacing: {{ settings.section_spacing }}px;
-    --section-spacing-sm: {{ settings.section_spacing | divided_by: 2 }}px;
+    --color-primary: {{ settings.color_primary.red | default: 26 }} {{ settings.color_primary.green | default: 26 }} {{ settings.color_primary.blue | default: 26 }};
+    --color-secondary: {{ settings.color_secondary.red | default: 74 }} {{ settings.color_secondary.green | default: 74 }} {{ settings.color_secondary.blue | default: 74 }};
+    --color-accent: {{ settings.color_accent.red | default: 0 }} {{ settings.color_accent.green | default: 102 }} {{ settings.color_accent.blue | default: 204 }};
+    --color-background: {{ settings.color_background.red | default: 255 }} {{ settings.color_background.green | default: 255 }} {{ settings.color_background.blue | default: 255 }};
+    --color-foreground: {{ settings.color_foreground.red | default: 26 }} {{ settings.color_foreground.green | default: 26 }} {{ settings.color_foreground.blue | default: 26 }};
+    --color-border: {{ settings.color_border.red | default: 229 }} {{ settings.color_border.green | default: 229 }} {{ settings.color_border.blue | default: 229 }};
+    --page-width: {{ settings.page_width | default: 1280 }}px;
+    --section-spacing: {{ settings.section_spacing | default: 60 }}px;
+    --section-spacing-sm: {{ settings.section_spacing | default: 60 | divided_by: 2 }}px;
+    {%- if font_heading -%}
     --font-heading-family: {{ font_heading.family }}, {{ font_heading.fallback_families }};
     --font-heading-weight: {{ font_heading.weight }};
+    {%- endif -%}
+    {%- if font_body -%}
     --font-body-family: {{ font_body.family }}, {{ font_body.fallback_families }};
     --font-body-weight: {{ font_body.weight }};
-    --font-body-size: {{ settings.font_body_size }}px;
+    {%- endif -%}
+    --font-body-size: {{ settings.font_body_size | default: 16 }}px;
   }
 {%- endstyle -%}
 
-{%- comment -%} Preload heading font to prevent FOUT (Flash of Unstyled Text) {%- endcomment -%}
-{%- if font_heading.system? == false -%}
-  <link
-    rel="preload"
-    as="font"
-    href="{{ font_heading | font_url }}"
-    type="font/woff2"
-    crossorigin
-  >
+{%- if font_heading and font_heading.system? == false -%}
+  <link rel="preload" as="font" href="{{ font_heading | font_url }}" type="font/woff2" crossorigin>
 {%- endif -%}
 
-{{ font_heading | font_face: font_display: 'swap' }}
-{{ font_body | font_face: font_display: 'swap' }}
+{%- if font_heading -%}{{ font_heading | font_face: font_display: 'swap' }}{%- endif -%}
+{%- if font_body -%}{{ font_body | font_face: font_display: 'swap' }}{%- endif -%}
