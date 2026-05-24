@@ -1,0 +1,36 @@
+{%- comment -%}
+  Snippet: product-badges
+  Renders sale, new, sold-out, and custom metafield badges on product cards.
+{%- endcomment -%}
+
+{%- liquid
+  assign is_sold_out = true
+  if product.available
+    assign is_sold_out = false
+  endif
+
+  assign is_on_sale = false
+  if product.compare_at_price > product.price
+    assign is_on_sale = true
+  endif
+
+  assign is_new = false
+  assign days_old = 'now' | date: '%s' | minus: product.published_at | divided_by: 86400
+  if days_old < 30
+    assign is_new = true
+  endif
+-%}
+
+{%- if is_sold_out or is_on_sale or is_new -%}
+  <div class="product-badges" aria-hidden="true">
+    {%- if is_sold_out -%}
+      <span class="badge badge-sold-out">{{ 'products.product.sold_out' | t }}</span>
+    {%- elsif is_on_sale -%}
+      {%- assign savings = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+      <span class="badge badge-sale">-{{ savings }}%</span>
+    {%- endif -%}
+    {%- if is_new and is_sold_out == false -%}
+      <span class="badge badge-new">{{ 'products.product.new' | t }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}

@@ -1,0 +1,30 @@
+{%- comment -%}
+  Snippet: card-collection
+  Reusable collection card.
+{%- endcomment -%}
+
+<article class="card card--collection">
+  <a href="{{ collection.url }}" class="card__media-link">
+    <div class="card__media" style="aspect-ratio: {{ image_ratio | default: '4/3' }}">
+      {%- if collection.image -%}
+        {%- render 'responsive-image',
+          image: collection.image,
+          alt: collection.title,
+          loading: 'lazy',
+          class: 'card__image',
+          sizes: '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
+        -%}
+      {%- else -%}
+        {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+  </a>
+  <div class="card__content">
+    <h3 class="card__title">
+      <a href="{{ collection.url }}">{{ collection.title | escape }}</a>
+    </h3>
+    {%- if show_product_count -%}
+      <p class="card__meta">{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
+    {%- endif -%}
+  </div>
+</article>

@@ -1,0 +1,33 @@
+{%- comment -%}
+  Snippet: rating
+  Star rating display. Reads from product metafields (standard Shopify rating metafield).
+  Falls back gracefully if no rating data exists.
+{%- endcomment -%}
+
+{%- liquid
+  assign rating_value = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+-%}
+
+{%- if rating_value != blank -%}
+  <div
+    class="rating"
+    role="img"
+    aria-label="{{ 'products.product.rating.aria_label' | t: rating: rating_value, max: 5 }}"
+  >
+    {%- assign rating_decimal = rating_value | modulo: 1 -%}
+    {%- assign full_stars = rating_value | floor -%}
+    {%- for i in (1..5) -%}
+      {%- if i <= full_stars -%}
+        <span class="rating__star rating__star--full" aria-hidden="true">★</span>
+      {%- elsif i == full_stars | plus: 1 and rating_decimal >= 0.5 -%}
+        <span class="rating__star rating__star--half" aria-hidden="true">★</span>
+      {%- else -%}
+        <span class="rating__star rating__star--empty" aria-hidden="true">☆</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if rating_count -%}
+      <span class="rating__count">({{ rating_count }})</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}

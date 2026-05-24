@@ -1,0 +1,149 @@
+{%- comment -%}
+  Section: header
+  Online Store 2.0 — supports section groups (header-group).
+  Includes: logo, navigation, search, cart, account.
+  Performance: sticky header uses CSS position:sticky (no JS scroll listener).
+{%- endcomment -%}
+
+{%- liquid
+  assign sticky_header = section.settings.sticky_header
+  assign show_search = section.settings.show_search
+  assign show_account = section.settings.show_account
+  assign cart_icon_bubble = section.settings.cart_icon_bubble
+-%}
+
+<header
+  class="header {% if sticky_header %}header--sticky{% endif %}"
+  role="banner"
+  x-data="{ mobileMenuOpen: false }"
+>
+  <div class="page-width header__inner">
+    {%- comment -%} Mobile menu toggle {%- endcomment -%}
+    <button
+      type="button"
+      class="header__menu-toggle btn-ghost"
+      @click="mobileMenuOpen = true"
+      aria-expanded="false"
+      :aria-expanded="mobileMenuOpen.toString()"
+      aria-controls="mobile-menu"
+      aria-label="{{ 'accessibility.open_menu' | t }}"
+    >
+      {%- render 'icon-system', icon: 'menu' -%}
+    </button>
+
+    {%- comment -%} Logo {%- endcomment -%}
+    <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
+      {%- if section.settings.logo -%}
+        {%- render 'responsive-image',
+          image: section.settings.logo,
+          alt: shop.name,
+          loading: 'eager',
+          widths: '200, 400',
+          sizes: '200px'
+        -%}
+      {%- else -%}
+        <span class="header__logo-text">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    {%- comment -%} Desktop navigation {%- endcomment -%}
+    {%- if section.settings.menu != blank -%}
+      <nav class="header__nav" aria-label="{{ 'accessibility.main_menu' | t }}">
+        {%- render 'mega-menu', menu: section.settings.menu -%}
+      </nav>
+    {%- endif -%}
+
+    {%- comment -%} Header actions {%- endcomment -%}
+    <div class="header__actions">
+      {%- if show_search -%}
+        <button
+          type="button"
+          class="header__action-btn btn-ghost"
+          aria-label="{{ 'general.search.search' | t }}"
+          data-search-toggle
+        >
+          {%- render 'icon-system', icon: 'search' -%}
+        </button>
+      {%- endif -%}
+
+      {%- if show_account -%}
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="header__action-btn btn-ghost"
+          aria-label="{%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.login.title' | t }}{%- endif -%}"
+        >
+          {%- render 'icon-system', icon: 'account' -%}
+        </a>
+      {%- endif -%}
+
+      <a
+        href="{{ routes.cart_url }}"
+        class="header__action-btn header__cart-btn btn-ghost"
+        aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
+        data-cart-toggle
+      >
+        {%- render 'icon-system', icon: 'cart' -%}
+        {%- if cart_icon_bubble and cart.item_count > 0 -%}
+          <span class="cart-count-bubble" aria-hidden="true">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+</header>
+
+{%- comment -%} Mobile menu rendered as separate section for focus management {%- endcomment -%}
+{%- render 'mobile-menu', menu: section.settings.menu -%}
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Sticky header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "cart_icon_bubble",
+      "label": "Show cart count bubble",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

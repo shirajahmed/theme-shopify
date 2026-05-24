@@ -1,0 +1,23 @@
+{%- comment -%} Section: related-products — TODO: Implement {%- endcomment -%}
+
+<section class="related-products section-spacing" aria-labelledby="related-products-{{ section.id }}">
+  <div class="page-width">
+    <h2 id="related-products-{{ section.id }}">{{ section.settings.heading | default: 'You may also like' | escape }}</h2>
+    <div class="grid-products" id="related-products-grid">
+      {%- comment -%} TODO: Populated via Shopify Product Recommendations API {%- endcomment -%}
+      {%- comment -%} GET /recommendations/products.json?product_id={{ product.id }}&limit=4 {%- endcomment -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Related products" }]
+}
+{% endschema %}

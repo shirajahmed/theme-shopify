@@ -1,0 +1,49 @@
+{%- comment -%}
+  Snippet: pagination
+  Accessible pagination with SEO prev/next links.
+  Must be used inside a {%- paginate -%} block.
+{%- endcomment -%}
+
+{%- if paginate.pages > 1 -%}
+<nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">
+  <ul class="pagination__list">
+    {%- if paginate.previous -%}
+      <li class="pagination__item pagination__item--prev">
+        <a href="{{ paginate.previous.url }}" class="pagination__link btn btn-secondary btn-sm" rel="prev" aria-label="{{ 'general.pagination.previous' | t }}">
+          {%- render 'icon-system', icon: 'chevron-right', size: 16 -%}
+          <span>{{ 'general.pagination.previous' | t }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <li class="pagination__item">
+          <a href="{{ part.url }}" class="pagination__link" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+            {{ part.title }}
+          </a>
+        </li>
+      {%- elsif part.title == paginate.current_page -%}
+        <li class="pagination__item pagination__item--current">
+          <span class="pagination__link pagination__link--current" aria-current="page" aria-label="{{ 'general.pagination.current_page' | t: number: part.title }}">
+            {{ part.title }}
+          </span>
+        </li>
+      {%- else -%}
+        <li class="pagination__item pagination__item--ellipsis" aria-hidden="true">
+          <span>{{ part.title }}</span>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if paginate.next -%}
+      <li class="pagination__item pagination__item--next">
+        <a href="{{ paginate.next.url }}" class="pagination__link btn btn-secondary btn-sm" rel="next" aria-label="{{ 'general.pagination.next' | t }}">
+          <span>{{ 'general.pagination.next' | t }}</span>
+          {%- render 'icon-system', icon: 'chevron-right', size: 16 -%}
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+</nav>
+{%- endif -%}

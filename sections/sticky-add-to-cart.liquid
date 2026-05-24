@@ -1,0 +1,35 @@
+{%- comment -%}
+  Section: sticky-add-to-cart
+  Appears when main ATC button scrolls out of view.
+  Uses IntersectionObserver via Alpine for zero-scroll-listener performance.
+{%- endcomment -%}
+
+<div
+  class="sticky-atc"
+  x-data="{ visible: false }"
+  x-show="visible"
+  x-transition
+  aria-hidden="true"
+>
+  <div class="page-width sticky-atc__inner">
+    <div class="sticky-atc__product">
+      {%- render 'responsive-image', image: product.featured_image, alt: product.title, loading: 'lazy', widths: '80', sizes: '40px', class: 'sticky-atc__image' -%}
+      <span class="sticky-atc__title">{{ product.title | escape }}</span>
+    </div>
+    <div class="sticky-atc__price">
+      {%- render 'price', product: product -%}
+    </div>
+    <button type="button" class="btn btn-primary sticky-atc__btn" data-sticky-atc>
+      {{ 'products.product.add_to_cart' | t }}
+    </button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Sticky add to cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+{%- comment -%} Section: product-gallery — TODO: Implement gallery {%- endcomment -%}
+
+<div class="product-gallery" x-data="{ activeIndex: 0 }">
+  <div class="product-gallery__main">
+    {%- for image in product.images -%}
+      <div class="product-gallery__slide" x-show="activeIndex === {{ forloop.index0 }}">
+        {%- render 'responsive-image',
+          image: image,
+          alt: image.alt | default: product.title,
+          loading: forloop.first | ternary: 'eager', 'lazy',
+          widths: '600, 900, 1200',
+          sizes: '(min-width: 768px) 50vw, 100vw',
+          class: 'product-gallery__image'
+        -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if product.images.size > 1 -%}
+    <div class="product-gallery__thumbnails" role="list" aria-label="{{ 'products.product.media.gallery_viewer' | t }}">
+      {%- for image in product.images -%}
+        <button
+          type="button"
+          class="product-gallery__thumb"
+          @click="activeIndex = {{ forloop.index0 }}"
+          :aria-pressed="activeIndex === {{ forloop.index0 }}"
+          aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index }}"
+        >
+          {%- render 'responsive-image', image: image, alt: image.alt, loading: 'lazy', widths: '100, 200', sizes: '80px' -%}
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+<script src="{{ 'product-gallery.js' | asset_url }}" defer type="module"></script>
+
+{% schema %}
+{
+  "name": "Product gallery",
+  "settings": [
+    { "type": "select", "id": "thumbnail_position", "label": "Thumbnail position", "options": [{ "value": "bottom", "label": "Bottom" }, { "value": "left", "label": "Left" }], "default": "bottom" }
+  ]
+}
+{% endschema %}

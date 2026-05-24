@@ -1,0 +1,25 @@
+/*
+ * theme.css — Main stylesheet entry point
+ *
+ * Architecture: Tailwind utilities + custom design system layers.
+ * Layer order matters: base → tokens → components → utilities
+ * Why layers: prevents specificity wars and enables predictable overrides.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Design system layers */
+@import url('./base/reset.css');
+@import url('./base/typography.css');
+@import url('./base/accessibility.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/spacing.css');
+@import url('./tokens/motion.css');
+@import url('./components/buttons.css');
+@import url('./components/forms.css');
+@import url('./components/cards.css');
+@import url('./components/badges.css');
+@import url('./components/skeleton.css');
+@import url('./utilities/layout.css');
+@import url('./utilities/sr-only.css');

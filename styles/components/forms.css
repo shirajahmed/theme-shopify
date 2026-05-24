@@ -1,0 +1,41 @@
+/* Form component styles */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.field__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(var(--color-foreground));
+}
+
+.field__input,
+.field__select,
+.field__textarea {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-family: var(--font-body-family);
+  font-size: 1rem;
+  color: rgb(var(--color-foreground));
+  background-color: rgb(var(--color-background));
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-smooth);
+  appearance: none;
+}
+
+.field__input:focus,
+.field__select:focus,
+.field__textarea:focus {
+  outline: none;
+  border-color: rgb(var(--color-accent));
+  box-shadow: 0 0 0 3px rgb(var(--color-accent) / 15%);
+}
+
+.field__error {
+  font-size: 0.8125rem;
+  color: rgb(var(--color-error));
+}

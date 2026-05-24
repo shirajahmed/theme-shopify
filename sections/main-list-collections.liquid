@@ -1,0 +1,19 @@
+{%- comment -%} Section: main-list-collections {%- endcomment -%}
+
+<div class="list-collections page-width section-spacing">
+  <h1>{{ 'collections.general.title' | t }}</h1>
+
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+    {%- for collection in collections -%}
+      {%- render 'card-collection', collection: collection, show_product_count: true -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "All collections",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

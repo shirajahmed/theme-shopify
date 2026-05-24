@@ -1,0 +1,62 @@
+{%- comment -%}
+  Section: predictive-search
+  Full-screen search overlay with predictive results.
+  TODO: Implement Shopify Predictive Search API
+{%- endcomment -%}
+
+<div
+  id="predictive-search"
+  class="predictive-search"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'general.search.search' | t }}"
+  x-data="{ open: false, query: '' }"
+  x-show="open"
+  @search-open.window="open = true; $nextTick(() => $refs.searchInput.focus())"
+  @keydown.escape.window="open = false"
+>
+  <div class="predictive-search__overlay" @click="open = false" aria-hidden="true"></div>
+
+  <div class="predictive-search__panel">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="predictive-search__form">
+      <input type="hidden" name="type" value="product,article,page">
+      <label for="predictive-search-input" class="sr-only">{{ 'general.search.search' | t }}</label>
+      <input
+        type="search"
+        id="predictive-search-input"
+        name="q"
+        class="predictive-search__input field__input"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        x-ref="searchInput"
+        x-model="query"
+        aria-autocomplete="list"
+        aria-controls="predictive-search-results"
+        aria-expanded="false"
+        :aria-expanded="query.length > 2 ? 'true' : 'false'"
+      >
+      <button type="submit" class="btn-ghost" aria-label="{{ 'general.search.search' | t }}">
+        {%- render 'icon-system', icon: 'search' -%}
+      </button>
+      <button type="button" class="btn-ghost" @click="open = false" aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon-system', icon: 'close' -%}
+      </button>
+    </form>
+
+    <div id="predictive-search-results" role="listbox" aria-label="{{ 'general.search.results' | t }}">
+      {%- comment -%} TODO: Results injected via JS from /search/suggest.json {%- endcomment -%}
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'predictive-search.js' | asset_url }}" defer type="module"></script>
+
+{% schema %}
+{
+  "name": "Predictive search",
+  "settings": []
+}
+{% endschema %}

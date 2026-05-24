@@ -1,0 +1,181 @@
+{%- comment -%}
+  Section: hero-banner
+  LCP-critical section — image loads with fetchpriority="high" and loading="eager".
+  Supports video background, overlay, and CTA buttons.
+  Why: Hero is almost always the LCP element. Eager loading is mandatory.
+{%- endcomment -%}
+
+{%- liquid
+  assign full_width = section.settings.full_width
+  assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0
+  assign content_position = section.settings.content_position
+  assign min_height = section.settings.min_height
+-%}
+
+<section
+  class="hero-banner {% if full_width %}hero-banner--full-width{% endif %}"
+  style="min-height: {{ min_height }}px"
+  aria-label="{{ section.settings.heading | default: 'Hero banner' | escape }}"
+>
+  {%- comment -%} Background media {%- endcomment -%}
+  <div class="hero-banner__media">
+    {%- if section.settings.video != blank -%}
+      {%- comment -%} TODO: Implement video background with poster image fallback {%- endcomment -%}
+    {%- elsif section.settings.image != blank -%}
+      {%- comment -%}
+        LCP image: loading="eager" + fetchpriority="high" + preload link in <head>.
+        Explicit width/height prevents CLS.
+      {%- endcomment -%}
+      {%- render 'responsive-image',
+        image: section.settings.image,
+        alt: section.settings.heading | default: shop.name,
+        loading: 'eager',
+        widths: '750, 1100, 1500, 1780, 2000',
+        sizes: '100vw',
+        class: 'hero-banner__image'
+      -%}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'hero-banner__placeholder' }}
+    {%- endif -%}
+
+    {%- if overlay_opacity > 0 -%}
+      <div class="hero-banner__overlay" style="opacity: {{ overlay_opacity }}" aria-hidden="true"></div>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} Content {%- endcomment -%}
+  <div class="hero-banner__content hero-banner__content--{{ content_position }}">
+    <div class="{% unless full_width %}page-width{% endunless %}">
+      {%- if section.settings.subheading != blank -%}
+        <p class="hero-banner__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h1 class="hero-banner__heading">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <div class="hero-banner__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- comment -%} CTA buttons from blocks {%- endcomment -%}
+      {%- if section.blocks.size > 0 -%}
+        <div class="hero-banner__ctas">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'button' -%}
+              <a
+                href="{{ block.settings.link }}"
+                class="btn {% if forloop.first %}btn-primary{% else %}btn-secondary{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.label | escape }}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "tag": "section",
+  "class": "section-hero-banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height",
+      "min": 300,
+      "max": 900,
+      "step": 50,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Content position",
+      "options": [
+        { "value": "top-left", "label": "Top left" },
+        { "value": "top-center", "label": "Top center" },
+        { "value": "middle-left", "label": "Middle left" },
+        { "value": "middle-center", "label": "Middle center" },
+        { "value": "bottom-left", "label": "Bottom left" },
+        { "value": "bottom-center", "label": "Bottom center" }
+      ],
+      "default": "middle-center"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Hero heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero banner",
+      "blocks": [{ "type": "button" }]
+    }
+  ]
+}
+{% endschema %}

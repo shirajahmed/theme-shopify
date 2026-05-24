@@ -1,0 +1,43 @@
+/*
+ * Skeleton loader — prevents CLS by reserving space before content loads.
+ * Uses CSS animation instead of JS for zero-overhead loading states.
+ */
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.skeleton {
+  background-color: rgb(var(--color-border));
+  border-radius: var(--radius-sm);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-text {
+  height: 1em;
+  width: 100%;
+}
+
+.skeleton-text-sm {
+  height: 0.75em;
+  width: 60%;
+}
+
+.skeleton-image {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-button {
+  height: 2.75rem;
+  width: 100%;
+  border-radius: var(--radius-md);
+}

@@ -1,0 +1,41 @@
+{%- comment -%}
+  Snippet: quick-add
+  Quick add to cart button for product cards.
+  For single-variant products: adds directly.
+  For multi-variant: opens quick view or links to product page.
+{%- endcomment -%}
+
+{%- liquid
+  assign has_variants = false
+  if product.variants.size > 1
+    assign has_variants = true
+  endif
+-%}
+
+{%- if product.available -%}
+  {%- if has_variants -%}
+    <button
+      type="button"
+      class="btn btn-secondary btn-sm btn-full quick-add__btn"
+      data-quick-view-trigger
+      data-product-url="{{ product.url }}"
+      aria-label="{{ 'products.product.choose_options' | t }}: {{ product.title | escape }}"
+    >
+      {{ 'products.product.choose_options' | t }}
+    </button>
+  {%- else -%}
+    <button
+      type="button"
+      class="btn btn-primary btn-sm btn-full quick-add__btn"
+      data-quick-add
+      data-variant-id="{{ product.first_available_variant.id }}"
+      aria-label="{{ 'products.product.add_to_cart' | t }}: {{ product.title | escape }}"
+    >
+      {{ 'products.product.add_to_cart' | t }}
+    </button>
+  {%- endif -%}
+{%- else -%}
+  <button type="button" class="btn btn-secondary btn-sm btn-full" disabled aria-disabled="true">
+    {{ 'products.product.sold_out' | t }}
+  </button>
+{%- endif -%}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html
+  class="no-js"
+  lang="{{ request.locale.iso_code }}"
+  dir="{{ settings.text_direction | default: 'ltr' }}"
+>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_primary }}">
+
+    {%- comment -%} Title & Meta {%- endcomment -%}
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- render 'seo-meta' -%}
+
+    {%- comment -%} Preconnect to critical origins for font/CDN performance {%- endcomment -%}
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- if settings.font_heading_custom -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endif -%}
+
+    {%- comment -%}
+      Critical CSS: inlined to eliminate render-blocking.
+      Only base tokens and above-the-fold styles belong here.
+      Full stylesheet loads async below.
+    {%- endcomment -%}
+    <style>
+      /* TODO: Inline critical CSS here during build step */
+      {{ 'theme.css' | asset_url | stylesheet_tag }}
+    </style>
+
+    {%- comment -%} Design tokens injected from theme settings {%- endcomment -%}
+    {%- render 'css-variables' -%}
+
+    {%- comment -%} Preload LCP image hint — sections set this via content_for_header {%- endcomment -%}
+    {{ content_for_header }}
+
+    {%- comment -%}
+      Alpine.js: loaded as module for tree-shaking.
+      defer ensures it doesn't block parsing.
+      Why Alpine over React/Vue: ~15kb, no build step for templates, Shopify-native.
+    {%- endcomment -%}
+    <script src="{{ 'alpine-init.js' | asset_url }}" defer type="module"></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer type="module"></script>
+  </head>
+
+  <body
+    class="template-{{ template.name }} {% if template.suffix %}template-{{ template.name }}-{{ template.suffix }}{% endif %}"
+    x-data
+  >
+    {%- comment -%} Skip-to-content: WCAG 2.4.1 requirement {%- endcomment -%}
+    <a href="#main-content" class="skip-to-content sr-only focus:not-sr-only">
+      {{ 'accessibility.skip_to_content' | t }}
+    </a>
+
+    {%- sections 'header-group' -%}
+
+    <main id="main-content" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {%- sections 'footer-group' -%}
+
+    {%- comment -%} Cart drawer rendered outside main flow for z-index/focus trap {%- endcomment -%}
+    {%- section 'cart-drawer' -%}
+
+    {%- comment -%} Predictive search overlay {%- endcomment -%}
+    {%- section 'predictive-search' -%}
+
+    {%- comment -%} Quick view modal portal {%- endcomment -%}
+    <div id="quick-view-portal" aria-live="polite"></div>
+  </body>
+</html>

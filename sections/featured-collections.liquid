@@ -1,0 +1,41 @@
+{%- comment -%} Section: featured-collections {%- endcomment -%}
+
+<section class="featured-collections section-spacing" aria-labelledby="featured-collections-{{ section.id }}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 id="featured-collections-{{ section.id }}" class="section-header__title">
+        {{ section.settings.heading | escape }}
+      </h2>
+    {%- endif -%}
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+      {%- for block in section.blocks -%}
+        {%- assign collection = block.settings.collection -%}
+        {%- render 'card-collection',
+          collection: collection,
+          show_product_count: section.settings.show_product_count
+        -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collections",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by collection" },
+    { "type": "checkbox", "id": "show_product_count", "label": "Show product count", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "limit": 6,
+      "settings": [{ "type": "collection", "id": "collection", "label": "Collection" }]
+    }
+  ],
+  "presets": [{ "name": "Featured collections", "blocks": [{ "type": "collection" }, { "type": "collection" }, { "type": "collection" }] }]
+}
+{% endschema %}

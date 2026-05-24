@@ -1,0 +1,59 @@
+{%- comment -%} Section: product-tabs — Product description, details, shipping tabs {%- endcomment -%}
+
+<div class="product-tabs" x-data="{ activeTab: 0 }">
+  <div class="product-tabs__nav" role="tablist">
+    {%- for block in section.blocks -%}
+      <button
+        type="button"
+        class="product-tabs__tab"
+        role="tab"
+        :aria-selected="activeTab === {{ forloop.index0 }}"
+        :tabindex="activeTab === {{ forloop.index0 }} ? 0 : -1"
+        @click="activeTab = {{ forloop.index0 }}"
+        id="tab-{{ section.id }}-{{ forloop.index0 }}"
+        aria-controls="tabpanel-{{ section.id }}-{{ forloop.index0 }}"
+        {{ block.shopify_attributes }}
+      >
+        {{ block.settings.heading | escape }}
+      </button>
+    {%- endfor -%}
+  </div>
+
+  {%- for block in section.blocks -%}
+    <div
+      class="product-tabs__panel rte"
+      role="tabpanel"
+      id="tabpanel-{{ section.id }}-{{ forloop.index0 }}"
+      aria-labelledby="tab-{{ section.id }}-{{ forloop.index0 }}"
+      x-show="activeTab === {{ forloop.index0 }}"
+    >
+      {%- case block.settings.content_type -%}
+        {%- when 'description' -%}
+          {{ product.description }}
+        {%- when 'custom' -%}
+          {{ block.settings.content }}
+        {%- when 'metafield' -%}
+          {%- comment -%} TODO: Render metafield content {%- endcomment -%}
+      {%- endcase -%}
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product tabs",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Tab heading", "default": "Description" },
+        { "type": "select", "id": "content_type", "label": "Content", "options": [{ "value": "description", "label": "Product description" }, { "value": "custom", "label": "Custom content" }], "default": "description" },
+        { "type": "richtext", "id": "content", "label": "Custom content" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product tabs", "blocks": [{ "type": "tab" }] }]
+}
+{% endschema %}

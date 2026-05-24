@@ -1,0 +1,62 @@
+{%- comment -%}
+  Snippet: card-product
+  Reusable product card used in collections, featured products, related products, etc.
+
+  Usage:
+    {%- render 'card-product', product: product, show_quick_add: true -%}
+{%- endcomment -%}
+
+{%- liquid
+  assign show_quick_add = show_quick_add | default: false
+  assign show_vendor = show_vendor | default: false
+  assign show_rating = show_rating | default: false
+  assign image_ratio = image_ratio | default: '1/1'
+  assign lazy = lazy | default: 'lazy'
+-%}
+
+<article class="card card--product" aria-label="{{ product.title | escape }}">
+  <a href="{{ product.url }}" class="card__media-link" tabindex="-1" aria-hidden="true">
+    <div class="card__media" style="aspect-ratio: {{ image_ratio }}">
+      {%- render 'responsive-image',
+        image: product.featured_image,
+        alt: product.title,
+        loading: lazy,
+        class: 'card__image',
+        sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'
+      -%}
+
+      {%- comment -%} Hover image — second image if available {%- endcomment -%}
+      {%- if product.images[1] -%}
+        {%- render 'responsive-image',
+          image: product.images[1],
+          alt: product.title,
+          loading: 'lazy',
+          class: 'card__image card__image--hover',
+          sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'
+        -%}
+      {%- endif -%}
+    </div>
+
+    {%- render 'product-badges', product: product -%}
+  </a>
+
+  <div class="card__content">
+    {%- if show_vendor -%}
+      <p class="card__vendor">{{ product.vendor }}</p>
+    {%- endif -%}
+
+    <h3 class="card__title">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    </h3>
+
+    {%- if show_rating -%}
+      {%- render 'rating', product: product -%}
+    {%- endif -%}
+
+    {%- render 'price', product: product -%}
+
+    {%- if show_quick_add -%}
+      {%- render 'quick-add', product: product -%}
+    {%- endif -%}
+  </div>
+</article>

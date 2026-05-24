@@ -1,0 +1,28 @@
+{%- comment -%} Section: main-search {%- endcomment -%}
+<div class="search-page page-width section-spacing">
+  <h1>{{ 'general.search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search">
+    <input type="hidden" name="type" value="product,article,page">
+    <div class="field">
+      <label for="search-input" class="sr-only">{{ 'general.search.search' | t }}</label>
+      <input type="search" id="search-input" name="q" value="{{ search.terms | escape }}" class="field__input" placeholder="{{ 'general.search.placeholder' | t }}">
+    </div>
+    <button type="submit" class="btn btn-primary">{{ 'general.search.search' | t }}</button>
+  </form>
+
+  {%- if search.performed -%}
+    {%- if search.results_count == 0 -%}
+      <p>{{ 'general.search.no_results_html' | t: terms: search.terms }}</p>
+    {%- else -%}
+      <p>{{ 'general.search.results_with_count_and_term' | t: terms: search.terms, count: search.results_count }}</p>
+      <div class="grid-products">
+        {%- for result in search.results -%}
+          {%- if result.object_type == 'product' -%}
+            {%- render 'card-product', product: result -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+{% schema %}{ "name": "Search", "tag": "section", "settings": [] }{% endschema %}

@@ -1,0 +1,76 @@
+{%- comment -%}
+  Section: main-product
+  Core product page section. Renders gallery, form, tabs, related products.
+{%- endcomment -%}
+
+{%- render 'schema-markup' -%}
+{%- render 'breadcrumbs' -%}
+
+<div class="product page-width section-spacing">
+  <div class="product__grid">
+    {%- comment -%} Gallery {%- endcomment -%}
+    <div class="product__media">
+      {%- render 'product-gallery' -%}
+    </div>
+
+    {%- comment -%} Product info {%- endcomment -%}
+    <div class="product__info">
+      {%- if product.vendor != blank and section.settings.show_vendor -%}
+        <p class="product__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+
+      <h1 class="product__title">{{ product.title | escape }}</h1>
+
+      {%- render 'rating', product: product -%}
+      {%- render 'price', product: product -%}
+
+      {%- comment -%} Variant selector {%- endcomment -%}
+      {%- unless product.has_only_default_variant -%}
+        {%- comment -%} TODO: Render variant selectors (color swatches, dropdowns) {%- endcomment -%}
+      {%- endunless -%}
+
+      {%- comment -%} Add to cart form {%- endcomment -%}
+      {%- form 'product', product, id: 'product-form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        <div class="product__quantity">
+          {%- comment -%} TODO: Quantity selector {%- endcomment -%}
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-full product__atc-btn"
+          {% unless product.selected_or_first_available_variant.available %}disabled aria-disabled="true"{% endunless %}
+          aria-label="{{ 'products.product.add_to_cart' | t }}"
+        >
+          {%- if product.selected_or_first_available_variant.available -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+
+      {%- render 'trust-badges' -%}
+      {%- render 'social-sharing' -%}
+    </div>
+  </div>
+
+  {%- comment -%} Product tabs below the fold {%- endcomment -%}
+  {%- render 'product-tabs' -%}
+</div>
+
+{%- render 'sticky-add-to-cart' -%}
+{%- render 'related-products' -%}
+{%- render 'recently-viewed' -%}
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
+    { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true }
+  ]
+}
+{% endschema %}

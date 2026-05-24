@@ -1,0 +1,33 @@
+/* Badge component */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2em 0.6em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-sale {
+  background: rgb(var(--color-error));
+  color: #fff;
+}
+
+.badge-new {
+  background: rgb(var(--color-success));
+  color: #fff;
+}
+
+.badge-sold-out {
+  background: rgb(var(--color-muted));
+  color: #fff;
+}
+
+.badge-custom {
+  background: rgb(var(--color-accent));
+  color: #fff;
+}

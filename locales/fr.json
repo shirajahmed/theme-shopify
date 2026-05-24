@@ -1,0 +1,28 @@
+{
+  "general": {
+    "breadcrumbs": { "home": "Accueil" },
+    "continue_shopping": "Continuer les achats",
+    "search": {
+      "search": "Rechercher",
+      "placeholder": "Rechercher des produits...",
+      "title": "Résultats de recherche",
+      "results": "Résultats",
+      "no_results_html": "Aucun résultat pour \"{{ terms }}\"",
+      "results_with_count_and_term": "{{ count }} résultats pour \"{{ terms }}\""
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "sold_out": "Épuisé",
+      "choose_options": "Choisir les options"
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Votre panier",
+      "empty": "Votre panier est vide",
+      "checkout": "Commander"
+    }
+  }
+}

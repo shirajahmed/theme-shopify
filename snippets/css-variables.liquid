@@ -1,0 +1,44 @@
+{%- comment -%}
+  Snippet: css-variables
+  Injects merchant-configured design tokens as CSS custom properties.
+  Rendered in <head> so tokens are available before any CSS renders.
+  Why: CSS vars update instantly in theme editor without page reload.
+{%- endcomment -%}
+
+{%- liquid
+  assign font_heading = settings.font_heading
+  assign font_body = settings.font_body
+-%}
+
+{%- style -%}
+  :root {
+    --color-primary: {{ settings.color_primary.red }} {{ settings.color_primary.green }} {{ settings.color_primary.blue }};
+    --color-secondary: {{ settings.color_secondary.red }} {{ settings.color_secondary.green }} {{ settings.color_secondary.blue }};
+    --color-accent: {{ settings.color_accent.red }} {{ settings.color_accent.green }} {{ settings.color_accent.blue }};
+    --color-background: {{ settings.color_background.red }} {{ settings.color_background.green }} {{ settings.color_background.blue }};
+    --color-foreground: {{ settings.color_foreground.red }} {{ settings.color_foreground.green }} {{ settings.color_foreground.blue }};
+    --color-border: {{ settings.color_border.red }} {{ settings.color_border.green }} {{ settings.color_border.blue }};
+    --page-width: {{ settings.page_width }}px;
+    --section-spacing: {{ settings.section_spacing }}px;
+    --section-spacing-sm: {{ settings.section_spacing | divided_by: 2 }}px;
+    --font-heading-family: {{ font_heading.family }}, {{ font_heading.fallback_families }};
+    --font-heading-weight: {{ font_heading.weight }};
+    --font-body-family: {{ font_body.family }}, {{ font_body.fallback_families }};
+    --font-body-weight: {{ font_body.weight }};
+    --font-body-size: {{ settings.font_body_size }}px;
+  }
+{%- endstyle -%}
+
+{%- comment -%} Preload heading font to prevent FOUT (Flash of Unstyled Text) {%- endcomment -%}
+{%- if font_heading.system? == false -%}
+  <link
+    rel="preload"
+    as="font"
+    href="{{ font_heading | font_url }}"
+    type="font/woff2"
+    crossorigin
+  >
+{%- endif -%}
+
+{{ font_heading | font_face: font_display: 'swap' }}
+{{ font_body | font_face: font_display: 'swap' }}

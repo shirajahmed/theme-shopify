@@ -1,0 +1,41 @@
+{%- comment -%} Section: main-collection {%- endcomment -%}
+
+{%- render 'breadcrumbs' -%}
+
+<div class="collection page-width section-spacing">
+  <div class="collection__header">
+    <h1 class="collection__title">{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="collection__description rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- render 'collection-filters' -%}
+
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    <div class="grid-products" id="collection-grid">
+      {%- for product in collection.products -%}
+        {%- render 'card-product',
+          product: product,
+          show_quick_add: section.settings.show_quick_add,
+          lazy: 'lazy'
+        -%}
+      {%- else -%}
+        <p>{{ 'collections.general.no_matches' | t }}</p>
+      {%- endfor -%}
+    </div>
+
+    {%- render 'pagination', paginate: paginate -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "checkbox", "id": "show_quick_add", "label": "Show quick add", "default": true }
+  ]
+}
+{% endschema %}

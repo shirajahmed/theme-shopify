@@ -1,0 +1,128 @@
+{%- comment -%}
+  Section: featured-products
+  Displays a curated product grid. Supports manual product selection or collection source.
+{%- endcomment -%}
+
+{%- liquid
+  assign products_per_row = section.settings.products_per_row
+  assign show_quick_add = section.settings.show_quick_add
+  assign show_vendor = section.settings.show_vendor
+-%}
+
+<section class="featured-products section-spacing" aria-labelledby="featured-products-{{ section.id }}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header">
+        <h2 id="featured-products-{{ section.id }}" class="section-header__title">
+          {{ section.settings.heading | escape }}
+        </h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="section-header__subtitle">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="grid-products" style="--products-per-row: {{ products_per_row }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'product' -%}
+          {%- assign product = block.settings.product -%}
+          {%- if product != blank -%}
+            {%- render 'card-product',
+              product: product,
+              show_quick_add: show_quick_add,
+              show_vendor: show_vendor,
+              lazy: 'lazy'
+            -%}
+          {%- else -%}
+            {%- render 'skeleton-loader', type: 'product-card' -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <div class="section-footer">
+        <a href="{{ section.settings.button_link }}" class="btn btn-secondary">
+          {{ section.settings.button_label | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "tag": "section",
+  "class": "section-featured-products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured products"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "range",
+      "id": "products_per_row",
+      "label": "Products per row",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show quick add",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}

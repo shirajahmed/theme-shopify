@@ -1,0 +1,34 @@
+{%- comment -%} Section: quick-view — Modal portal for quick product view {%- endcomment -%}
+
+<div
+  id="quick-view-modal"
+  class="quick-view"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'products.product.quick_view' | t }}"
+  x-data="{ open: false, productUrl: '' }"
+  x-show="open"
+  @quick-view-open.window="open = true; productUrl = $event.detail.url"
+  @keydown.escape.window="open = false"
+  x-trap.noscroll="open"
+>
+  <div class="quick-view__overlay" @click="open = false" aria-hidden="true"></div>
+  <div class="quick-view__panel">
+    <button type="button" class="quick-view__close btn-ghost" @click="open = false" aria-label="{{ 'accessibility.close' | t }}">
+      {%- render 'icon-system', icon: 'close' -%}
+    </button>
+    <div class="quick-view__content" id="quick-view-content">
+      {%- comment -%} TODO: Content injected via Section Rendering API {%- endcomment -%}
+      {%- render 'loading-spinner' -%}
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'quick-view.js' | asset_url }}" defer type="module"></script>
+
+{% schema %}
+{
+  "name": "Quick view",
+  "settings": []
+}
+{% endschema %}

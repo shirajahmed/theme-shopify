@@ -1,0 +1,48 @@
+{%- comment -%}
+  Snippet: social-sharing
+  Social sharing links for products and articles.
+{%- endcomment -%}
+
+{%- liquid
+  assign share_url = canonical_url | url_encode
+  assign share_title = page_title | url_encode
+-%}
+
+<div class="social-sharing">
+  <span class="social-sharing__label">{{ 'general.social.share' | t }}</span>
+  <ul class="social-sharing__list">
+    <li>
+      <a
+        href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-sharing__link"
+        aria-label="{{ 'general.social.share_on' | t: network: 'Facebook' }}"
+      >
+        Facebook
+      </a>
+    </li>
+    <li>
+      <a
+        href="https://twitter.com/intent/tweet?url={{ share_url }}&text={{ share_title }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-sharing__link"
+        aria-label="{{ 'general.social.share_on' | t: network: 'Twitter' }}"
+      >
+        Twitter
+      </a>
+    </li>
+    <li>
+      <a
+        href="https://pinterest.com/pin/create/button/?url={{ share_url }}&description={{ share_title }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-sharing__link"
+        aria-label="{{ 'general.social.share_on' | t: network: 'Pinterest' }}"
+      >
+        Pinterest
+      </a>
+    </li>
+  </ul>
+</div>

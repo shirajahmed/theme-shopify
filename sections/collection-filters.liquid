@@ -1,0 +1,28 @@
+{%- comment -%} Section: collection-filters — TODO: Implement filter UI {%- endcomment -%}
+
+<div class="collection-filters" x-data="{ filtersOpen: false }">
+  <button type="button" class="btn btn-secondary collection-filters__toggle" @click="filtersOpen = !filtersOpen">
+    {{ 'collections.filters.title' | t }}
+    {%- render 'icon-system', icon: 'chevron-down', size: 16 -%}
+  </button>
+
+  <div class="collection-filters__panel" x-show="filtersOpen">
+    {%- comment -%} TODO: Render filter groups from collection.filters {%- endcomment -%}
+    {%- comment -%} TODO: Price range filter {%- endcomment -%}
+    {%- comment -%} TODO: Active filter chips {%- endcomment -%}
+    {%- comment -%} TODO: Clear all filters button {%- endcomment -%}
+  </div>
+</div>
+
+<script src="{{ 'collection-filters.js' | asset_url }}" defer type="module"></script>
+
+{% schema %}
+{
+  "name": "Collection filters",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show_sort", "label": "Show sort", "default": true },
+    { "type": "checkbox", "id": "show_filter_count", "label": "Show filter count", "default": true }
+  ]
+}
+{% endschema %}

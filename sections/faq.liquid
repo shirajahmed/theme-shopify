@@ -1,0 +1,48 @@
+{%- comment -%}
+  Section: faq
+  Accordion FAQ. Uses <details>/<summary> for zero-JS expand/collapse.
+  Why details/summary: native browser behavior, accessible, no JS needed.
+{%- endcomment -%}
+
+<section class="faq section-spacing" aria-labelledby="faq-{{ section.id }}">
+  <div class="narrow-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 id="faq-{{ section.id }}" class="section-header__title">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'faq_item' -%}
+          <details class="faq__item" {{ block.shopify_attributes }}>
+            <summary class="faq__question">
+              {{ block.settings.question | escape }}
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq__answer rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What is your return policy?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>We offer a 30-day return policy.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ", "blocks": [{ "type": "faq_item" }, { "type": "faq_item" }] }]
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+{%- comment -%}
+  Snippet: price
+  Renders product/variant price with sale detection, accessibility, and money formatting.
+
+  Usage:
+    {%- render 'price', product: product -%}
+    {%- render 'price', product: product, variant: selected_variant -%}
+{%- endcomment -%}
+
+{%- liquid
+  if variant
+    assign compare_price = variant.compare_at_price
+    assign current_price = variant.price
+  else
+    assign compare_price = product.compare_at_price
+    assign current_price = product.price
+  endif
+
+  assign on_sale = false
+  if compare_price > current_price
+    assign on_sale = true
+  endif
+
+  assign price_varies = product.price_varies
+-%}
+
+<div class="price {% if on_sale %}price--on-sale{% endif %}">
+  {%- if price_varies and variant == blank -%}
+    <span class="price__label sr-only">{{ 'products.product.price.from_price_html' | t }}</span>
+  {%- endif -%}
+
+  <span class="price__current" aria-label="{{ 'products.product.price.regular_price' | t }}">
+    {%- if price_varies and variant == blank -%}
+      {{ 'products.product.price.from_price_html' | t: price: current_price | money }}
+    {%- else -%}
+      {{ current_price | money }}
+    {%- endif -%}
+  </span>
+
+  {%- if on_sale -%}
+    <s class="price__compare" aria-label="{{ 'products.product.price.sale_price' | t }}">
+      {{ compare_price | money }}
+    </s>
+    {%- assign savings_percent = compare_price | minus: current_price | times: 100 | divided_by: compare_price -%}
+    <span class="badge badge-sale" aria-label="{{ 'products.product.price.save' | t: percent: savings_percent }}">
+      -{{ savings_percent }}%
+    </span>
+  {%- endif -%}
+</div>

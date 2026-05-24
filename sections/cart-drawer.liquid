@@ -1,0 +1,63 @@
+{%- comment -%}
+  Section: cart-drawer
+  Slide-out cart drawer. Rendered in layout/theme.liquid outside <main>.
+  Uses Alpine.js for open/close state. Focus trap applied when open.
+  TODO: Implement full cart functionality
+{%- endcomment -%}
+
+<div
+  id="cart-drawer"
+  class="cart-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'sections.cart.title' | t }}"
+  x-data="{ open: false }"
+  x-show="open"
+  @cart-open.window="open = true"
+  @keydown.escape.window="open = false"
+  x-trap.noscroll="open"
+>
+  <div class="cart-drawer__overlay" @click="open = false" aria-hidden="true"></div>
+
+  <div class="cart-drawer__panel">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">{{ 'sections.cart.title' | t }}</h2>
+      <button
+        type="button"
+        class="cart-drawer__close btn-ghost"
+        @click="open = false"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {%- render 'icon-system', icon: 'close' -%}
+      </button>
+    </div>
+
+    <div class="cart-drawer__body" id="cart-drawer-items">
+      {%- comment -%} TODO: Render cart items via Section Rendering API {%- endcomment -%}
+      {%- if cart.item_count == 0 -%}
+        <p class="cart-drawer__empty">{{ 'sections.cart.empty' | t }}</p>
+      {%- else -%}
+        {%- comment -%} TODO: Cart items list {%- endcomment -%}
+      {%- endif -%}
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__subtotal">
+        <span>{{ 'sections.cart.subtotal' | t }}</span>
+        <span>{{ cart.total_price | money }}</span>
+      </div>
+      <a href="{{ routes.cart_url }}" class="btn btn-primary btn-full">
+        {{ 'sections.cart.checkout' | t }}
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'cart-drawer.js' | asset_url }}" defer type="module"></script>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

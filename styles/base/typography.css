@@ -1,0 +1,54 @@
+/* Typography system — fluid scale using clamp() for CLS-free sizing */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.2;
+  color: rgb(var(--color-foreground));
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+h3 {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+}
+h4 {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+h5 {
+  font-size: 1.125rem;
+}
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  margin-bottom: 1em;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+/* Shopify RTE (Rich Text Editor) content */
+.rte {
+  line-height: 1.7;
+}
+
+.rte a {
+  text-decoration: underline;
+  color: rgb(var(--color-accent));
+}
+
+.rte ul,
+.rte ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1em;
+}

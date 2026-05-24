@@ -1,0 +1,64 @@
+{%- comment -%}
+  Snippet: mobile-menu
+  Full-screen mobile navigation drawer.
+  Focus trap applied when open via Alpine x-trap.
+{%- endcomment -%}
+
+<div
+  id="mobile-menu"
+  class="mobile-menu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'accessibility.main_menu' | t }}"
+  x-data="{ open: false }"
+  x-show="open"
+  @mobile-menu-open.window="open = true"
+  @keydown.escape.window="open = false"
+  x-trap.noscroll="open"
+>
+  <div class="mobile-menu__overlay" @click="open = false" aria-hidden="true"></div>
+
+  <div class="mobile-menu__panel">
+    <div class="mobile-menu__header">
+      <span class="mobile-menu__title">{{ 'accessibility.main_menu' | t }}</span>
+      <button
+        type="button"
+        class="mobile-menu__close btn-ghost"
+        @click="open = false"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {%- render 'icon-system', icon: 'close' -%}
+      </button>
+    </div>
+
+    <nav class="mobile-menu__nav" aria-label="{{ 'accessibility.main_menu' | t }}">
+      <ul class="mobile-menu__list" role="list">
+        {%- for link in menu.links -%}
+          <li class="mobile-menu__item">
+            {%- if link.links.size > 0 -%}
+              <details class="mobile-menu__details">
+                <summary class="mobile-menu__link mobile-menu__link--parent">
+                  {{ link.title | escape }}
+                  {%- render 'icon-system', icon: 'chevron-down', size: 16 -%}
+                </summary>
+                <ul class="mobile-menu__sub-list" role="list">
+                  {%- for child_link in link.links -%}
+                    <li>
+                      <a href="{{ child_link.url }}" class="mobile-menu__sub-link" {% if child_link.active %}aria-current="page"{% endif %}>
+                        {{ child_link.title | escape }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}" class="mobile-menu__link" {% if link.active %}aria-current="page"{% endif %}>
+                {{ link.title | escape }}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+</div>

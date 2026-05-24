@@ -1,0 +1,23 @@
+{%- comment -%} Section: recently-viewed — TODO: Implement via localStorage {%- endcomment -%}
+
+<section class="recently-viewed section-spacing" aria-labelledby="recently-viewed-{{ section.id }}" x-data x-init="$el.style.display = 'none'">
+  <div class="page-width">
+    <h2 id="recently-viewed-{{ section.id }}">{{ section.settings.heading | default: 'Recently viewed' | escape }}</h2>
+    <div class="grid-products" id="recently-viewed-grid">
+      {%- comment -%} TODO: Populated from localStorage via JS {%- endcomment -%}
+      {%- comment -%} Products stored as IDs, fetched via Section Rendering API {%- endcomment -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recently viewed",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Recently viewed" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Recently viewed" }]
+}
+{% endschema %}

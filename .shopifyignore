@@ -1,0 +1,10 @@
+[theme]
+ignore = [
+  "config/settings_data.json",
+  "node_modules/**",
+  "styles/**",
+  "scripts/**",
+  ".github/**",
+  "docs/**",
+  "tests/**"
+]

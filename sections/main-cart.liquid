@@ -1,0 +1,12 @@
+{%- comment -%} Section: main-cart {%- endcomment -%}
+<div class="cart-page page-width section-spacing">
+  <h1>{{ 'sections.cart.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <p>{{ 'sections.cart.empty' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">{{ 'general.continue_shopping' | t }}</a>
+  {%- else -%}
+    {%- comment -%} TODO: Cart items table {%- endcomment -%}
+    {%- comment -%} TODO: Cart totals and checkout button {%- endcomment -%}
+  {%- endif -%}
+</div>
+{% schema %}{ "name": "Cart", "tag": "section", "settings": [] }{% endschema %}

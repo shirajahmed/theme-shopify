@@ -1,0 +1,13 @@
+{%- comment -%}
+  Snippet: loading-spinner
+  Accessible loading indicator.
+{%- endcomment -%}
+
+<div class="loading-spinner" role="status" aria-label="{{ 'accessibility.loading' | t }}">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-dasharray="60" stroke-dashoffset="20" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.8s" repeatCount="indefinite"/>
+    </circle>
+  </svg>
+  <span class="sr-only">{{ 'accessibility.loading' | t }}</span>
+</div>

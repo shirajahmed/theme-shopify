@@ -1,0 +1,42 @@
+{%- comment -%} Section: main-article {%- endcomment -%}
+
+{%- render 'breadcrumbs' -%}
+{%- render 'schema-markup' -%}
+
+<article class="article page-width section-spacing">
+  <header class="article__header">
+    <h1 class="article__title">{{ article.title | escape }}</h1>
+    <p class="article__meta">
+      <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+        {{ article.published_at | date: format: 'date' }}
+      </time>
+      &mdash; {{ article.author }}
+    </p>
+  </header>
+
+  {%- if article.image -%}
+    <div class="article__image">
+      {%- render 'responsive-image',
+        image: article.image,
+        alt: article.title,
+        loading: 'eager',
+        widths: '750, 1100, 1500',
+        sizes: '(min-width: 1024px) 800px, 100vw'
+      -%}
+    </div>
+  {%- endif -%}
+
+  <div class="article__content rte">
+    {{ article.content }}
+  </div>
+
+  {%- render 'social-sharing' -%}
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}
