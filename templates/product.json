@@ -12,7 +12,33 @@
     "main": {
       "type": "main-product",
       "settings": {}
+    },
+    "product-tabs": {
+      "type": "product-tabs",
+      "blocks": {
+        "description": {
+          "type": "tab",
+          "settings": {
+            "heading": "Description",
+            "content_type": "description"
+          }
+        }
+      },
+      "block_order": ["description"],
+      "settings": {}
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {}
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "settings": {}
+    },
+    "sticky-add-to-cart": {
+      "type": "sticky-add-to-cart",
+      "settings": {}
     }
   },
-  "order": ["main"]
+  "order": ["main", "product-tabs", "related-products", "recently-viewed", "sticky-add-to-cart"]
 }

@@ -1,24 +1,15 @@
 {%- comment -%}
   Snippet: quick-add
-  Quick add to cart button for product cards.
-  For single-variant products: adds directly.
-  For multi-variant: opens quick view or links to product page.
+  Quick add to cart for single-variant products.
+  Multi-variant products open quick view.
 {%- endcomment -%}
 
-{%- liquid
-  assign has_variants = false
-  if product.variants.size > 1
-    assign has_variants = true
-  endif
--%}
-
 {%- if product.available -%}
-  {%- if has_variants -%}
+  {%- if product.variants.size > 1 -%}
     <button
       type="button"
-      class="btn btn-secondary btn-sm btn-full quick-add__btn"
-      data-quick-view-trigger
-      data-product-url="{{ product.url }}"
+      class="btn btn-secondary btn-sm btn-full"
+      @click="$dispatch('quick-view-open', { url: '{{ product.url }}', trigger: $el })"
       aria-label="{{ 'products.product.choose_options' | t }}: {{ product.title | escape }}"
     >
       {{ 'products.product.choose_options' | t }}
@@ -26,10 +17,24 @@
   {%- else -%}
     <button
       type="button"
-      class="btn btn-primary btn-sm btn-full quick-add__btn"
-      data-quick-add
-      data-variant-id="{{ product.first_available_variant.id }}"
+      class="btn btn-primary btn-sm btn-full"
       aria-label="{{ 'products.product.add_to_cart' | t }}: {{ product.title | escape }}"
+      @click="
+        $el.disabled = true;
+        $el.textContent = 'Adding...';
+        fetch('/cart/add.json', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ id: {{ product.first_available_variant.id }}, quantity: 1 })
+        }).then(() => {
+          $dispatch('cart-open');
+          $el.textContent = 'Added!';
+          setTimeout(() => { $el.disabled = false; $el.textContent = '{{ 'products.product.add_to_cart' | t }}'; }, 1500);
+        }).catch(() => {
+          $el.disabled = false;
+          $el.textContent = '{{ 'products.product.add_to_cart' | t }}';
+        })
+      "
     >
       {{ 'products.product.add_to_cart' | t }}
     </button>

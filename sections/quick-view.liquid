@@ -2,25 +2,29 @@
 
 <div
   id="quick-view-modal"
-  class="quick-view"
+  class="quick-view-modal"
   role="dialog"
   aria-modal="true"
   aria-label="{{ 'products.product.quick_view' | t }}"
-  x-data="{ open: false, productUrl: '' }"
+  x-data="quickView"
   x-show="open"
-  @quick-view-open.window="open = true; productUrl = $event.detail.url"
-  @keydown.escape.window="open = false"
-  x-trap.noscroll="open"
+  @quick-view-open.window="openQuickView($event.detail.url, $event.detail.trigger)"
+  @keydown.escape.window="closeQuickView()"
 >
-  <div class="quick-view__overlay" @click="open = false" aria-hidden="true"></div>
-  <div class="quick-view__panel">
-    <button type="button" class="quick-view__close btn-ghost" @click="open = false" aria-label="{{ 'accessibility.close' | t }}">
+  <div class="quick-view-modal__overlay" @click="closeQuickView()" aria-hidden="true"></div>
+  <div class="quick-view-modal__panel">
+    <button
+      type="button"
+      class="quick-view-modal__close btn-ghost"
+      @click="closeQuickView()"
+      aria-label="{{ 'accessibility.close' | t }}"
+    >
       {%- render 'icon-system', icon: 'close' -%}
     </button>
-    <div class="quick-view__content" id="quick-view-content">
-      {%- comment -%} TODO: Content injected via Section Rendering API {%- endcomment -%}
+    <div class="quick-view-modal__loading" x-show="loading">
       {%- render 'loading-spinner' -%}
     </div>
+    <div x-show="!loading" x-html="html"></div>
   </div>
 </div>
 

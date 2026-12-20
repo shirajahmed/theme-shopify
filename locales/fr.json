@@ -9,20 +9,95 @@
       "results": "Résultats",
       "no_results_html": "Aucun résultat pour \"{{ terms }}\"",
       "results_with_count_and_term": "{{ count }} résultats pour \"{{ terms }}\""
+    },
+    "social": {
+      "share": "Partager",
+      "share_on": "Partager sur {{ network }}"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page {{ number }}",
+      "current_page": "Page {{ number }}, page actuelle"
     }
+  },
+  "accessibility": {
+    "skip_to_content": "Aller au contenu",
+    "open_menu": "Ouvrir le menu",
+    "close": "Fermer",
+    "main_menu": "Menu principal",
+    "breadcrumbs": "Fil d'Ariane",
+    "loading": "Chargement",
+    "cart_count": "Panier ({{ count }} articles)"
+  },
+  "newsletter": {
+    "label": "Adresse e-mail",
+    "placeholder": "Entrez votre e-mail",
+    "button_label": "S'abonner",
+    "success": "Merci pour votre inscription !"
   },
   "products": {
     "product": {
       "add_to_cart": "Ajouter au panier",
       "sold_out": "Épuisé",
-      "choose_options": "Choisir les options"
+      "choose_options": "Choisir les options",
+      "quick_view": "Aperçu rapide",
+      "new": "Nouveau",
+      "price": {
+        "regular_price": "Prix normal",
+        "sale_price": "Prix promotionnel",
+        "from_price_html": "À partir de {{ price }}",
+        "save": "Économisez {{ percent }}%"
+      },
+      "rating": {
+        "aria_label": "{{ rating }} sur {{ max }} étoiles"
+      },
+      "media": {
+        "gallery_viewer": "Galerie de produits",
+        "load_image": "Charger l'image {{ index }} dans la galerie"
+      }
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Lire la suite"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Toutes les collections",
+      "items_with_count": "{{ count }} produits",
+      "no_matches": "Aucun produit trouvé"
+    },
+    "filters": {
+      "title": "Filtrer"
     }
   },
   "sections": {
+    "header": {
+      "cart_count": "Panier ({{ count }} articles)"
+    },
     "cart": {
       "title": "Votre panier",
       "empty": "Votre panier est vide",
+      "subtotal": "Sous-total",
       "checkout": "Commander"
+    },
+    "announcement_bar": {
+      "label": "Annonce"
+    },
+    "footer": {
+      "payment_methods": "Moyens de paiement"
     }
+  },
+  "customer": {
+    "login": { "title": "Connexion" },
+    "account": { "title": "Compte" }
+  },
+  "404": {
+    "title": "Page non trouvée",
+    "subtext": "La page demandée n'existe pas.",
+    "link": "Continuer les achats"
   }
 }

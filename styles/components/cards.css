@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   background: rgb(var(--color-background));
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card, var(--radius-lg));
   overflow: hidden;
   transition:
     box-shadow var(--duration-base) var(--ease-smooth),

@@ -1,9 +1,4 @@
-{%- comment -%}
-  Section: cart-drawer
-  Slide-out cart drawer. Rendered in layout/theme.liquid outside <main>.
-  Uses Alpine.js for open/close state. Focus trap applied when open.
-  TODO: Implement full cart functionality
-{%- endcomment -%}
+{%- comment -%} Section: cart-drawer {%- endcomment -%}
 
 <div
   id="cart-drawer"
@@ -11,7 +6,7 @@
   role="dialog"
   aria-modal="true"
   aria-label="{{ 'sections.cart.title' | t }}"
-  x-data="{ open: false }"
+  x-data="cartDrawer"
   x-show="open"
   @cart-open.window="open = true"
   @keydown.escape.window="open = false"
@@ -32,12 +27,67 @@
       </button>
     </div>
 
-    <div class="cart-drawer__body" id="cart-drawer-items">
-      {%- comment -%} TODO: Render cart items via Section Rendering API {%- endcomment -%}
+    <div class="cart-drawer__body" id="cart-drawer-items" aria-live="polite">
       {%- if cart.item_count == 0 -%}
-        <p class="cart-drawer__empty">{{ 'sections.cart.empty' | t }}</p>
+        <div class="cart-drawer__empty">
+          <p>{{ 'sections.cart.empty' | t }}</p>
+          <a href="{{ routes.root_url }}" class="btn btn-secondary">{{ 'general.continue_shopping' | t }}</a>
+        </div>
       {%- else -%}
-        {%- comment -%} TODO: Cart items list {%- endcomment -%}
+        <div class="cart-drawer__items" role="list">
+          {%- for item in cart.items -%}
+            <div class="cart-drawer__item" role="listitem">
+              <a href="{{ item.url }}" class="cart-drawer__item-image-link" tabindex="-1">
+                {%- if item.image -%}
+                  <img
+                    src="{{ item.image | image_url: width: 160 }}"
+                    alt="{{ item.title | escape }}"
+                    width="80"
+                    height="80"
+                    loading="lazy"
+                    class="cart-drawer__item-image"
+                  >
+                {%- endif -%}
+              </a>
+              <div class="cart-drawer__item-info">
+                <p class="cart-drawer__item-title">
+                  <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                </p>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="cart-drawer__item-variant">{{ item.variant.title | escape }}</p>
+                {%- endunless -%}
+                <p class="cart-drawer__item-price">{{ item.final_line_price | money }}</p>
+                <div class="cart-drawer__quantity">
+                  <button
+                    type="button"
+                    class="cart-drawer__qty-btn"
+                    aria-label="Decrease quantity"
+                    @click="updateQuantity('{{ item.key }}', {{ item.quantity | minus: 1 }})"
+                  >
+                    {%- render 'icon-system', icon: 'minus', size: 14 -%}
+                  </button>
+                  <span class="cart-drawer__qty-value">{{ item.quantity }}</span>
+                  <button
+                    type="button"
+                    class="cart-drawer__qty-btn"
+                    aria-label="Increase quantity"
+                    @click="updateQuantity('{{ item.key }}', {{ item.quantity | plus: 1 }})"
+                  >
+                    {%- render 'icon-system', icon: 'plus', size: 14 -%}
+                  </button>
+                  <button
+                    type="button"
+                    class="cart-drawer__remove btn-ghost"
+                    aria-label="Remove {{ item.title | escape }}"
+                    @click="removeItem('{{ item.key }}')"
+                  >
+                    {%- render 'icon-system', icon: 'trash', size: 14 -%}
+                  </button>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
 
@@ -46,7 +96,7 @@
         <span>{{ 'sections.cart.subtotal' | t }}</span>
         <span>{{ cart.total_price | money }}</span>
       </div>
-      <a href="{{ routes.cart_url }}" class="btn btn-primary btn-full">
+      <a href="{{ routes.checkout_url }}" class="btn btn-primary btn-full">
         {{ 'sections.cart.checkout' | t }}
       </a>
     </div>

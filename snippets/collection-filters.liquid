@@ -1,0 +1,83 @@
+{%- comment -%}
+  Snippet: collection-filters
+  Renders Shopify native filter groups from collection.filters.
+  Used in both sidebar (desktop) and mobile drawer.
+{%- endcomment -%}
+
+{%- if collection.filters.size > 0 -%}
+  <form id="collection-filters-form">
+    {%- for filter in collection.filters -%}
+      <div
+        class="collection-filters__group"
+        x-data="{ open: true }"
+      >
+        <button
+          type="button"
+          class="collection-filters__group-title"
+          @click="open = !open"
+          :aria-expanded="open"
+        >
+          {{ filter.label }}
+          {%- render 'icon-system', icon: 'chevron-down', size: 16 -%}
+        </button>
+
+        <div x-show="open">
+          {%- case filter.type -%}
+            {%- when 'list' -%}
+              <ul class="list-none p-0 m-0">
+                {%- for value in filter.values -%}
+                  <li>
+                    <label class="collection-filters__option">
+                      <input
+                        type="checkbox"
+                        name="{{ value.param_name }}"
+                        value="{{ value.value }}"
+                        {% if value.active %}checked{% endif %}
+                        {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        onchange="this.closest('form').dispatchEvent(new Event('filter-change', {bubbles:true}))"
+                      >
+                      <span>{{ value.label }}</span>
+                      <span class="ml-auto text-xs text-muted">({{ value.count }})</span>
+                    </label>
+                  </li>
+                {%- endfor -%}
+              </ul>
+
+            {%- when 'price_range' -%}
+              <div class="flex gap-2 items-center">
+                <div class="field">
+                  <label class="field__label sr-only" for="filter-price-min">Min price</label>
+                  <input
+                    type="number"
+                    id="filter-price-min"
+                    name="{{ filter.min_value.param_name }}"
+                    value="{{ filter.min_value.value | divided_by: 100 | ceil }}"
+                    min="0"
+                    max="{{ filter.range_max | divided_by: 100 | ceil }}"
+                    placeholder="0"
+                    class="field__input"
+                    onchange="this.closest('form').dispatchEvent(new Event('filter-change', {bubbles:true}))"
+                  >
+                </div>
+                <span>–</span>
+                <div class="field">
+                  <label class="field__label sr-only" for="filter-price-max">Max price</label>
+                  <input
+                    type="number"
+                    id="filter-price-max"
+                    name="{{ filter.max_value.param_name }}"
+                    value="{{ filter.max_value.value | divided_by: 100 | ceil }}"
+                    min="0"
+                    max="{{ filter.range_max | divided_by: 100 | ceil }}"
+                    placeholder="{{ filter.range_max | divided_by: 100 | ceil }}"
+                    class="field__input"
+                    onchange="this.closest('form').dispatchEvent(new Event('filter-change', {bubbles:true}))"
+                  >
+                </div>
+              </div>
+          {%- endcase -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </form>
+{%- endif -%}

@@ -1,8 +1,4 @@
-{%- comment -%}
-  Section: predictive-search
-  Full-screen search overlay with predictive results.
-  TODO: Implement Shopify Predictive Search API
-{%- endcomment -%}
+{%- comment -%} Section: predictive-search {%- endcomment -%}
 
 <div
   id="predictive-search"
@@ -10,12 +6,12 @@
   role="dialog"
   aria-modal="true"
   aria-label="{{ 'general.search.search' | t }}"
-  x-data="{ open: false, query: '' }"
+  x-data="predictiveSearch"
   x-show="open"
   @search-open.window="open = true; $nextTick(() => $refs.searchInput.focus())"
-  @keydown.escape.window="open = false"
+  @keydown.escape.window="close()"
 >
-  <div class="predictive-search__overlay" @click="open = false" aria-hidden="true"></div>
+  <div class="predictive-search__overlay" @click="close()" aria-hidden="true"></div>
 
   <div class="predictive-search__panel">
     <form action="{{ routes.search_url }}" method="get" role="search" class="predictive-search__form">
@@ -25,7 +21,7 @@
         type="search"
         id="predictive-search-input"
         name="q"
-        class="predictive-search__input field__input"
+        class="predictive-search__input"
         placeholder="{{ 'general.search.placeholder' | t }}"
         autocomplete="off"
         autocorrect="off"
@@ -35,19 +31,57 @@
         x-model="query"
         aria-autocomplete="list"
         aria-controls="predictive-search-results"
-        aria-expanded="false"
-        :aria-expanded="query.length > 2 ? 'true' : 'false'"
+        :aria-expanded="query.length > 1 ? 'true' : 'false'"
       >
       <button type="submit" class="btn-ghost" aria-label="{{ 'general.search.search' | t }}">
         {%- render 'icon-system', icon: 'search' -%}
       </button>
-      <button type="button" class="btn-ghost" @click="open = false" aria-label="{{ 'accessibility.close' | t }}">
+      <button type="button" class="btn-ghost" @click="close()" aria-label="{{ 'accessibility.close' | t }}">
         {%- render 'icon-system', icon: 'close' -%}
       </button>
     </form>
 
-    <div id="predictive-search-results" role="listbox" aria-label="{{ 'general.search.results' | t }}">
-      {%- comment -%} TODO: Results injected via JS from /search/suggest.json {%- endcomment -%}
+    <div id="predictive-search-results" role="listbox" aria-label="{{ 'general.search.results' | t }}" x-show="query.length > 1">
+      <div class="predictive-search__loading" x-show="loading" aria-live="polite">
+        {%- render 'loading-spinner' -%}
+      </div>
+      <div x-show="!loading">
+        <template x-if="results.products && results.products.length > 0">
+          <div>
+            <p class="predictive-search__section-title">Products</p>
+            <template x-for="item in results.products" :key="item.id">
+              <a :href="item.url" class="predictive-search__item" role="option">
+                <img
+                  x-show="item.featured_image"
+                  :src="item.featured_image ? item.featured_image.url + '&width=96' : ''"
+                  :alt="item.title"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  class="predictive-search__item-image"
+                >
+                <div>
+                  <p class="predictive-search__item-title" x-text="item.title"></p>
+                  <p class="predictive-search__item-price" x-text="formatPrice(item.price_min)"></p>
+                </div>
+              </a>
+            </template>
+          </div>
+        </template>
+        <template x-if="results.pages && results.pages.length > 0">
+          <div>
+            <p class="predictive-search__section-title">Pages</p>
+            <template x-for="item in results.pages" :key="item.id">
+              <a :href="item.url" class="predictive-search__item" role="option">
+                <p class="predictive-search__item-title" x-text="item.title"></p>
+              </a>
+            </template>
+          </div>
+        </template>
+        <template x-if="query.length > 1 && !loading && (!results.products || results.products.length === 0) && (!results.pages || results.pages.length === 0)">
+          <p class="predictive-search__no-results">No results for "<span x-text="query"></span>"</p>
+        </template>
+      </div>
     </div>
   </div>
 </div>

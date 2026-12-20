@@ -44,6 +44,7 @@ export interface ThemeSettings {
 // Extend Window for theme globals
 declare global {
   interface Window {
+    Alpine: typeof import('alpinejs').default;
     __theme: {
       announceToScreenReader: (msg: string, priority?: 'polite' | 'assertive') => void;
       initFocusTrap: (el: HTMLElement) => () => void;

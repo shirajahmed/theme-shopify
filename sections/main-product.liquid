@@ -1,13 +1,11 @@
-{%- comment -%}
-  Section: main-product
-  Core product page section. Renders gallery, form, tabs, related products.
-{%- endcomment -%}
+{%- comment -%} Section: main-product {%- endcomment -%}
 
 {%- render 'schema-markup' -%}
 {%- render 'breadcrumbs' -%}
 
 <div class="product page-width section-spacing">
   <div class="product__grid">
+
     {%- comment -%} Gallery {%- endcomment -%}
     <div class="product__media">
       {%- render 'product-gallery' -%}
@@ -26,22 +24,62 @@
 
       {%- comment -%} Variant selector {%- endcomment -%}
       {%- unless product.has_only_default_variant -%}
-        {%- comment -%} TODO: Render variant selectors (color swatches, dropdowns) {%- endcomment -%}
+        <div class="product__variants">
+          {%- for option in product.options_with_values -%}
+            <div class="product__option">
+              <label class="field__label">
+                {{ option.name }}: <strong>{{ option.selected_value }}</strong>
+              </label>
+              <div class="product__option-values" role="group" aria-label="{{ option.name }}">
+                {%- for value in option.values -%}
+                  {%- assign is_active = false -%}
+                  {%- if option.selected_value == value -%}{%- assign is_active = true -%}{%- endif -%}
+                  <button
+                    type="button"
+                    class="product__option-btn {% if is_active %}product__option-btn--active{% endif %}"
+                    data-option-position="{{ option.position }}"
+                    data-value="{{ value | escape }}"
+                    aria-pressed="{{ is_active }}"
+                  >{{ value | escape }}</button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
       {%- endunless -%}
 
       {%- comment -%} Add to cart form {%- endcomment -%}
       {%- form 'product', product, id: 'product-form', novalidate: 'novalidate' -%}
-        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <input type="hidden" name="id" id="product-variant-id" value="{{ product.selected_or_first_available_variant.id }}">
 
-        <div class="product__quantity">
-          {%- comment -%} TODO: Quantity selector {%- endcomment -%}
-        </div>
+        {%- if section.settings.show_quantity -%}
+          <div class="product__quantity">
+            <label class="field__label sr-only" for="quantity">Quantity</label>
+            <div class="quantity-selector">
+              <button type="button" class="quantity-selector__btn" aria-label="Decrease quantity" onclick="this.nextElementSibling.stepDown()">
+                {%- render 'icon-system', icon: 'minus', size: 16 -%}
+              </button>
+              <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                value="1"
+                min="1"
+                class="quantity-selector__input"
+                aria-label="Quantity"
+              >
+              <button type="button" class="quantity-selector__btn" aria-label="Increase quantity" onclick="this.previousElementSibling.stepUp()">
+                {%- render 'icon-system', icon: 'plus', size: 16 -%}
+              </button>
+            </div>
+          </div>
+        {%- endif -%}
 
         <button
           type="submit"
+          id="product-atc-btn"
           class="btn btn-primary btn-full product__atc-btn"
           {% unless product.selected_or_first_available_variant.available %}disabled aria-disabled="true"{% endunless %}
-          aria-label="{{ 'products.product.add_to_cart' | t }}"
         >
           {%- if product.selected_or_first_available_variant.available -%}
             {{ 'products.product.add_to_cart' | t }}
@@ -51,18 +89,78 @@
         </button>
       {%- endform -%}
 
-      {%- render 'trust-badges' -%}
       {%- render 'social-sharing' -%}
     </div>
   </div>
-
-  {%- comment -%} Product tabs below the fold {%- endcomment -%}
-  {%- render 'product-tabs' -%}
 </div>
 
-{%- render 'sticky-add-to-cart' -%}
-{%- render 'related-products' -%}
-{%- render 'recently-viewed' -%}
+<script src="{{ 'product-gallery.js' | asset_url }}" defer type="module"></script>
+
+<script>
+(function() {
+  const form = document.getElementById('product-form');
+  const btn = document.getElementById('product-atc-btn');
+  if (!form || !btn) return;
+
+  // Variant selection
+  document.querySelectorAll('.product__option-btn').forEach(function(optBtn) {
+    optBtn.addEventListener('click', function() {
+      const pos = this.dataset.optionPosition;
+      const val = this.dataset.value;
+      // Update active state
+      document.querySelectorAll('[data-option-position="' + pos + '"]').forEach(function(b) {
+        b.classList.remove('product__option-btn--active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      this.classList.add('product__option-btn--active');
+      this.setAttribute('aria-pressed', 'true');
+      // Find matching variant
+      const variants = {{ product.variants | json }};
+      const selected = {};
+      document.querySelectorAll('.product__option-btn--active').forEach(function(b) {
+        selected[b.dataset.optionPosition] = b.dataset.value;
+      });
+      const match = variants.find(function(v) {
+        return v.options.every(function(opt, i) {
+          return !selected[i + 1] || selected[i + 1] === opt;
+        });
+      });
+      if (match) {
+        document.getElementById('product-variant-id').value = match.id;
+        btn.disabled = !match.available;
+        btn.textContent = match.available ? {{ 'products.product.add_to_cart' | t | json }} : {{ 'products.product.sold_out' | t | json }};
+        window.dispatchEvent(new CustomEvent('variant-changed', { detail: { variant: match, imageIndex: match.featured_image ? {{ product.images | map: 'id' | json }}.indexOf(match.featured_image.id) : 0 } }));
+      }
+    });
+  });
+
+  // Add to cart
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    btn.disabled = true;
+    const originalText = btn.textContent;
+    btn.textContent = 'Adding...';
+    try {
+      const res = await fetch('/cart/add.json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: document.getElementById('product-variant-id').value,
+          quantity: parseInt(document.getElementById('quantity')?.value || '1')
+        })
+      });
+      if (!res.ok) throw new Error('Add to cart failed');
+      window.dispatchEvent(new CustomEvent('cart-open'));
+    } catch (err) {
+      btn.textContent = 'Error — try again';
+      setTimeout(function() { btn.textContent = originalText; btn.disabled = false; }, 2000);
+      return;
+    }
+    btn.textContent = 'Added!';
+    setTimeout(function() { btn.textContent = originalText; btn.disabled = false; }, 1500);
+  });
+})();
+</script>
 
 {% schema %}
 {
@@ -71,6 +169,7 @@
   "settings": [
     { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
     { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true }
-  ]
+  ],
+  "presets": [{ "name": "Product information" }]
 }
 {% endschema %}

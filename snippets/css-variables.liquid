@@ -14,6 +14,9 @@
     --page-width: {{ settings.page_width | default: 1280 }}px;
     --section-spacing: {{ settings.section_spacing | default: 60 }}px;
     --section-spacing-sm: {{ settings.section_spacing | default: 60 | divided_by: 2 }}px;
+    --radius-button: {{ settings.button_radius | default: 4 }}px;
+    --radius-card: {{ settings.card_radius | default: 8 }}px;
+    --radius-input: {{ settings.input_radius | default: 4 }}px;
     {%- if font_heading -%}
     --font-heading-family: {{ font_heading.family }}, {{ font_heading.fallback_families }};
     --font-heading-weight: {{ font_heading.weight }};
@@ -27,7 +30,7 @@
 {%- endstyle -%}
 
 {%- if font_heading and font_heading.system? == false -%}
-  <link rel="preload" as="font" href="{{ font_heading | font_url }}" type="font/woff2" crossorigin>
+  {{ font_heading | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 {%- endif -%}
 
 {%- style -%}

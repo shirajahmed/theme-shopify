@@ -15,18 +15,23 @@ h6 {
 h1 {
   font-size: clamp(2rem, 4vw, 3.5rem);
 }
+
 h2 {
   font-size: clamp(1.5rem, 3vw, 2.5rem);
 }
+
 h3 {
   font-size: clamp(1.25rem, 2.5vw, 2rem);
 }
+
 h4 {
   font-size: clamp(1.1rem, 2vw, 1.5rem);
 }
+
 h5 {
   font-size: 1.125rem;
 }
+
 h6 {
   font-size: 1rem;
 }
@@ -34,6 +39,7 @@ h6 {
 p {
   margin-bottom: 1em;
 }
+
 p:last-child {
   margin-bottom: 0;
 }

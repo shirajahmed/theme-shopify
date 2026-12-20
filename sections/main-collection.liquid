@@ -2,32 +2,102 @@
 
 {%- render 'breadcrumbs' -%}
 
-<div class="collection page-width section-spacing">
-  <div class="collection__header">
-    <h1 class="collection__title">{{ collection.title | escape }}</h1>
+<div
+  class="page-width"
+  x-data="collectionFilters"
+  :class="{ 'collection-loading': loading }"
+>
+  <div class="collection-header">
+    <h1 class="collection-header__title">{{ collection.title | escape }}</h1>
     {%- if collection.description != blank -%}
-      <div class="collection__description rte">{{ collection.description }}</div>
+      <div class="rte">{{ collection.description }}</div>
     {%- endif -%}
+    <p class="collection-header__count">{{ collection.products_count }} {{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
   </div>
 
-  {%- render 'collection-filters' -%}
+  <div class="collection-layout">
+    {%- comment -%} Sidebar filters (desktop) {%- endcomment -%}
+    <aside class="collection-filters" aria-label="{{ 'collections.filters.title' | t }}">
+      {%- render 'collection-filters' -%}
+    </aside>
 
-  {%- paginate collection.products by section.settings.products_per_page -%}
-    <div class="grid-products" id="collection-grid">
-      {%- for product in collection.products -%}
-        {%- render 'card-product',
-          product: product,
-          show_quick_add: section.settings.show_quick_add,
-          lazy: 'lazy'
-        -%}
-      {%- else -%}
-        <p>{{ 'collections.general.no_matches' | t }}</p>
-      {%- endfor -%}
+    {%- comment -%} Main content {%- endcomment -%}
+    <div>
+      <div class="collection-toolbar">
+        <button type="button" class="btn btn-secondary collection-filters__mobile-btn" @click="toggleMobileFilters()">
+          {%- render 'icon-system', icon: 'menu', size: 16 -%}
+          {{ 'collections.filters.title' | t }}
+        </button>
+
+        <div class="collection-sort">
+          <label for="sort-by" class="sr-only">Sort by</label>
+          <select id="sort-by" name="sort_by" onchange="window.location.search = '?sort_by=' + this.value">
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+                {{ option.name }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      </div>
+
+      {%- comment -%} Active filters {%- endcomment -%}
+      {%- if collection.filters.size > 0 -%}
+        {%- assign active_filters = 0 -%}
+        {%- for filter in collection.filters -%}
+          {%- assign active_filters = active_filters | plus: filter.active_values.size -%}
+        {%- endfor -%}
+        {%- if active_filters > 0 -%}
+          <div class="collection-active-filters">
+            {%- for filter in collection.filters -%}
+              {%- for value in filter.active_values -%}
+                <span class="filter-chip">
+                  {{ value.label }}
+                  <a href="{{ value.url_to_remove }}" class="filter-chip__remove" aria-label="Remove filter {{ value.label }}">
+                    {%- render 'icon-system', icon: 'close', size: 12 -%}
+                  </a>
+                </span>
+              {%- endfor -%}
+            {%- endfor -%}
+            <a href="{{ collection.url }}" class="filter-chip">Clear all</a>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- paginate collection.products by section.settings.products_per_page -%}
+        <div class="grid-products" id="main-collection-content">
+          {%- for product in collection.products -%}
+            {%- render 'card-product',
+              product: product,
+              show_quick_add: section.settings.show_quick_add,
+              lazy: 'lazy'
+            -%}
+          {%- else -%}
+            <p class="col-span-full text-center py-12">{{ 'collections.general.no_matches' | t }}</p>
+          {%- endfor -%}
+        </div>
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endpaginate -%}
     </div>
+  </div>
 
-    {%- render 'pagination', paginate: paginate -%}
-  {%- endpaginate -%}
+  {%- comment -%} Mobile filter drawer {%- endcomment -%}
+  <div class="collection-filters__drawer" x-show="mobileOpen" @keydown.escape.window="mobileOpen = false">
+    <div class="collection-filters__drawer-overlay" @click="mobileOpen = false" aria-hidden="true"></div>
+    <div class="collection-filters__drawer-panel" x-trap="mobileOpen">
+      <div class="collection-filters__drawer-header">
+        <h2 class="collection-filters__title">{{ 'collections.filters.title' | t }}</h2>
+        <button type="button" class="btn-ghost" @click="mobileOpen = false" aria-label="{{ 'accessibility.close' | t }}">
+          {%- render 'icon-system', icon: 'close' -%}
+        </button>
+      </div>
+      {%- render 'collection-filters' -%}
+    </div>
+  </div>
 </div>
+
+<script src="{{ 'collection-filters.js' | asset_url }}" defer type="module"></script>
 
 {% schema %}
 {
@@ -36,6 +106,7 @@
   "settings": [
     { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
     { "type": "checkbox", "id": "show_quick_add", "label": "Show quick add", "default": true }
-  ]
+  ],
+  "presets": [{ "name": "Collection" }]
 }
 {% endschema %}
