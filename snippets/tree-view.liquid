@@ -1,0 +1,56 @@
+{%- comment -%}
+  Snippet: tree-view
+  Nested collapsible category / navigation tree explorer.
+  Usage: {%- render 'tree-view', menu: section.settings.category_menu, heading: 'Categories' -%}
+{%- endcomment -%}
+
+{%- if menu != blank and menu.links.size > 0 -%}
+  <nav class="ui-tree-view" aria-label="{{ heading | default: 'Categories' | escape }}">
+    {%- if heading != blank -%}
+      <h3 class="collection-filters__group-title">{{ heading | escape }}</h3>
+    {%- endif -%}
+    <ul class="ui-tree-view__list" role="tree">
+      {%- for link in menu.links -%}
+        <li class="ui-tree-view__item" role="treeitem" aria-expanded="{% if link.child_active or link.active %}true{% else %}false{% endif %}">
+          {%- if link.links.size > 0 -%}
+            <details class="ui-tree-view__details" {% if link.child_active or link.active %}open{% endif %}>
+              <summary class="ui-tree-view__summary">
+                <a href="{{ link.url }}" class="ui-tree-view__link {% if link.active %}is-active{% endif %}">{{ link.title | escape }}</a>
+                <span class="ui-tree-view__chevron" aria-hidden="true">
+                  {%- render 'icon-system', icon: 'chevron-down', size: 14 -%}
+                </span>
+              </summary>
+              <ul class="ui-tree-view__sublist" role="group">
+                {%- for child in link.links -%}
+                  <li role="treeitem">
+                    {%- if child.links.size > 0 -%}
+                      <details class="ui-tree-view__details" {% if child.child_active or child.active %}open{% endif %}>
+                        <summary class="ui-tree-view__summary">
+                          <a href="{{ child.url }}" class="ui-tree-view__link {% if child.active %}is-active{% endif %}">{{ child.title | escape }}</a>
+                          <span class="ui-tree-view__chevron" aria-hidden="true">
+                            {%- render 'icon-system', icon: 'chevron-down', size: 14 -%}
+                          </span>
+                        </summary>
+                        <ul class="ui-tree-view__sublist" role="group">
+                          {%- for grandchild in child.links -%}
+                            <li role="treeitem">
+                              <a href="{{ grandchild.url }}" class="ui-tree-view__link {% if grandchild.active %}is-active{% endif %}">{{ grandchild.title | escape }}</a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </details>
+                    {%- else -%}
+                      <a href="{{ child.url }}" class="ui-tree-view__link {% if child.active %}is-active{% endif %}">{{ child.title | escape }}</a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </details>
+          {%- else -%}
+            <a href="{{ link.url }}" class="ui-tree-view__link {% if link.active %}is-active{% endif %}">{{ link.title | escape }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}

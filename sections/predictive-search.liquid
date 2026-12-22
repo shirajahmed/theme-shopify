@@ -1,4 +1,4 @@
-{%- comment -%} Section: predictive-search {%- endcomment -%}
+{%- comment -%} Section: predictive-search — Tabbed search with products, collections, articles, pages & popular tags {%- endcomment -%}
 
 <div
   id="predictive-search"
@@ -16,7 +16,7 @@
 
   <div class="predictive-search__panel">
     <form action="{{ routes.search_url }}" method="get" role="search" class="predictive-search__form">
-      <input type="hidden" name="type" value="product,article,page">
+      <input type="hidden" name="type" value="product,collection,article,page">
       <label for="predictive-search-input" class="sr-only">{{ 'general.search.search' | t }}</label>
       <input
         type="search"
@@ -42,12 +42,38 @@
       </button>
     </form>
 
+    {%- if section.settings.popular_searches != blank -%}
+      <div class="predictive-search__popular" x-show="query.length < 2">
+        <span class="predictive-search__popular-label">{{ 'general.search.popular' | t }}:</span>
+        <div class="predictive-search__popular-chips">
+          {%- assign popular_terms = section.settings.popular_searches | split: ',' -%}
+          {%- for term in popular_terms -%}
+            {%- assign clean_term = term | strip -%}
+            {%- if clean_term != blank -%}
+              <button type="button" class="ui-chip" @click="setPopular({{ clean_term | json }})">
+                {{ clean_term | escape }}
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
     <div id="predictive-search-results" role="listbox" aria-label="{{ 'general.search.results' | t }}" x-show="query.length > 1">
       <div class="predictive-search__loading" x-show="loading" aria-live="polite">
         {%- render 'loading-spinner' -%}
       </div>
+
       <div x-show="!loading">
-        <template x-if="results.products && results.products.length > 0">
+        <div class="predictive-search__tabs" role="tablist" x-show="hasAnyResults">
+          <button type="button" class="predictive-search__tab" :class="{ 'is-active': activeTab === 'all' }" @click="activeTab = 'all'">All</button>
+          <button type="button" class="predictive-search__tab" :class="{ 'is-active': activeTab === 'products' }" x-show="results.products?.length" @click="activeTab = 'products'">Products</button>
+          <button type="button" class="predictive-search__tab" :class="{ 'is-active': activeTab === 'collections' }" x-show="results.collections?.length" @click="activeTab = 'collections'">Collections</button>
+          <button type="button" class="predictive-search__tab" :class="{ 'is-active': activeTab === 'articles' }" x-show="results.articles?.length" @click="activeTab = 'articles'">Articles</button>
+          <button type="button" class="predictive-search__tab" :class="{ 'is-active': activeTab === 'pages' }" x-show="results.pages?.length" @click="activeTab = 'pages'">Pages</button>
+        </div>
+
+        <template x-if="(activeTab === 'all' || activeTab === 'products') && results.products?.length > 0">
           <div>
             <p class="predictive-search__section-title">Products</p>
             <template x-for="item in results.products" :key="item.id">
@@ -69,7 +95,30 @@
             </template>
           </div>
         </template>
-        <template x-if="results.pages && results.pages.length > 0">
+
+        <template x-if="(activeTab === 'all' || activeTab === 'collections') && results.collections?.length > 0">
+          <div>
+            <p class="predictive-search__section-title">Collections</p>
+            <template x-for="item in results.collections" :key="item.id">
+              <a :href="item.url" class="predictive-search__item" role="option">
+                <p class="predictive-search__item-title" x-text="item.title"></p>
+              </a>
+            </template>
+          </div>
+        </template>
+
+        <template x-if="(activeTab === 'all' || activeTab === 'articles') && results.articles?.length > 0">
+          <div>
+            <p class="predictive-search__section-title">Articles</p>
+            <template x-for="item in results.articles" :key="item.id">
+              <a :href="item.url" class="predictive-search__item" role="option">
+                <p class="predictive-search__item-title" x-text="item.title"></p>
+              </a>
+            </template>
+          </div>
+        </template>
+
+        <template x-if="(activeTab === 'all' || activeTab === 'pages') && results.pages?.length > 0">
           <div>
             <p class="predictive-search__section-title">Pages</p>
             <template x-for="item in results.pages" :key="item.id">
@@ -79,8 +128,11 @@
             </template>
           </div>
         </template>
-        <template x-if="query.length > 1 && !loading && (!results.products || results.products.length === 0) && (!results.pages || results.pages.length === 0)">
-          <p class="predictive-search__no-results">No results for "<span x-text="query"></span>"</p>
+
+        <template x-if="query.length > 1 && !loading && !hasAnyResults">
+          <div class="p-4">
+            {%- render 'empty-state', title: 'No matching results', message: 'Try another keyword or browse our catalog.' -%}
+          </div>
         </template>
       </div>
     </div>
@@ -99,9 +151,16 @@
       "label": "Search overlay style",
       "options": [
         { "value": "top-drawer", "label": "Top panel" },
-        { "value": "spotlight", "label": "Centered spotlight modal" }
+        { "value": "spotlight", "label": "Centered spotlight modal" },
+        { "value": "inline-bar", "label": "Compact header bar" }
       ],
       "default": "top-drawer"
+    },
+    {
+      "type": "text",
+      "id": "popular_searches",
+      "label": "Popular search tags (comma-separated)",
+      "default": "Essentials, Jacket, Accessories, Gift Card"
     }
   ]
 }

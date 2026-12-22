@@ -1,8 +1,13 @@
 {%- comment -%}
   Snippet: collection-filters
-  Renders Shopify native filter groups from collection.filters.
-  Used in both sidebar (desktop) and mobile drawer.
+  Renders Tree View category explorer + Shopify native filters + dual-thumb price slider.
 {%- endcomment -%}
+
+{%- if show_category_tree and category_menu != blank -%}
+  <div class="collection-filters__group">
+    {%- render 'tree-view', menu: category_menu, heading: 'Categories' -%}
+  </div>
+{%- endif -%}
 
 {%- if collection.filters.size > 0 -%}
   <form id="collection-filters-form" @filter-change="applyFilters($el)">
@@ -44,35 +49,84 @@
               </ul>
 
             {%- when 'price_range' -%}
-              <div class="flex gap-2 items-center">
-                <div class="field">
-                  <label class="field__label sr-only" for="filter-price-min">Min price</label>
+              {%- liquid
+                assign max_ceiling = filter.range_max | divided_by: 100 | ceil
+                if max_ceiling < 1
+                  assign max_ceiling = 100
+                endif
+                assign cur_min = filter.min_value.value | default: 0 | divided_by: 100 | floor
+                assign cur_max = filter.max_value.value | default: filter.range_max | divided_by: 100 | ceil
+              -%}
+              <div
+                class="price-slider"
+                x-data="{
+                  minVal: {{ cur_min }},
+                  maxVal: {{ cur_max }},
+                  ceiling: {{ max_ceiling }},
+                  clampMin() { if (Number(this.minVal) > Number(this.maxVal)) this.minVal = this.maxVal; },
+                  clampMax() { if (Number(this.maxVal) < Number(this.minVal)) this.maxVal = this.minVal; },
+                  submit() { $nextTick(() => applyFilters($el.closest('form'))); }
+                }"
+              >
+                <div class="ui-slider">
+                  <div class="ui-slider__track">
+                    <div
+                      class="ui-slider__fill"
+                      :style="'left: ' + ((minVal / ceiling) * 100) + '%; right: ' + (100 - (maxVal / ceiling) * 100) + '%;'"
+                    ></div>
+                  </div>
                   <input
-                    type="number"
-                    id="filter-price-min"
-                    name="{{ filter.min_value.param_name }}"
-                    value="{{ filter.min_value.value | divided_by: 100 | ceil }}"
+                    type="range"
                     min="0"
-                    max="{{ filter.range_max | divided_by: 100 | ceil }}"
-                    placeholder="0"
-                    class="field__input"
-                    @change="applyFilters($el.closest('form'))"
+                    :max="ceiling"
+                    x-model="minVal"
+                    @input="clampMin()"
+                    @change="submit()"
+                    class="ui-slider__input"
+                    aria-label="Minimum price slider"
+                  >
+                  <input
+                    type="range"
+                    min="0"
+                    :max="ceiling"
+                    x-model="maxVal"
+                    @input="clampMax()"
+                    @change="submit()"
+                    class="ui-slider__input"
+                    aria-label="Maximum price slider"
                   >
                 </div>
-                <span>–</span>
-                <div class="field">
-                  <label class="field__label sr-only" for="filter-price-max">Max price</label>
-                  <input
-                    type="number"
-                    id="filter-price-max"
-                    name="{{ filter.max_value.param_name }}"
-                    value="{{ filter.max_value.value | divided_by: 100 | ceil }}"
-                    min="0"
-                    max="{{ filter.range_max | divided_by: 100 | ceil }}"
-                    placeholder="{{ filter.range_max | divided_by: 100 | ceil }}"
-                    class="field__input"
-                    @change="applyFilters($el.closest('form'))"
-                  >
+
+                <div class="flex gap-2 items-center mt-3">
+                  <div class="field">
+                    <label class="field__label sr-only" for="filter-price-min">Min price</label>
+                    <input
+                      type="number"
+                      id="filter-price-min"
+                      name="{{ filter.min_value.param_name }}"
+                      x-model="minVal"
+                      min="0"
+                      :max="ceiling"
+                      placeholder="0"
+                      class="field__input"
+                      @change="clampMin(); submit()"
+                    >
+                  </div>
+                  <span>&ndash;</span>
+                  <div class="field">
+                    <label class="field__label sr-only" for="filter-price-max">Max price</label>
+                    <input
+                      type="number"
+                      id="filter-price-max"
+                      name="{{ filter.max_value.param_name }}"
+                      x-model="maxVal"
+                      min="0"
+                      :max="ceiling"
+                      placeholder="{{ max_ceiling }}"
+                      class="field__input"
+                      @change="clampMax(); submit()"
+                    >
+                  </div>
                 </div>
               </div>
           {%- endcase -%}

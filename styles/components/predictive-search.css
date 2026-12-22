@@ -117,3 +117,54 @@
   margin-top: 0;
   max-width: 46rem;
 }
+/* Tabbed Predictive Search, Popular Chips & Inline Bar Variant */
+.predictive-search__popular {
+  padding: 0.875rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgb(var(--color-border));
+}
+
+.predictive-search__popular-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgb(var(--color-muted));
+}
+
+.predictive-search__popular-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.predictive-search__tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-bottom: 1px solid rgb(var(--color-border));
+  overflow-x: auto;
+}
+
+.predictive-search__tab {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgb(var(--color-secondary));
+  background: rgb(var(--color-surface));
+}
+
+.predictive-search__tab.is-active {
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-background));
+}
+
+.predictive-search--inline-bar .predictive-search__panel {
+  margin-top: 0;
+  max-width: 100%;
+  border-radius: 0;
+}

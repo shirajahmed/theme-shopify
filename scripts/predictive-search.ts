@@ -6,8 +6,16 @@ interface SearchProduct {
   featured_image: { url: string } | null;
 }
 
+interface SearchCollection {
+  id: number;
+  title: string;
+  url: string;
+  featured_image: { url: string } | null;
+}
+
 interface SearchResults {
   products?: SearchProduct[];
+  collections?: SearchCollection[];
   pages?: Array<{ id: number; title: string; url: string }>;
   articles?: Array<{ id: number; title: string; url: string }>;
 }
@@ -24,6 +32,7 @@ function registerPredictiveSearch() {
   window.Alpine.data('predictiveSearch', () => ({
     open: false,
     query: '',
+    activeTab: 'all' as 'all' | 'products' | 'collections' | 'articles' | 'pages',
     results: {} as SearchResults,
     loading: false,
 
@@ -38,6 +47,18 @@ function registerPredictiveSearch() {
       );
     },
 
+    get hasAnyResults(): boolean {
+      const r = this.results;
+      return Boolean(
+        r.products?.length || r.collections?.length || r.articles?.length || r.pages?.length
+      );
+    },
+
+    setPopular(term: string): void {
+      this.query = term.trim();
+      (this.$refs as Record<string, HTMLElement>).searchInput?.focus();
+    },
+
     async search(q: string): Promise<void> {
       if (q.length < 2) {
         this.results = {};
@@ -45,7 +66,7 @@ function registerPredictiveSearch() {
       }
       this.loading = true;
       try {
-        const url = `/search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product,page,article&resources[limit]=5`;
+        const url = `/search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product,collection,page,article&resources[limit]=5`;
         const res = await fetch(url);
         const data = await res.json();
         this.results = (data.resources?.results ?? {}) as SearchResults;
@@ -64,6 +85,7 @@ function registerPredictiveSearch() {
     close() {
       this.open = false;
       this.query = '';
+      this.activeTab = 'all';
       this.results = {};
     },
   }));

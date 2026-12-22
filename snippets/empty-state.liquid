@@ -1,0 +1,23 @@
+{%- comment -%}
+  Snippet: empty-state
+  Clean editorial empty-state illustration with heading, message, and optional CTA.
+{%- endcomment -%}
+
+<div class="empty-state">
+  <div class="empty-state__icon" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+  </div>
+  {%- if title != blank -%}
+    <h2 class="empty-state__title">{{ title | escape }}</h2>
+  {%- endif -%}
+  {%- if message != blank -%}
+    <p class="empty-state__message">{{ message }}</p>
+  {%- endif -%}
+  {%- if button_label != blank -%}
+    <a href="{{ button_link | default: routes.all_products_collection_url }}" class="btn btn-primary btn-sm">
+      {{ button_label | escape }}
+    </a>
+  {%- endif -%}
+</div>

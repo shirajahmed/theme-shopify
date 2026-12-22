@@ -5,6 +5,7 @@
     "search": {
       "search": "Rechercher",
       "placeholder": "Rechercher des produits...",
+      "popular": "Populaire",
       "title": "Résultats de recherche",
       "results": "Résultats",
       "no_results_html": "Aucun résultat pour \"{{ terms }}\"",
@@ -18,6 +19,7 @@
       "label": "Pagination",
       "previous": "Précédent",
       "next": "Suivant",
+      "load_more": "Charger plus",
       "page": "Page {{ number }}",
       "current_page": "Page {{ number }}, page actuelle"
     },

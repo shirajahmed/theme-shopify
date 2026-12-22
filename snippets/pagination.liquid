@@ -1,49 +1,83 @@
 {%- comment -%}
   Snippet: pagination
-  Accessible pagination with SEO prev/next links.
+  Accessible pagination supporting numbered pages, Load More button, and Infinite Scroll.
   Must be used inside a {%- paginate -%} block.
 {%- endcomment -%}
 
+{%- assign pag_mode = mode | default: 'numbered' -%}
+
 {%- if paginate.pages > 1 -%}
-<nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">
-  <ul class="pagination__list">
-    {%- if paginate.previous -%}
-      <li class="pagination__item pagination__item--prev">
-        <a href="{{ paginate.previous.url }}" class="pagination__link btn btn-secondary btn-sm" rel="prev" aria-label="{{ 'general.pagination.previous' | t }}">
-          {%- render 'icon-system', icon: 'chevron-right', size: 16 -%}
-          <span>{{ 'general.pagination.previous' | t }}</span>
-        </a>
-      </li>
-    {%- endif -%}
-
-    {%- for part in paginate.parts -%}
-      {%- if part.is_link -%}
-        <li class="pagination__item">
-          <a href="{{ part.url }}" class="pagination__link" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
-            {{ part.title }}
-          </a>
-        </li>
-      {%- elsif part.title == paginate.current_page -%}
-        <li class="pagination__item pagination__item--current">
-          <span class="pagination__link pagination__link--current" aria-current="page" aria-label="{{ 'general.pagination.current_page' | t: number: part.title }}">
-            {{ part.title }}
-          </span>
-        </li>
-      {%- else -%}
-        <li class="pagination__item pagination__item--ellipsis" aria-hidden="true">
-          <span>{{ part.title }}</span>
-        </li>
+  {%- if pag_mode == 'load-more' or pag_mode == 'infinite' -%}
+    <div
+      class="pagination pagination--{{ pag_mode }}"
+      id="pagination-load-more"
+      {% if pag_mode == 'infinite' and paginate.next %}
+        x-data="{
+          init() {
+            const obs = new IntersectionObserver((entries) => {
+              if (entries[0].isIntersecting) {
+                obs.disconnect();
+                loadMore({{ paginate.next.url | json }});
+              }
+            }, { rootMargin: '250px' });
+            obs.observe($el);
+          }
+        }"
+      {% endif %}
+    >
+      {%- if paginate.next -%}
+        <button
+          type="button"
+          class="btn btn-secondary"
+          :disabled="loadingMore"
+          @click="loadMore({{ paginate.next.url | json }})"
+        >
+          <span x-show="!loadingMore">{{ 'general.pagination.load_more' | t }}</span>
+          <span x-show="loadingMore" x-cloak>{{ 'accessibility.loading' | t }}...</span>
+        </button>
       {%- endif -%}
-    {%- endfor -%}
+    </div>
+  {%- else -%}
+    <nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">
+      <ul class="pagination__list">
+        {%- if paginate.previous -%}
+          <li class="pagination__item pagination__item--prev">
+            <a href="{{ paginate.previous.url }}" class="pagination__link btn btn-secondary btn-sm" rel="prev" aria-label="{{ 'general.pagination.previous' | t }}">
+              {%- render 'icon-system', icon: 'chevron-left', size: 16 -%}
+              <span>{{ 'general.pagination.previous' | t }}</span>
+            </a>
+          </li>
+        {%- endif -%}
 
-    {%- if paginate.next -%}
-      <li class="pagination__item pagination__item--next">
-        <a href="{{ paginate.next.url }}" class="pagination__link btn btn-secondary btn-sm" rel="next" aria-label="{{ 'general.pagination.next' | t }}">
-          <span>{{ 'general.pagination.next' | t }}</span>
-          {%- render 'icon-system', icon: 'chevron-right', size: 16 -%}
-        </a>
-      </li>
-    {%- endif -%}
-  </ul>
-</nav>
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}
+            <li class="pagination__item">
+              <a href="{{ part.url }}" class="pagination__link" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                {{ part.title }}
+              </a>
+            </li>
+          {%- elsif part.title == paginate.current_page -%}
+            <li class="pagination__item pagination__item--current">
+              <span class="pagination__link pagination__link--current" aria-current="page" aria-label="{{ 'general.pagination.current_page' | t: number: part.title }}">
+                {{ part.title }}
+              </span>
+            </li>
+          {%- else -%}
+            <li class="pagination__item pagination__item--ellipsis" aria-hidden="true">
+              <span>{{ part.title }}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if paginate.next -%}
+          <li class="pagination__item pagination__item--next">
+            <a href="{{ paginate.next.url }}" class="pagination__link btn btn-secondary btn-sm" rel="next" aria-label="{{ 'general.pagination.next' | t }}">
+              <span>{{ 'general.pagination.next' | t }}</span>
+              {%- render 'icon-system', icon: 'chevron-right', size: 16 -%}
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  {%- endif -%}
 {%- endif -%}

@@ -12,7 +12,8 @@
 
   {%- if search.performed -%}
     {%- if search.results_count == 0 -%}
-      <p>{{ 'general.search.no_results_html' | t: terms: search.terms }}</p>
+      {%- assign empty_search = 'general.search.no_results_html' | t: terms: search.terms -%}
+      {%- render 'empty-state', title: 'No results found', message: empty_search, button_label: 'Browse all products' -%}
     {%- else -%}
       <p>{{ 'general.search.results_with_count_and_term' | t: terms: search.terms, count: search.results_count }}</p>
       <div class="grid-products">
