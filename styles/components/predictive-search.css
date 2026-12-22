@@ -104,3 +104,16 @@
   justify-content: center;
   padding: 2rem;
 }
+/* Spotlight Search Modal Variant */
+.predictive-search--spotlight {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.predictive-search--spotlight .predictive-search__panel {
+  width: 100%;
+  margin-top: 0;
+  max-width: 46rem;
+}

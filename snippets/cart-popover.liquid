@@ -1,0 +1,85 @@
+{%- comment -%}
+  Snippet: cart-popover
+  Header-anchored Mini Cart Popover alternative to full-height Cart Drawer.
+{%- endcomment -%}
+
+<div
+  class="ui-popover cart-popover"
+  x-data="{
+    open: false,
+    items: [],
+    count: {{ cart.item_count }},
+    total: {{ cart.total_price }},
+    async toggle() {
+      this.open = !this.open;
+      if (this.open) await this.load();
+    },
+    async load() {
+      try {
+        const res = await fetch('/cart.json');
+        const cart = await res.json();
+        this.items = cart.items || [];
+        this.count = cart.item_count || 0;
+        this.total = cart.total_price || 0;
+      } catch {}
+    },
+    formatMoney(cents) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: window.Shopify?.currency?.active || 'USD'
+      }).format(cents / 100);
+    }
+  }"
+  @cart-open.window="open = true; load()"
+  @click.outside="open = false"
+  @keydown.escape.window="open = false"
+>
+  <button
+    type="button"
+    class="header__action-btn header__cart-btn btn-ghost"
+    aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
+    :aria-expanded="open.toString()"
+    @click="toggle()"
+  >
+    {%- render 'icon-system', icon: 'cart' -%}
+    {%- if cart_icon_bubble -%}
+      <span class="cart-count-bubble" x-show="count > 0" x-text="count" x-cloak aria-hidden="true">{{ cart.item_count }}</span>
+    {%- endif -%}
+  </button>
+
+  <div class="ui-popover__panel cart-popover__panel" x-show="open" x-cloak x-transition>
+    <div class="cart-popover__header">
+      <strong>{{ 'sections.cart.title' | t }} (<span x-text="count"></span>)</strong>
+      <button type="button" class="btn-ghost" @click="open = false" aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon-system', icon: 'close', size: 16 -%}
+      </button>
+    </div>
+
+    <div class="cart-popover__body" x-show="items.length === 0">
+      <p class="text-sm">{{ 'sections.cart.empty' | t }}</p>
+    </div>
+
+    <div class="cart-popover__items" x-show="items.length > 0">
+      <template x-for="item in items.slice(0, 4)" :key="item.key">
+        <a :href="item.url" class="cart-popover__item">
+          <img :src="item.image" :alt="item.product_title" width="48" height="48" class="cart-popover__img">
+          <div class="cart-popover__info">
+            <div class="cart-popover__title" x-text="item.product_title"></div>
+            <div class="cart-popover__meta"><span x-text="item.quantity"></span> &times; <span x-text="formatMoney(item.final_price)"></span></div>
+          </div>
+        </a>
+      </template>
+    </div>
+
+    <div class="cart-popover__footer" x-show="items.length > 0">
+      <div class="cart-popover__subtotal">
+        <span>{{ 'sections.cart.subtotal' | t }}</span>
+        <strong x-text="formatMoney(total)"></strong>
+      </div>
+      <div class="cart-popover__actions">
+        <a href="{{ routes.cart_url }}" class="btn btn-secondary btn-sm btn-full">View cart</a>
+        <a href="{{ routes.checkout_url }}" class="btn btn-primary btn-sm btn-full">{{ 'sections.cart.checkout' | t }}</a>
+      </div>
+    </div>
+  </div>
+</div>

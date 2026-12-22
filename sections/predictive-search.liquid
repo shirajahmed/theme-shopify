@@ -2,7 +2,7 @@
 
 <div
   id="predictive-search"
-  class="predictive-search"
+  class="predictive-search predictive-search--{{ section.settings.search_style | default: 'top-drawer' }}"
   role="dialog"
   aria-modal="true"
   aria-label="{{ 'general.search.search' | t }}"
@@ -92,6 +92,17 @@
 {% schema %}
 {
   "name": "Predictive search",
-  "settings": []
+  "settings": [
+    {
+      "type": "select",
+      "id": "search_style",
+      "label": "Search overlay style",
+      "options": [
+        { "value": "top-drawer", "label": "Top panel" },
+        { "value": "spotlight", "label": "Centered spotlight modal" }
+      ],
+      "default": "top-drawer"
+    }
+  ]
 }
 {% endschema %}

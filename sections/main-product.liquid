@@ -9,7 +9,7 @@
   <div class="product__grid">
     {%- comment -%} Gallery {%- endcomment -%}
     <div class="product__media">
-      {%- render 'product-gallery' -%}
+      {%- render 'product-gallery', gallery_layout: section.settings.gallery_layout -%}
     </div>
 
     {%- comment -%} Block-driven Product Info {%- endcomment -%}
@@ -250,6 +250,17 @@
   "name": "Product information",
   "tag": "section",
   "settings": [
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "label": "Desktop gallery layout",
+      "options": [
+        { "value": "thumbnails-bottom", "label": "Thumbnails below" },
+        { "value": "thumbnails-left", "label": "Thumbnails on left" },
+        { "value": "stacked-grid", "label": "Stacked editorial grid" }
+      ],
+      "default": "thumbnails-bottom"
+    },
     { "type": "checkbox", "id": "show_vendor", "label": "Show vendor (fallback)", "default": true }
   ],
   "blocks": [

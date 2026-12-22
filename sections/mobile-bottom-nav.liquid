@@ -1,0 +1,39 @@
+{%- comment -%} Section: mobile-bottom-nav — Fixed mobile app navigation bar {%- endcomment -%}
+<nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+  <a href="{{ routes.root_url }}" class="mobile-bottom-nav__item" {% if request.page_type == 'index' %}aria-current="page"{% endif %}>
+    {%- render 'icon-system', icon: 'home', size: 20 -%}
+    <span>Home</span>
+  </a>
+
+  <a href="{{ routes.all_products_collection_url }}" class="mobile-bottom-nav__item" {% if request.page_type == 'collection' %}aria-current="page"{% endif %}>
+    {%- render 'icon-system', icon: 'grid', size: 20 -%}
+    <span>Shop</span>
+  </a>
+
+  <button type="button" class="mobile-bottom-nav__item" @click="$dispatch('search-open')">
+    {%- render 'icon-system', icon: 'search', size: 20 -%}
+    <span>Search</span>
+  </button>
+
+  <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="mobile-bottom-nav__item">
+    {%- render 'icon-system', icon: 'account', size: 20 -%}
+    <span>Account</span>
+  </a>
+
+  <button type="button" class="mobile-bottom-nav__item mobile-bottom-nav__cart" @click="$dispatch('cart-open')">
+    {%- render 'icon-system', icon: 'cart', size: 20 -%}
+    <span>Cart</span>
+    {%- if cart.item_count > 0 -%}
+      <span class="cart-count-bubble">{{ cart.item_count }}</span>
+    {%- endif -%}
+  </button>
+</nav>
+
+{% schema %}
+{
+  "name": "Mobile bottom navigation",
+  "tag": "section",
+  "settings": [],
+  "presets": [{ "name": "Mobile bottom navigation" }]
+}
+{% endschema %}

@@ -290,6 +290,17 @@
         "id": "card_show_rating",
         "label": "Show product rating",
         "default": true
+      },
+      {
+        "type": "select",
+        "id": "collection_card_style",
+        "label": "Collection card variant",
+        "options": [
+          { "value": "below", "label": "Text below image" },
+          { "value": "overlay", "label": "Text overlay inside image" },
+          { "value": "pill", "label": "Circular / editorial badge" }
+        ],
+        "default": "below"
       }
     ]
   },
@@ -386,9 +397,10 @@
         "id": "cart_type",
         "label": "Cart type",
         "options": [
-          { "value": "drawer", "label": "Drawer" },
-          { "value": "page", "label": "Page" },
-          { "value": "notification", "label": "Notification" }
+          { "value": "drawer", "label": "Slide-over drawer" },
+          { "value": "popover", "label": "Mini cart popover" },
+          { "value": "page", "label": "Full cart page" },
+          { "value": "notification", "label": "Toast notification" }
         ],
         "default": "drawer"
       }

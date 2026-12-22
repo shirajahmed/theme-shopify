@@ -1,10 +1,13 @@
 {%- comment -%}
   Snippet: product-gallery
-  Interactive product image gallery with thumbnails and touch swipe.
+  Interactive product image gallery supporting 3 layouts:
+  thumbnails-bottom, thumbnails-left, and stacked-grid.
 {%- endcomment -%}
 
+{%- assign layout = gallery_layout | default: 'thumbnails-bottom' -%}
+
 <div
-  class="product-gallery"
+  class="product-gallery product-gallery--{{ layout }}"
   x-data="productGallery"
   @touchstart="onTouchStart($event)"
   @touchend="onTouchEnd($event)"
@@ -14,8 +17,10 @@
       {%- for image in product.images -%}
         <div
           class="product-gallery__slide"
-          x-show="activeIndex === {{ forloop.index0 }}"
-          {% unless forloop.first %}x-cloak{% endunless %}
+          {% if layout != 'stacked-grid' %}
+            x-show="activeIndex === {{ forloop.index0 }}"
+            {% unless forloop.first %}x-cloak{% endunless %}
+          {% endif %}
         >
           {%- assign img_alt = image.alt | default: product.title -%}
           {%- assign img_loading = 'lazy' -%}
@@ -35,7 +40,7 @@
     {%- endif -%}
   </div>
 
-  {%- if product.images.size > 1 -%}
+  {%- if product.images.size > 1 and layout != 'stacked-grid' -%}
     <div class="product-gallery__thumbnails" role="list" aria-label="{{ 'products.product.media.gallery_viewer' | t }}">
       {%- for image in product.images -%}
         <button

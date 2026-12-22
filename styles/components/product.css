@@ -200,3 +200,40 @@
 .product__atc-btn {
   margin-top: 0.5rem;
 }
+/* Product Gallery Variants: Left Thumbnails & Stacked Editorial Grid */
+@media (width >= 768px) {
+  .product-gallery--thumbnails-left {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .product-gallery--thumbnails-left .product-gallery__thumbnails {
+    order: -1;
+    flex-direction: column;
+  }
+
+  .product-gallery--stacked-grid .product-gallery__main {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    background: transparent;
+    border: none;
+    overflow: visible;
+  }
+
+  .product-gallery--stacked-grid .product-gallery__slide {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: rgb(var(--color-surface));
+    border: 1px solid rgb(var(--color-border) / 60%);
+    border-radius: var(--radius-card, var(--radius-md));
+    overflow: hidden;
+  }
+
+  .product-gallery--stacked-grid .product-gallery__slide:first-child {
+    grid-column: span 2;
+  }
+}

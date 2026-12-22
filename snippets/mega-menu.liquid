@@ -1,9 +1,11 @@
 {%- comment -%}
-  Section: mega-menu (snippet used by header)
-  TODO: Implement multi-column dropdown with image support
+  Snippet: mega-menu
+  Supports classic dropdowns and full-width multi-column mega menu panels.
 {%- endcomment -%}
 
-<ul class="mega-menu" role="list">
+{%- assign menu_style = mega_menu_style | default: 'dropdown' -%}
+
+<ul class="mega-menu mega-menu--{{ menu_style }}" role="list">
   {%- for link in menu.links -%}
     <li class="mega-menu__item {% if link.links.size > 0 %}mega-menu__item--has-dropdown{% endif %}">
       <a
@@ -22,17 +24,29 @@
       </a>
 
       {%- if link.links.size > 0 -%}
-        <div class="mega-menu__dropdown" role="region">
-          <ul class="mega-menu__sub-list" role="list">
-            {%- for child_link in link.links -%}
-              <li class="mega-menu__sub-item">
-                <a href="{{ child_link.url }}" class="mega-menu__sub-link" {% if child_link.active %}aria-current="page"{% endif %}>
-                  {{ child_link.title | escape }}
-                </a>
-              </li>
-            {%- endfor -%}
-          </ul>
-          {%- comment -%} TODO: Add featured image/collection block support {%- endcomment -%}
+        <div class="mega-menu__dropdown {% if menu_style == 'full-width' %}mega-menu__dropdown--full{% endif %}" role="region">
+          <div class="{% if menu_style == 'full-width' %}page-width mega-menu__grid{% endif %}">
+            <ul class="mega-menu__sub-list" role="list">
+              {%- for child_link in link.links -%}
+                <li class="mega-menu__sub-item">
+                  <a href="{{ child_link.url }}" class="mega-menu__sub-link" {% if child_link.active %}aria-current="page"{% endif %}>
+                    {{ child_link.title | escape }}
+                  </a>
+                  {%- if child_link.links.size > 0 and menu_style == 'full-width' -%}
+                    <ul class="mega-menu__grandchild-list" role="list">
+                      {%- for grandchild in child_link.links -%}
+                        <li>
+                          <a href="{{ grandchild.url }}" class="mega-menu__grandchild-link">
+                            {{ grandchild.title | escape }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
         </div>
       {%- endif -%}
     </li>

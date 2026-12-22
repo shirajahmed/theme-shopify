@@ -261,3 +261,103 @@
   font-size: 0.9375rem;
   color: rgb(var(--color-secondary));
 }
+/* Header Variants & Sticky Scroll-Up */
+.header--scroll-up {
+  transition: transform var(--duration-base) var(--ease-smooth);
+}
+
+.header--hidden {
+  transform: translateY(-100%);
+}
+
+@media (width >= 768px) {
+  .header--logo-center .header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .header--logo-center .header__nav {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .header--logo-center .header__logo {
+    justify-content: center;
+  }
+
+  .header--logo-center .header__actions {
+    justify-content: flex-end;
+  }
+
+  .header--minimal-drawer .header__menu-toggle {
+    display: flex;
+  }
+}
+
+.mega-menu__dropdown--full {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 4rem;
+  border-radius: 0;
+  padding-block: 2rem;
+}
+
+.mega-menu__dropdown--full .mega-menu__sub-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1.5rem;
+}
+
+.mega-menu__grandchild-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mega-menu__grandchild-link {
+  font-size: 0.8125rem;
+  color: rgb(var(--color-muted));
+}
+
+.mega-menu__grandchild-link:hover {
+  color: rgb(var(--color-foreground));
+}
+/* Mobile Bottom Navigation */
+.mobile-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: rgb(var(--color-background));
+  border-top: 1px solid rgb(var(--color-border));
+  padding-block: 0.45rem;
+}
+
+@media (width >= 768px) {
+  .mobile-bottom-nav {
+    display: none;
+  }
+}
+
+.mobile-bottom-nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  font-size: 0.6875rem;
+  color: rgb(var(--color-secondary));
+}
+
+.mobile-bottom-nav__item[aria-current='page'] {
+  color: rgb(var(--color-foreground));
+  font-weight: 600;
+}

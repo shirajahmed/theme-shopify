@@ -1,11 +1,19 @@
 {%- comment -%}
   Snippet: card-collection
-  Reusable collection card.
+  Supports 3 variants: below (classic), overlay (text inside image), pill (circular).
 {%- endcomment -%}
 
-<article class="card card--collection">
+{%- liquid
+  assign col_style = card_style | default: settings.collection_card_style | default: 'below'
+  assign ratio = image_ratio | default: '4/3'
+  if col_style == 'pill'
+    assign ratio = '1/1'
+  endif
+-%}
+
+<article class="card card--collection card--collection-{{ col_style }}">
   <a href="{{ collection.url }}" class="card__media-link">
-    <div class="card__media" style="aspect-ratio: {{ image_ratio | default: '4/3' }}">
+    <div class="card__media" style="aspect-ratio: {{ ratio }}">
       {%- if collection.image -%}
         {%- render 'responsive-image',
           image: collection.image,
@@ -17,14 +25,26 @@
       {%- else -%}
         {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
       {%- endif -%}
+
+      {%- if col_style == 'overlay' -%}
+        <div class="card--collection__overlay">
+          <h3 class="card__title">{{ collection.title | escape }}</h3>
+          {%- if show_product_count -%}
+            <p class="card__meta">{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
   </a>
-  <div class="card__content">
-    <h3 class="card__title">
-      <a href="{{ collection.url }}">{{ collection.title | escape }}</a>
-    </h3>
-    {%- if show_product_count -%}
-      <p class="card__meta">{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
-    {%- endif -%}
-  </div>
+
+  {%- unless col_style == 'overlay' -%}
+    <div class="card__content">
+      <h3 class="card__title">
+        <a href="{{ collection.url }}">{{ collection.title | escape }}</a>
+      </h3>
+      {%- if show_product_count -%}
+        <p class="card__meta">{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
+      {%- endif -%}
+    </div>
+  {%- endunless -%}
 </article>

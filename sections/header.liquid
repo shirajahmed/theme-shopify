@@ -1,23 +1,35 @@
 {%- comment -%}
   Section: header
-  Online Store 2.0 — supports section groups (header-group).
-  Includes: logo, navigation, search, cart, account.
-  Performance: sticky header uses CSS position:sticky (no JS scroll listener).
+  Online Store 2.0 — 3 Header Variants (logo-left, logo-center, minimal-drawer),
+  sticky modes (always, scroll-up, none), mega menu, dual logos, and Mini Cart Popover support.
 {%- endcomment -%}
 
 {%- liquid
-  assign sticky_header = section.settings.sticky_header
+  assign header_layout = section.settings.header_layout | default: 'logo-left'
+  assign sticky_mode = section.settings.sticky_mode | default: 'always'
   assign show_search = section.settings.show_search
   assign show_account = section.settings.show_account
   assign cart_icon_bubble = section.settings.cart_icon_bubble
 -%}
 
 <header
-  class="header {% if sticky_header %}header--sticky{% endif %}"
+  class="header header--{{ header_layout }} {% if sticky_mode == 'always' %}header--sticky{% elsif sticky_mode == 'scroll-up' %}header--sticky header--scroll-up{% endif %}"
   role="banner"
+  x-data="{
+    hidden: false,
+    lastY: 0,
+    init() {
+      if ('{{ sticky_mode }}' !== 'scroll-up') return;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        this.hidden = y > 120 && y > this.lastY;
+        this.lastY = y;
+      }, { passive: true });
+    }
+  }"
+  :class="{ 'header--hidden': hidden }"
 >
   <div class="page-width header__inner">
-    {%- comment -%} Mobile menu toggle {%- endcomment -%}
     <button
       type="button"
       class="header__menu-toggle btn-ghost"
@@ -28,7 +40,6 @@
       {%- render 'icon-system', icon: 'menu' -%}
     </button>
 
-    {%- comment -%} Logo {%- endcomment -%}
     <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
       {%- if section.settings.logo -%}
         {%- render 'responsive-image',
@@ -54,14 +65,12 @@
       {%- endif -%}
     </a>
 
-    {%- comment -%} Desktop navigation {%- endcomment -%}
-    {%- if section.settings.menu != blank -%}
+    {%- if section.settings.menu != blank and header_layout != 'minimal-drawer' -%}
       <nav class="header__nav" aria-label="{{ 'accessibility.main_menu' | t }}">
-        {%- render 'mega-menu', menu: section.settings.menu -%}
+        {%- render 'mega-menu', menu: section.settings.menu, mega_menu_style: section.settings.mega_menu_style -%}
       </nav>
     {%- endif -%}
 
-    {%- comment -%} Header actions {%- endcomment -%}
     <div class="header__actions">
       {%- if settings.show_theme_toggle -%}
         {%- render 'theme-toggle' -%}
@@ -88,23 +97,36 @@
         </a>
       {%- endif -%}
 
-      <button
-        type="button"
-        href="{{ routes.cart_url }}"
-        class="header__action-btn header__cart-btn btn-ghost"
-        aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
-        @click="$dispatch('cart-open')"
-      >
-        {%- render 'icon-system', icon: 'cart' -%}
-        {%- if cart_icon_bubble and cart.item_count > 0 -%}
-          <span class="cart-count-bubble" aria-hidden="true">{{ cart.item_count }}</span>
-        {%- endif -%}
-      </button>
+      {%- if settings.cart_type == 'page' -%}
+        <a
+          href="{{ routes.cart_url }}"
+          class="header__action-btn header__cart-btn btn-ghost"
+          aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
+        >
+          {%- render 'icon-system', icon: 'cart' -%}
+          {%- if cart_icon_bubble and cart.item_count > 0 -%}
+            <span class="cart-count-bubble" aria-hidden="true">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+      {%- elsif settings.cart_type == 'popover' -%}
+        {%- render 'cart-popover', cart_icon_bubble: cart_icon_bubble -%}
+      {%- else -%}
+        <button
+          type="button"
+          class="header__action-btn header__cart-btn btn-ghost"
+          aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
+          @click="$dispatch('cart-open')"
+        >
+          {%- render 'icon-system', icon: 'cart' -%}
+          {%- if cart_icon_bubble and cart.item_count > 0 -%}
+            <span class="cart-count-bubble" aria-hidden="true">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </button>
+      {%- endif -%}
     </div>
   </div>
 </header>
 
-{%- comment -%} Mobile menu rendered as separate section for focus management {%- endcomment -%}
 {%- render 'mobile-menu', menu: section.settings.menu -%}
 
 {% schema %}
@@ -112,6 +134,38 @@
   "name": "Header",
   "class": "section-header",
   "settings": [
+    {
+      "type": "select",
+      "id": "header_layout",
+      "label": "Header variant",
+      "options": [
+        { "value": "logo-left", "label": "Logo left, nav center" },
+        { "value": "logo-center", "label": "Logo center, nav left" },
+        { "value": "minimal-drawer", "label": "Minimal (drawer menu only)" }
+      ],
+      "default": "logo-left"
+    },
+    {
+      "type": "select",
+      "id": "mega_menu_style",
+      "label": "Desktop menu dropdown style",
+      "options": [
+        { "value": "dropdown", "label": "Compact dropdown" },
+        { "value": "full-width", "label": "Full-width mega menu" }
+      ],
+      "default": "dropdown"
+    },
+    {
+      "type": "select",
+      "id": "sticky_mode",
+      "label": "Sticky header behavior",
+      "options": [
+        { "value": "always", "label": "Always sticky" },
+        { "value": "scroll-up", "label": "Reveal on scroll up" },
+        { "value": "none", "label": "Not sticky" }
+      ],
+      "default": "always"
+    },
     {
       "type": "image_picker",
       "id": "logo",
@@ -137,12 +191,6 @@
       "id": "menu",
       "label": "Menu",
       "default": "main-menu"
-    },
-    {
-      "type": "checkbox",
-      "id": "sticky_header",
-      "label": "Sticky header",
-      "default": true
     },
     {
       "type": "checkbox",

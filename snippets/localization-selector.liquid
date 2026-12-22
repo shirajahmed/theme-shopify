@@ -1,0 +1,56 @@
+{%- comment -%}
+  Snippet: localization-selector
+  Shopify Markets Country/Currency & Language selector.
+  Zero inline onchange handlers — uses Alpine @change submit.
+{%- endcomment -%}
+
+{%- liquid
+  assign show_country = show_country | default: false
+  assign show_language = show_language | default: false
+-%}
+
+{%- if show_country and localization.available_countries.size > 1 or show_language and localization.available_languages.size > 1 -%}
+  <div class="localization-selectors" x-data>
+    {%- if show_country and localization.available_countries.size > 1 -%}
+      {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
+        <label for="FooterCountrySelect" class="sr-only">Country/region</label>
+        <select
+          id="FooterCountrySelect"
+          name="country_code"
+          class="localization-select"
+          @change="$el.closest('form').submit()"
+        >
+          {%- for country in localization.available_countries -%}
+            <option
+              value="{{ country.iso_code }}"
+              {% if country.iso_code == localization.country.iso_code %}selected{% endif %}
+            >
+              {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- endform -%}
+    {%- endif -%}
+
+    {%- if show_language and localization.available_languages.size > 1 -%}
+      {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
+        <label for="FooterLanguageSelect" class="sr-only">Language</label>
+        <select
+          id="FooterLanguageSelect"
+          name="locale_code"
+          class="localization-select"
+          @change="$el.closest('form').submit()"
+        >
+          {%- for language in localization.available_languages -%}
+            <option
+              value="{{ language.iso_code }}"
+              {% if language.iso_code == localization.language.iso_code %}selected{% endif %}
+            >
+              {{ language.endonym_name | capitalize }}
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}
