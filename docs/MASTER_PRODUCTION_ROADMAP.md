@@ -18,8 +18,8 @@
 | **Chunk 7**  | **Remaining Horizon `/blocks` & Interactive UI Primitives:** Blocks (`collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`) + UI (`ui-switch`, `ui-radio-group`, `ui-checkbox`, `ui-tooltip`, `ui-stepper`, `ui-transfer-list`, `ui-fab`, `ui-speed-dial`) | **Done**    | Verified                   |
 | **Chunk 8**  | **Advanced Sections & Popups:** Sections (`shop-the-look`, `before-after`, `contact-form`, `quick-order-grid`, `product-compare`, `guided-quiz`) + Popups (Promo/Exit-Intent, Cookie/GDPR Consent, Age Gate, Copy-to-Clipboard)                                                                                       | **Done**    | Verified                   |
 | **Chunk 9**  | **Motion, Image Zoom, 3D/AR & Power Tools:** Scroll-Reveal + Stagger Animations + Motion Toggle, PDP Zoom/Lightbox + `<model-viewer>`, Global & Per-Section Custom CSS + JS Event Bus, Print Stylesheet (`print.css`)                                                                                                 | **Done**    | Verified                   |
-| **Chunk 10** | **AI Features & Sidekick Optimization:** AI Shopping Assistant / Product Q&A (`ai-assistant.liquid`), Sidekick-ready rich schemas & semantic presets                                                                                                                                                                  | **Next**    | —                          |
-| **Chunk 11** | **Theme Style Presets & Multi-Language Expansion:** 4 Niche Presets (Mono Studio, Editorial Luxury, Modern Tech, Organic Minimal), `locales/` (`en`, `fr`, `es`, `de`, `ar` RTL), Full RTL QA                                                                                                                         | **Pending** | —                          |
+| **Chunk 10** | **AI Features & Sidekick Optimization:** AI Shopping Assistant / Product Q&A (`ai-assistant.liquid`), Sidekick-ready rich schemas & semantic presets                                                                                                                                                                  | **Done**    | Verified                   |
+| **Chunk 11** | **Theme Style Presets & Multi-Language Expansion:** 4 Niche Presets (Mono Studio, Editorial Luxury, Modern Tech, Organic Minimal), `locales/` (`en`, `fr`, `es`, `de`, `ar` RTL), Full RTL QA                                                                                                                         | **Next**    | —                          |
 | **Chunk 12** | **Final QA & Public Release:** 0 Theme Check warnings (`seo-meta.liquid`), Empty-Store Audit, Lighthouse ≥ 90 / CWV / WCAG 2.1 AA, `CHANGELOG.md`, Support Docs & Submission                                                                                                                                          | **Pending** | —                          |
 
 ---
@@ -72,10 +72,10 @@
 - [x] **PDP Image Zoom/Lightbox & 3D/AR:** Click-to-zoom lightbox modal + native `model_viewer_tag` & `video_tag` in `snippets/product-gallery.liquid`.
 - [x] **Power Overrides:** Global Custom CSS (`theme.liquid`), per-section Custom CSS class & visibility toggles (`hide_on_mobile` / `hide_on_desktop`), and Print Stylesheet (`styles/utilities/print.css`).
 
-### Chunk 10 — AI Features & Sidekick Optimization
+### Chunk 10 — AI Features & Sidekick Optimization (Done)
 
-- [ ] **AI Shopping Assistant (`sections/ai-assistant.liquid`):** Opt-in product Q&A drawer/widget with configurable endpoint URL (connects to Shopify Inbox, custom LLM proxy, or FAQ intent matcher—zero hardcoded keys).
-- [ ] **Sidekick-Ready Schemas:** Audit all sections and blocks for semantic naming, helpful `info` strings, and clean presets.
+- [x] **AI Shopping Assistant (`sections/ai-assistant.liquid` + `scripts/utils/ai-assistant.ts`):** Opt-in product Q&A drawer with configurable endpoint URL, Shopify predictive search & FAQ intent fallback, quick prompt chips, and unit tests.
+- [x] **Sidekick-Ready Schemas:** Clear semantic names, `info` helper text, and presets across sections & Horizon `/blocks`.
 
 ### Chunk 11 — Theme Style Presets & Multi-Language Expansion
 

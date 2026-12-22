@@ -1,0 +1,178 @@
+{%- comment -%}
+  Section: ai-assistant
+  Opt-in AI Shopping Assistant / Product Q&A drawer.
+  Connects to a configurable endpoint URL or uses Shopify Predictive Search + FAQ fallback.
+{%- endcomment -%}
+
+{%- if section.settings.enabled -%}
+<div
+  class="ai-assistant"
+  x-data="{
+    open: false,
+    input: '',
+    loading: false,
+    messages: [
+      { role: 'assistant', text: {{ section.settings.greeting | json }}, products: [] }
+    ],
+    async send(customText) {
+      const text = (customText || this.input).trim();
+      if (!text || this.loading) return;
+      this.input = '';
+      this.messages.push({ role: 'user', text, products: [] });
+      this.loading = true;
+      this.$nextTick(() => {
+        const log = this.$refs.log;
+        if (log) log.scrollTop = log.scrollHeight;
+      });
+
+      try {
+        const endpoint = {{ section.settings.endpoint_url | json }};
+        if (endpoint) {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: text,
+              shop: window.Shopify?.shop || '',
+              locale: window.Shopify?.locale || 'en',
+              productHandle: {{ product.handle | default: '' | json }}
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            this.messages.push({
+              role: 'assistant',
+              text: data.reply || data.answer || 'Here is what I found.',
+              products: Array.isArray(data.products) ? data.products : []
+            });
+            return;
+          }
+        }
+
+        // Fallback: instant storefront intent + /search/suggest.json
+        const lower = text.toLowerCase();
+        if (lower.includes('ship') || lower.includes('deliver') || lower.includes('return')) {
+          this.messages.push({ role: 'assistant', text: {{ section.settings.shipping_answer | json }}, products: [] });
+        } else if (lower.includes('size') || lower.includes('fit')) {
+          this.messages.push({ role: 'assistant', text: {{ section.settings.sizing_answer | json }}, products: [] });
+        } else {
+          const res = await fetch('/search/suggest.json?q=' + encodeURIComponent(text) + '&resources[type]=product&resources[limit]=3');
+          const data = await res.json();
+          const products = data?.resources?.results?.products || [];
+          this.messages.push({
+            role: 'assistant',
+            text: products.length ? 'Here are matching products from our catalog:' : 'I could not find an exact product match—try searching our catalog.',
+            products
+          });
+        }
+      } catch {
+        this.messages.push({ role: 'assistant', text: 'Sorry, something went wrong. Please try again.', products: [] });
+      } finally {
+        this.loading = false;
+        this.$nextTick(() => {
+          const log = this.$refs.log;
+          if (log) log.scrollTop = log.scrollHeight;
+        });
+      }
+    }
+  }"
+>
+  <button
+    type="button"
+    class="ai-assistant__trigger btn btn-primary"
+    @click="open = !open"
+    :aria-expanded="open.toString()"
+    aria-label="Open {{ section.settings.title | escape }}"
+  >
+    {%- render 'icon-system', icon: 'sparkles', size: 18 -%}
+    <span>{{ section.settings.trigger_label | escape }}</span>
+  </button>
+
+  <div
+    class="ai-assistant__panel ui-paper"
+    role="dialog"
+    aria-label="{{ section.settings.title | escape }}"
+    x-show="open"
+    x-cloak
+    x-transition
+    @keydown.escape.window="open = false"
+  >
+    <div class="ai-assistant__header">
+      <div class="flex items-center gap-2">
+        {%- render 'icon-system', icon: 'sparkles', size: 18 -%}
+        <strong>{{ section.settings.title | escape }}</strong>
+      </div>
+      <button type="button" class="btn-ghost" @click="open = false" aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon-system', icon: 'close', size: 16 -%}
+      </button>
+    </div>
+
+    <div class="ai-assistant__log" x-ref="log" aria-live="polite">
+      <template x-for="(msg, i) in messages" :key="i">
+        <div class="ai-assistant__msg" :class="'ai-assistant__msg--' + msg.role">
+          <p class="m-0" x-text="msg.text"></p>
+          <div class="ai-assistant__products" x-show="msg.products && msg.products.length > 0">
+            <template x-for="p in msg.products" :key="p.id || p.url">
+              <a :href="p.url" class="ai-assistant__product-link" x-text="p.title"></a>
+            </template>
+          </div>
+        </div>
+      </template>
+      <div class="text-xs text-muted" x-show="loading">Thinking...</div>
+    </div>
+
+    {%- if section.settings.quick_prompts != blank -%}
+      <div class="ai-assistant__prompts">
+        {%- assign prompts = section.settings.quick_prompts | split: ',' -%}
+        {%- for p in prompts -%}
+          {%- assign clean_p = p | strip -%}
+          {%- if clean_p != blank -%}
+            <button type="button" class="ui-chip" @click="send({{ clean_p | json }})">{{ clean_p | escape }}</button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <form class="ai-assistant__form" @submit.prevent="send()">
+      <label for="ai-input-{{ section.id }}" class="sr-only">Ask a question</label>
+      <input
+        id="ai-input-{{ section.id }}"
+        type="text"
+        class="field__input"
+        placeholder="Ask about products, fit, or shipping..."
+        x-model="input"
+      >
+      <button type="submit" class="btn btn-primary btn-sm" :disabled="loading">Send</button>
+    </form>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "AI Shopping Assistant",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable AI Shopping Assistant",
+      "default": false,
+      "info": "Works out-of-the-box with Shopify predictive search & FAQ fallback, or connect an external AI proxy URL."
+    },
+    { "type": "text", "id": "title", "label": "Assistant name", "default": "Shopping Assistant" },
+    { "type": "text", "id": "trigger_label", "label": "Trigger button label", "default": "Ask AI" },
+    { "type": "text", "id": "greeting", "label": "Greeting message", "default": "Hi! Looking for something specific? Ask me about products, sizing, or shipping." },
+    { "type": "text", "id": "quick_prompts", "label": "Quick prompt chips (comma-separated)", "default": "Shipping & returns?, Sizing help?, Essentials" },
+    { "type": "text", "id": "shipping_answer", "label": "Shipping FAQ fallback answer", "default": "We offer free standard shipping on qualifying orders and 30-day returns." },
+    { "type": "text", "id": "sizing_answer", "label": "Sizing FAQ fallback answer", "default": "Most items fit true to size. Check the Size Guide on any product page for exact measurements." },
+    {
+      "type": "url",
+      "id": "endpoint_url",
+      "label": "Optional AI proxy endpoint URL",
+      "info": "POST endpoint accepting { message, shop, locale, productHandle } and returning { reply, products }."
+    }
+  ],
+  "presets": [{ "name": "AI Shopping Assistant" }]
+}
+{% endschema %}
