@@ -203,3 +203,44 @@
 .card--collection-pill .card__content {
   align-items: center;
 }
+/* Wishlist Toggle on Card & PDP */
+.card__wishlist-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: var(--radius-full);
+  background: rgb(var(--color-background) / 92%);
+  color: rgb(var(--color-foreground));
+  border: 1px solid rgb(var(--color-border));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--duration-fast) var(--ease-smooth),
+    background-color var(--duration-fast) var(--ease-smooth),
+    color var(--duration-fast) var(--ease-smooth);
+}
+
+.card__wishlist-btn:hover {
+  transform: scale(1.06);
+}
+
+.card__wishlist-btn.is-active,
+.product__wishlist-btn.is-active {
+  color: rgb(var(--color-error));
+}
+
+.card__wishlist-btn.is-active svg,
+.product__wishlist-btn.is-active svg {
+  fill: currentcolor;
+}
+
+.wishlist-drawer__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}

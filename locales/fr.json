@@ -50,6 +50,9 @@
       "sold_out": "Épuisé",
       "choose_options": "Choisir les options",
       "quick_view": "Aperçu rapide",
+      "wishlist_add": "Ajouter aux favoris",
+      "wishlist_saved": "Enregistré dans les favoris",
+      "wishlist_toggle": "Basculer les favoris pour {{ title }}",
       "new": "Nouveau",
       "price": {
         "regular_price": "Prix normal",
@@ -107,6 +110,13 @@
     },
     "footer": {
       "payment_methods": "Moyens de paiement"
+    },
+    "wishlist": {
+      "title": "Favoris",
+      "empty": "Votre liste de favoris est vide.",
+      "move_to_cart": "Ajouter au panier",
+      "clear_all": "Tout effacer",
+      "view_page": "Voir tous les favoris"
     }
   },
   "customer": {

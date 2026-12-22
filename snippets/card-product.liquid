@@ -31,6 +31,9 @@
   if show_rating == nil
     assign show_rating = settings.card_show_rating
   endif
+  if show_wishlist == nil
+    assign show_wishlist = settings.card_show_wishlist
+  endif
 -%}
 
 <article
@@ -62,6 +65,19 @@
 
     {%- if show_badges -%}
       {%- render 'product-badges', product: product -%}
+    {%- endif -%}
+
+    {%- if settings.enable_wishlist and show_wishlist -%}
+      <button
+        type="button"
+        class="card__wishlist-btn"
+        :class="{ 'is-active': $store.wishlist.has({{ product.handle | json }}) }"
+        :aria-pressed="$store.wishlist.has({{ product.handle | json }}).toString()"
+        @click.prevent="$store.wishlist.toggle({{ product.handle | json }}, {{ product.title | json }})"
+        aria-label="{{ 'products.product.wishlist_toggle' | t: title: product.title | escape }}"
+      >
+        {%- render 'icon-system', icon: 'heart', size: 16 -%}
+      </button>
     {%- endif -%}
 
     {%- if show_quick_view -%}
@@ -100,7 +116,7 @@
               <span
                 class="card__swatch"
                 title="{{ value | escape }}"
-                style="background-color: {{ value | handleize }};"
+                style="{%- render 'swatch-style', value: value -%}"
               ></span>
             {%- endfor -%}
             {%- if option.values.size > 5 -%}

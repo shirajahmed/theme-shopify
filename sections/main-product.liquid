@@ -145,6 +145,22 @@
                 {%- render 'social-sharing' -%}
               </div>
 
+            {%- when 'wishlist' -%}
+              {%- if settings.enable_wishlist -%}
+                <div class="product__wishlist" {{ block.shopify_attributes }}>
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-full product__wishlist-btn"
+                    :class="{ 'is-active': $store.wishlist.has({{ product.handle | json }}) }"
+                    :aria-pressed="$store.wishlist.has({{ product.handle | json }}).toString()"
+                    @click="$store.wishlist.toggle({{ product.handle | json }}, {{ product.title | json }})"
+                  >
+                    {%- render 'icon-system', icon: 'heart', size: 18 -%}
+                    <span x-text="$store.wishlist.has({{ product.handle | json }}) ? {{ 'products.product.wishlist_saved' | t | json }} : {{ 'products.product.wishlist_add' | t | json }}"></span>
+                  </button>
+                </div>
+              {%- endif -%}
+
             {%- when 'custom_liquid' -%}
               <div {{ block.shopify_attributes }}>
                 {{ block.settings.custom_liquid }}
@@ -303,6 +319,7 @@
       ]
     },
     { "type": "share", "name": "Share", "limit": 1 },
+    { "type": "wishlist", "name": "Wishlist button", "limit": 1 },
     {
       "type": "custom_liquid",
       "name": "Custom Liquid",

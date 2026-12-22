@@ -30,6 +30,7 @@
             "icon": "truck"
           }
         },
+        "wishlist": { "type": "wishlist" },
         "share": { "type": "share" }
       },
       "block_order": [
@@ -40,6 +41,7 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "wishlist",
         "description",
         "shipping_tab",
         "share"

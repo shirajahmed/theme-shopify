@@ -1,0 +1,36 @@
+{%- comment -%}
+  Snippet: swatch-style
+  Outputs inline CSS background-image/color for a product option value.
+  Supports native Shopify `value.swatch` (Markets/Combined Listings) + `settings.swatch_map` fallback.
+{%- endcomment -%}
+{%- liquid
+  assign swatch_style = ''
+  if value.swatch.image != blank
+    assign swatch_img = value.swatch.image | image_url: width: 80
+    assign swatch_style = 'background-image: url(' | append: swatch_img | append: '); background-size: cover;'
+  elsif value.swatch.color != blank
+    assign swatch_style = 'background-color: ' | append: value.swatch.color | append: ';'
+  else
+    assign val_lower = value | downcase | strip
+    assign resolved_hex = ''
+    if settings.swatch_map != blank
+      assign entries = settings.swatch_map | split: ','
+      for entry in entries
+        assign parts = entry | split: ':'
+        if parts.size == 2
+          assign entry_name = parts[0] | downcase | strip
+          if entry_name == val_lower
+            assign resolved_hex = parts[1] | strip
+            break
+          endif
+        endif
+      endfor
+    endif
+    if resolved_hex != blank
+      assign swatch_style = 'background-color: ' | append: resolved_hex | append: ';'
+    else
+      assign fallback_color = value | handleize
+      assign swatch_style = 'background-color: ' | append: fallback_color | append: ';'
+    endif
+  endif
+-%}{{ swatch_style }}

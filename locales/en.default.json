@@ -50,6 +50,9 @@
       "sold_out": "Sold out",
       "choose_options": "Choose options",
       "quick_view": "Quick view",
+      "wishlist_add": "Save to wishlist",
+      "wishlist_saved": "Saved in wishlist",
+      "wishlist_toggle": "Toggle wishlist for {{ title }}",
       "new": "New",
       "price": {
         "regular_price": "Regular price",
@@ -107,6 +110,13 @@
     },
     "footer": {
       "payment_methods": "Payment methods"
+    },
+    "wishlist": {
+      "title": "Wishlist",
+      "empty": "Your wishlist is currently empty.",
+      "move_to_cart": "Move to cart",
+      "clear_all": "Clear all",
+      "view_page": "View full wishlist"
     }
   },
   "customer": {

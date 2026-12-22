@@ -12,8 +12,8 @@
 | **Chunk 1**  | Dark/Light Engine (`InitColorSchemeScript`), Base UI Primitives (`ui.css`, Toast, Alert), Compliance (no inline JS), `password` & 7 Customer Templates                                                                                                                                                                | **Done**    | 110 files, 0 errors        |
 | **Chunk 2**  | 3 Header Variants, Full-Width Mega Menu, Mobile Bottom Nav, 3 Footer Variants, Localization, Follow on Shop, 3 Collection Card Variants, Mini Cart Popover, Spotlight Search, 3 Product Gallery Layouts, RTL Drawer                                                                                                   | **Done**    | 113 files, 0 errors        |
 | **Chunk 3**  | **Cart Conversion Pack:** Free Shipping Bar, Cart Upsells, Gift Wrap & Autosize Order Note, Delivery Date/Time Picker, Bundles & Line Discounts, `@app` in Cart                                                                                                                                                       | **Done**    | Verified                   |
-| **Chunk 4**  | **Wishlist System:** `$store.wishlist`, Card & PDP Heart Toggle, Header Counter, Wishlist Drawer & `page.wishlist.json`                                                                                                                                                                                               | **Next**    | —                          |
-| **Chunk 5**  | **PDP Merchandising & Native Shopify Commerce:** Native Swatches (`value.swatch`), Selling Plans / Subscriptions, Shop Pay (`payment_terms`), Gift Card Recipient Form, Stock Scarcity, Store Pickup Drawer, Size Guide Modal (`ui-table`), Rating Breakdown Chart, Pre-Order / Back-in-Stock                         | **Pending** | —                          |
+| **Chunk 4**  | **Wishlist System:** `$store.wishlist`, Card & PDP Heart Toggle, Header Counter, Wishlist Drawer & `page.wishlist.json`                                                                                                                                                                                               | **Done**    | Verified                   |
+| **Chunk 5**  | **PDP Merchandising & Native Shopify Commerce:** Native Swatches (`value.swatch`), Selling Plans / Subscriptions, Shop Pay (`payment_terms`), Gift Card Recipient Form, Stock Scarcity, Store Pickup Drawer, Size Guide Modal (`ui-table`), Rating Breakdown Chart, Pre-Order / Back-in-Stock                         | **Next**    | —                          |
 | **Chunk 6**  | **Collection & Search Power Features:** Dual-Thumb Price Range Slider, Load-More / Infinite Scroll Pagination, Grid/List Switcher (`Button Group`), Tree View Category Explorer, Tabbed Predictive Search, Empty State Illustrations                                                                                  | **Pending** | —                          |
 | **Chunk 7**  | **Remaining Horizon `/blocks` & Interactive UI Primitives:** Blocks (`collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`) + UI (`ui-switch`, `ui-radio-group`, `ui-checkbox`, `ui-tooltip`, `ui-stepper`, `ui-transfer-list`, `ui-fab`, `ui-speed-dial`) | **Pending** | —                          |
 | **Chunk 8**  | **Advanced Sections & Popups:** Sections (`shop-the-look`, `before-after`, `contact-form`, `quick-order-grid`, `product-compare`, `guided-quiz`) + Popups (Promo/Exit-Intent, Cookie/GDPR Consent, Age Gate, Copy-to-Clipboard)                                                                                       | **Pending** | —                          |
@@ -34,11 +34,11 @@
 - [x] **Delivery Date & Pickup Time Slot Picker (Date/Time Picker):** Styled date/time inputs with weekend/blackout validation saved to `cart.attributes`.
 - [x] **Shopify Bundles & Automatic Discounts:** Render `item.item_components` and `item.line_level_discount_allocations` + `cart.cart_level_discount_applications` in Cart Drawer & Cart Page + `@app` blocks in `main-cart.liquid`.
 
-### Chunk 4 — Wishlist System
+### Chunk 4 — Wishlist System (Done)
 
-- [ ] **Wishlist Store (`scripts/wishlist.ts`):** Persistent `localStorage` store + optional Customer Metafield sync adapter (`$store.wishlist`).
-- [ ] **Heart Toggle Button:** Conditional toggle on Product Cards (`card_show_wishlist`) and PDP (`wishlist` block) + Toast notification feedback.
-- [ ] **Header Counter & Wishlist Drawer / Page (`templates/page.wishlist.json`):** View saved items, move directly to cart, or clear list.
+- [x] **Wishlist Store (`scripts/utils/wishlist.ts` + `$store.wishlist`):** Persistent `localStorage` store + `wishlist:updated` event + Toast feedback.
+- [x] **Heart Toggle Button:** Conditional toggle on Product Cards (`card_show_wishlist`) and PDP (`wishlist` block) + Toast notification feedback.
+- [x] **Header Counter & Wishlist Drawer / Page (`templates/page.wishlist.json`):** View saved items, move directly to cart, or clear list.
 
 ### Chunk 5 — PDP Merchandising & Native Shopify Commerce
 
@@ -151,7 +151,7 @@
 | **Switch**                       | `.ui-switch` (CSS built) + toggle widgets                   | Partial  | Chunk 7      |
 | **Text Field**                   | `.field` / `.field__input` (Auth, Cart, Search, Newsletter) | **Done** | Chunk 0 / 1  |
 | **Transfer List**                | `.ui-transfer-list` (Custom Bundle / Gift Box builder)      | Planned  | Chunk 7      |
-| **Toggle Button**                | Variant buttons (`aria-pressed`), Wishlist heart toggle     | Partial  | Chunk 4      |
+| **Toggle Button**                | Variant buttons (`aria-pressed`), Wishlist heart toggle     | **Done** | Chunk 4      |
 
 ### B. Data Display (9 Components)
 

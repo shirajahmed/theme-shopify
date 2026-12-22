@@ -1,0 +1,58 @@
+{%- comment -%}
+  Snippet: rating-breakdown
+  Accessible 5-to-1 star distribution chart + True-to-Size Fit scale meter.
+{%- endcomment -%}
+
+{%- liquid
+  assign avg = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value | default: 4.8 | times: 1.0
+  assign count = product.metafields.reviews.rating_count.value | default: 0
+  assign pct_5 = block.settings.pct_5 | default: 78
+  assign pct_4 = block.settings.pct_4 | default: 14
+  assign pct_3 = block.settings.pct_3 | default: 5
+  assign pct_2 = block.settings.pct_2 | default: 2
+  assign pct_1 = block.settings.pct_1 | default: 1
+  assign fit_position = block.settings.fit_position | default: 50
+-%}
+
+<div class="rating-breakdown ui-paper" {{ block.shopify_attributes }}>
+  <div class="rating-breakdown__header">
+    <div>
+      <strong class="rating-breakdown__score">{{ avg | round: 1 }}</strong>
+      <span class="rating-breakdown__max">/ 5</span>
+    </div>
+    {%- if count > 0 -%}
+      <span class="rating-breakdown__count">{{ count }} reviews</span>
+    {%- else -%}
+      <span class="rating-breakdown__count">Customer Rating Summary</span>
+    {%- endif -%}
+  </div>
+
+  <div class="rating-breakdown__bars">
+    {%- assign pcts = pct_5 | append: ',' | append: pct_4 | append: ',' | append: pct_3 | append: ',' | append: pct_2 | append: ',' | append: pct_1 | split: ',' -%}
+    {%- for idx in (0..4) -%}
+      {%- assign star_num = 5 | minus: idx -%}
+      {%- assign pct_val = pcts[idx] | plus: 0 -%}
+      <div class="rating-breakdown__row">
+        <span class="rating-breakdown__label">{{ star_num }} ★</span>
+        <div class="ui-progress">
+          <div class="ui-progress__bar" style="width: {{ pct_val }}%;"></div>
+        </div>
+        <span class="rating-breakdown__pct">{{ pct_val }}%</span>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if block.settings.show_fit_scale -%}
+    <div class="fit-scale">
+      <div class="fit-scale__title">Fit Feedback</div>
+      <div class="fit-scale__track">
+        <span class="fit-scale__marker" style="left: {{ fit_position }}%;"></span>
+      </div>
+      <div class="fit-scale__labels">
+        <span>Runs small</span>
+        <span>True to size</span>
+        <span>Runs large</span>
+      </div>
+    </div>
+  {%- endif -%}
+</div>

@@ -36,6 +36,8 @@
     "card_show_hover_image": true,
     "card_show_vendor": false,
     "card_show_rating": true,
+    "card_show_wishlist": true,
+    "swatch_map": "Black:#111111, White:#ffffff, Ivory:#f8f6f0, Sand:#d6cbb8, Charcoal:#363636, Navy:#1b263b, Olive:#556b2f",
     "collection_card_style": "below",
     "page_width": 1280,
     "section_spacing": 64,
@@ -48,6 +50,7 @@
     "enable_gift_wrap": true,
     "enable_delivery_picker": true,
     "delivery_disable_weekends": true,
-    "enable_cart_upsells": true
+    "enable_cart_upsells": true,
+    "enable_wishlist": true
   }
 }

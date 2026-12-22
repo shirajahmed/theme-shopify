@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
+import { readWishlistHandles, writeWishlistHandles, toggleWishlistHandle } from './utils/wishlist';
 
 Alpine.plugin(focus);
 
@@ -80,6 +81,47 @@ Alpine.store('toast', {
 
   dismiss(id: number) {
     this.items = this.items.filter((t: ToastItem) => t.id !== id);
+  },
+});
+
+Alpine.store('wishlist', {
+  handles: readWishlistHandles(),
+
+  get count(): number {
+    return this.handles.length;
+  },
+
+  has(handle: string): boolean {
+    return this.handles.includes(handle);
+  },
+
+  toggle(handle: string, title?: string): boolean {
+    const { next, added } = toggleWishlistHandle(this.handles, handle);
+    this.handles = next;
+    writeWishlistHandles(next);
+    window.__theme?.emit('wishlist:updated', { handles: next, handle, added });
+    const toast = Alpine.store('toast') as { show: (msg: string, variant?: string) => void };
+    if (toast) {
+      toast.show(
+        added
+          ? `${title ? title + ' saved' : 'Saved'} to wishlist`
+          : `${title ? title + ' removed' : 'Removed'} from wishlist`,
+        added ? 'success' : 'info'
+      );
+    }
+    return added;
+  },
+
+  remove(handle: string): void {
+    this.handles = this.handles.filter((h: string) => h !== handle);
+    writeWishlistHandles(this.handles);
+    window.__theme?.emit('wishlist:updated', { handles: this.handles, handle, added: false });
+  },
+
+  clear(): void {
+    this.handles = [];
+    writeWishlistHandles([]);
+    window.__theme?.emit('wishlist:updated', { handles: [], added: false });
   },
 });
 

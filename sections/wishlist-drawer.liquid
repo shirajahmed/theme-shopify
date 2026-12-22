@@ -1,0 +1,150 @@
+{%- comment -%} Section: wishlist-drawer — Slide-over Wishlist Drawer {%- endcomment -%}
+{%- if settings.enable_wishlist -%}
+<div
+  id="wishlist-drawer"
+  class="cart-drawer wishlist-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'sections.wishlist.title' | t }}"
+  x-data="{
+    open: false,
+    items: [],
+    loading: false,
+    async openDrawer() {
+      this.open = true;
+      document.body.style.overflow = 'hidden';
+      this.$nextTick(() => this.$refs.closeBtn?.focus());
+      await this.loadProducts();
+    },
+    close() {
+      this.open = false;
+      document.body.style.overflow = '';
+    },
+    async loadProducts() {
+      const handles = Alpine.store('wishlist').handles;
+      if (!handles.length) {
+        this.items = [];
+        return;
+      }
+      this.loading = true;
+      try {
+        const res = await Promise.all(
+          handles.map(h => fetch('/products/' + h + '.js').then(r => r.ok ? r.json() : null).catch(() => null))
+        );
+        this.items = res.filter(Boolean);
+      } finally {
+        this.loading = false;
+      }
+    },
+    async moveToCart(item) {
+      const variant = item.variants?.find(v => v.available) || item.variants?.[0];
+      if (!variant) return;
+      const res = await fetch('/cart/add.json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: variant.id, quantity: 1 })
+      });
+      if (res.ok) {
+        const added = await res.json();
+        window.__theme?.emit('cart:added', added);
+        this.close();
+        window.dispatchEvent(new CustomEvent('cart-open'));
+      }
+    },
+    formatMoney(cents) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: window.Shopify?.currency?.active || 'USD'
+      }).format(cents / 100);
+    }
+  }"
+  x-show="open"
+  x-cloak
+  @wishlist-open.window="openDrawer()"
+  @wishlist:updated.window="if (open) loadProducts()"
+  @keydown.escape.window="close()"
+>
+  <div class="cart-drawer__overlay" @click="close()" aria-hidden="true"></div>
+
+  <div class="cart-drawer__panel">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">{{ 'sections.wishlist.title' | t }} (<span x-text="$store.wishlist.count"></span>)</h2>
+      <button
+        type="button"
+        class="cart-drawer__close btn-ghost"
+        x-ref="closeBtn"
+        @click="close()"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {%- render 'icon-system', icon: 'close' -%}
+      </button>
+    </div>
+
+    <div class="cart-drawer__body" aria-live="polite">
+      <div class="cart-drawer__empty" x-show="!loading && items.length === 0">
+        <p>{{ 'sections.wishlist.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-secondary" @click="close()">
+          {{ 'general.continue_shopping' | t }}
+        </a>
+      </div>
+
+      <div class="cart-drawer__items" x-show="!loading && items.length > 0">
+        <template x-for="item in items" :key="item.id">
+          <div class="cart-drawer__item">
+            <a :href="item.url" class="cart-drawer__item-image-link">
+              <img :src="item.featured_image" :alt="item.title" width="80" height="80" loading="lazy" class="cart-drawer__item-image">
+            </a>
+            <div class="cart-drawer__item-info">
+              <p class="cart-drawer__item-title">
+                <a :href="item.url" x-text="item.title"></a>
+              </p>
+              <p class="cart-drawer__item-price" x-text="formatMoney(item.price)"></p>
+              <div class="wishlist-drawer__actions">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  :disabled="!item.available"
+                  @click="moveToCart(item)"
+                  x-text="item.available ? {{ 'sections.wishlist.move_to_cart' | t | json }} : {{ 'products.product.sold_out' | t | json }}"
+                ></button>
+                <button
+                  type="button"
+                  class="btn-ghost"
+                  aria-label="Remove from wishlist"
+                  @click="$store.wishlist.remove(item.handle); items = items.filter(i => i.handle !== item.handle)"
+                >
+                  {%- render 'icon-system', icon: 'trash', size: 14 -%}
+                </button>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <div class="cart-drawer__footer" x-show="items.length > 0">
+      <div class="cart-drawer__cta-row">
+        <button type="button" class="btn btn-secondary btn-full" @click="$store.wishlist.clear(); items = []">
+          {{ 'sections.wishlist.clear_all' | t }}
+        </button>
+        {%- if settings.wishlist_page != blank -%}
+          <a href="{{ settings.wishlist_page.url }}" class="btn btn-primary btn-full">
+            {{ 'sections.wishlist.view_page' | t }}
+          </a>
+        {%- else -%}
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary btn-full" @click="close()">
+            {{ 'general.continue_shopping' | t }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Wishlist drawer",
+  "settings": []
+}
+{% endschema %}

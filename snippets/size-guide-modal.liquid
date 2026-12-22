@@ -1,0 +1,53 @@
+{%- comment -%}
+  Snippet: size-guide-modal
+  Trigger button + accessible modal rendering page content or default .ui-table size chart.
+{%- endcomment -%}
+
+<div class="size-guide" x-data="{ open: false }">
+  <button type="button" class="size-guide__trigger" @click="open = true">
+    {{ label | default: 'Size guide' | escape }}
+  </button>
+
+  <div
+    class="quick-view-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ label | default: 'Size guide' | escape }}"
+    x-show="open"
+    x-cloak
+    @keydown.escape.window="open = false"
+  >
+    <div class="quick-view-modal__overlay" @click="open = false" aria-hidden="true"></div>
+    <div class="quick-view-modal__panel size-guide__panel">
+      <button type="button" class="quick-view-modal__close btn-ghost" @click="open = false" aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon-system', icon: 'close' -%}
+      </button>
+      <div class="quick-view-modal__body">
+        <h2 class="mb-4">{{ label | default: 'Size guide' | escape }}</h2>
+        {%- if guide_page != blank and guide_page.content != blank -%}
+          <div class="rte">{{ guide_page.content }}</div>
+        {%- else -%}
+          <div class="ui-table-wrap">
+            <table class="ui-table">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Chest (in)</th>
+                  <th>Waist (in)</th>
+                  <th>Length (in)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>XS</td><td>34–36</td><td>28–30</td><td>26.5</td></tr>
+                <tr><td>S</td><td>36–38</td><td>30–32</td><td>27.5</td></tr>
+                <tr><td>M</td><td>38–40</td><td>32–34</td><td>28.5</td></tr>
+                <tr><td>L</td><td>40–42</td><td>34–36</td><td>29.5</td></tr>
+                <tr><td>XL</td><td>42–44</td><td>36–38</td><td>30.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>

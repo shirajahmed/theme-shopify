@@ -292,6 +292,18 @@
         "default": true
       },
       {
+        "type": "checkbox",
+        "id": "card_show_wishlist",
+        "label": "Show wishlist heart button",
+        "default": true
+      },
+      {
+        "type": "textarea",
+        "id": "swatch_map",
+        "label": "Custom swatch color map (Name:#Hex, comma-separated)",
+        "default": "Black:#111111, White:#ffffff, Ivory:#f8f6f0, Sand:#d6cbb8, Charcoal:#363636, Navy:#1b263b, Olive:#556b2f"
+      },
+      {
         "type": "select",
         "id": "collection_card_style",
         "label": "Collection card variant",
@@ -458,6 +470,22 @@
         "id": "enable_cart_upsells",
         "label": "Enable complementary upsells in cart drawer",
         "default": true
+      }
+    ]
+  },
+  {
+    "name": "Wishlist",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_wishlist",
+        "label": "Enable wishlist system",
+        "default": true
+      },
+      {
+        "type": "page",
+        "id": "wishlist_page",
+        "label": "Dedicated wishlist page (optional)"
       }
     ]
   }

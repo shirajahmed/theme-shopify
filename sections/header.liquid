@@ -87,6 +87,24 @@
         </button>
       {%- endif -%}
 
+      {%- if settings.enable_wishlist -%}
+        <button
+          type="button"
+          class="header__action-btn header__wishlist-btn btn-ghost"
+          aria-label="{{ 'sections.wishlist.title' | t }}"
+          @click="$dispatch('wishlist-open')"
+        >
+          {%- render 'icon-system', icon: 'heart' -%}
+          <span
+            class="cart-count-bubble"
+            x-show="$store.wishlist.count > 0"
+            x-text="$store.wishlist.count"
+            x-cloak
+            aria-hidden="true"
+          ></span>
+        </button>
+      {%- endif -%}
+
       {%- if show_account -%}
         <a
           href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
