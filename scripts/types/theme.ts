@@ -51,6 +51,7 @@ declare global {
       on: (event: string, handler: (detail?: unknown) => void) => () => void;
       emit: (event: string, detail?: unknown) => void;
       mq: (query: string) => boolean;
+      copyToClipboard: (text: string, label?: string) => Promise<boolean>;
     };
     Shopify: {
       shop: string;

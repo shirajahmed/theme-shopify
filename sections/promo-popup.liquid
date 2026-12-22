@@ -1,0 +1,110 @@
+{%- comment -%} Section: promo-popup — Exit-intent & timed promotional newsletter modal with Copy Code {%- endcomment -%}
+{%- if section.settings.enabled -%}
+<div
+  class="quick-view-modal promo-popup"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ section.settings.heading | escape }}"
+  x-data="{
+    open: false,
+    init() {
+      if (window.Shopify?.designMode) return;
+      const KEY = 'apex_promo_dismissed_at';
+      const cooldownMs = {{ section.settings.cooldown_days | default: 7 }} * 86400000;
+      try {
+        const last = Number(localStorage.getItem(KEY) || 0);
+        if (last && Date.now() - last < cooldownMs) return;
+      } catch {}
+
+      const delayMs = {{ section.settings.delay_seconds | default: 5 }} * 1000;
+      setTimeout(() => { this.open = true; }, delayMs);
+
+      if ({{ section.settings.exit_intent | json }}) {
+        const onLeave = (e) => {
+          if (e.clientY <= 0 && !this.open) {
+            this.open = true;
+            document.removeEventListener('mouseout', onLeave);
+          }
+        };
+        document.addEventListener('mouseout', onLeave);
+      }
+    },
+    dismiss() {
+      this.open = false;
+      try { localStorage.setItem('apex_promo_dismissed_at', String(Date.now())); } catch {}
+    }
+  }"
+  x-show="open"
+  x-cloak
+  @keydown.escape.window="dismiss()"
+>
+  <div class="quick-view-modal__overlay" @click="dismiss()" aria-hidden="true"></div>
+  <div class="quick-view-modal__panel promo-popup__panel">
+    <button type="button" class="quick-view-modal__close btn-ghost" @click="dismiss()" aria-label="{{ 'accessibility.close' | t }}">
+      {%- render 'icon-system', icon: 'close' -%}
+    </button>
+
+    <div class="promo-popup__grid">
+      {%- if section.settings.image != blank -%}
+        <div class="promo-popup__media">
+          {%- render 'responsive-image', image: section.settings.image, alt: section.settings.heading, loading: 'lazy', sizes: '400px', class: 'promo-popup__img' -%}
+        </div>
+      {%- endif -%}
+
+      <div class="promo-popup__body">
+        {%- if section.settings.subheading != blank -%}
+          <p class="rich-text__subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+        <h2>{{ section.settings.heading | escape }}</h2>
+        <div class="rte text-sm">{{ section.settings.text }}</div>
+
+        {%- if section.settings.discount_code != blank -%}
+          <div class="promo-popup__code">
+            <code>{{ section.settings.discount_code | escape }}</code>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              @click="window.__theme?.copyToClipboard({{ section.settings.discount_code | json }}, 'Discount code copied!')"
+            >
+              Copy code
+            </button>
+          </div>
+        {%- endif -%}
+
+        {%- form 'customer', id: 'PromoPopupForm', class: 'auth-card__form mt-4' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter, promo-popup">
+          {%- if form.posted_successfully? -%}
+            {%- render 'ui-alert', variant: 'success', message: 'Subscribed! Check your inbox.' -%}
+          {%- else -%}
+            <div class="field">
+              <label for="PromoPopupEmail" class="sr-only">{{ 'newsletter.label' | t }}</label>
+              <input id="PromoPopupEmail" type="email" name="contact[email]" class="field__input" placeholder="{{ 'newsletter.placeholder' | t }}" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">{{ section.settings.button_label | escape }}</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Promo / Newsletter popup",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Enable promo popup", "default": false },
+    { "type": "range", "id": "delay_seconds", "label": "Delay before showing (seconds)", "min": 1, "max": 30, "step": 1, "default": 5 },
+    { "type": "checkbox", "id": "exit_intent", "label": "Also trigger on exit intent (desktop)", "default": true },
+    { "type": "range", "id": "cooldown_days", "label": "Hide again for (days)", "min": 1, "max": 30, "step": 1, "default": 7 },
+    { "type": "image_picker", "id": "image", "label": "Side image (optional)" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Welcome Offer" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Unlock 10% Off Your First Order" },
+    { "type": "richtext", "id": "text", "label": "Description", "default": "<p>Subscribe for private releases and enjoy 10% off today.</p>" },
+    { "type": "text", "id": "discount_code", "label": "Discount code (with copy button)", "default": "WELCOME10" },
+    { "type": "text", "id": "button_label", "label": "Submit button label", "default": "Claim 10% Off" }
+  ],
+  "presets": [{ "name": "Promo / Newsletter popup" }]
+}
+{% endschema %}

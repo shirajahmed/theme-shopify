@@ -1,0 +1,172 @@
+{%- comment -%} Section: quick-order-grid — B2B / Wholesale Data Grid with search, sort, bulk qty & ATC {%- endcomment -%}
+{%- assign source_col = section.settings.collection | default: collections.all -%}
+
+<section
+  class="quick-order section-spacing section-scheme--{{ section.settings.color_scheme }}"
+  aria-labelledby="quick-order-{{ section.id }}"
+  x-data="{
+    search: '',
+    sortBy: 'title',
+    submitting: false,
+    rows: [
+      {%- for product in source_col.products limit: 24 -%}
+        {%- for variant in product.variants limit: 10 -%}
+          {
+            id: {{ variant.id }},
+            product: {{ product.title | json }},
+            variant: {{ variant.title | json }},
+            sku: {{ variant.sku | default: '—' | json }},
+            price: {{ variant.price }},
+            available: {{ variant.available | json }},
+            url: {{ variant.url | json }},
+            qty: 0
+          },
+        {%- endfor -%}
+      {%- endfor -%}
+    ],
+    get filteredRows() {
+      const q = this.search.toLowerCase().trim();
+      let list = this.rows.filter(r =>
+        !q || r.product.toLowerCase().includes(q) || r.variant.toLowerCase().includes(q) || r.sku.toLowerCase().includes(q)
+      );
+      if (this.sortBy === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+      else if (this.sortBy === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+      else list = [...list].sort((a, b) => a.product.localeCompare(b.product));
+      return list;
+    },
+    get totalItems() {
+      return this.rows.reduce((sum, r) => sum + Number(r.qty || 0), 0);
+    },
+    get totalCents() {
+      return this.rows.reduce((sum, r) => sum + (Number(r.qty || 0) * r.price), 0);
+    },
+    formatMoney(cents) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: window.Shopify?.currency?.active || 'USD'
+      }).format(cents / 100);
+    },
+    async submitBulk() {
+      const items = this.rows.filter(r => Number(r.qty) > 0 && r.available).map(r => ({ id: r.id, quantity: Number(r.qty) }));
+      if (!items.length || this.submitting) return;
+      this.submitting = true;
+      try {
+        const res = await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items })
+        });
+        if (res.ok) {
+          window.__theme?.emit('cart:added', await res.json());
+          this.rows.forEach(r => { r.qty = 0; });
+          window.dispatchEvent(new CustomEvent('cart-open'));
+        }
+      } finally {
+        this.submitting = false;
+      }
+    }
+  }"
+>
+  <div class="page-width">
+    <div class="section-header">
+      <h2 id="quick-order-{{ section.id }}" class="section-header__title">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="section-header__subtitle">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="quick-order__toolbar">
+      <div class="field quick-order__search">
+        <label for="qo-search-{{ section.id }}" class="sr-only">Filter products or SKU</label>
+        <input
+          id="qo-search-{{ section.id }}"
+          type="search"
+          class="field__input"
+          placeholder="Filter by product name, variant, or SKU..."
+          x-model="search"
+        >
+      </div>
+      <select class="localization-select" x-model="sortBy" aria-label="Sort order matrix">
+        <option value="title">Sort: A–Z</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Variant</th>
+            <th>SKU</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template x-for="row in filteredRows" :key="row.id">
+            <tr>
+              <td><a :href="row.url" class="font-semibold" x-text="row.product"></a></td>
+              <td x-text="row.variant === 'Default Title' ? 'Standard' : row.variant"></td>
+              <td class="text-xs text-muted" x-text="row.sku"></td>
+              <td x-text="formatMoney(row.price)"></td>
+              <td>
+                <div class="quantity-selector">
+                  <button type="button" class="quantity-selector__btn" @click="if (row.qty > 0) row.qty--" aria-label="Decrease">-</button>
+                  <input type="number" min="0" class="quantity-selector__input" x-model.number="row.qty" :disabled="!row.available" aria-label="Quantity">
+                  <button type="button" class="quantity-selector__btn" @click="if (row.available) row.qty++" aria-label="Increase">+</button>
+                </div>
+              </td>
+              <td x-text="formatMoney((row.qty || 0) * row.price)"></td>
+            </tr>
+          </template>
+          <tr x-show="filteredRows.length === 0">
+            <td colspan="6" class="text-center text-muted">No matching variants found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quick-order__footer ui-paper mt-6">
+      <div>
+        <strong><span x-text="totalItems"></span> items</strong>
+        <span class="text-muted"> &middot; Total: </span>
+        <strong x-text="formatMoney(totalCents)"></strong>
+      </div>
+      <button
+        type="button"
+        class="btn btn-primary"
+        :disabled="totalItems === 0 || submitting"
+        @click="submitBulk()"
+      >
+        Add Selected to Cart
+      </button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Quick order data grid",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Quick order matrix" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Select quantities across variants and add all items in one click." },
+    { "type": "collection", "id": "collection", "label": "Collection source" },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "default", "label": "White" },
+        { "value": "surface", "label": "Light gray" },
+        { "value": "dark", "label": "Black (inverted)" }
+      ],
+      "default": "default"
+    }
+  ],
+  "presets": [{ "name": "Quick order data grid" }]
+}
+{% endschema %}

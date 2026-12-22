@@ -1,0 +1,55 @@
+{%- comment -%} Section: cookie-consent — GDPR / Shopify Customer Privacy API bar {%- endcomment -%}
+{%- if section.settings.enabled -%}
+<div
+  class="cookie-banner ui-paper"
+  role="region"
+  aria-label="Cookie consent"
+  x-data="{
+    visible: false,
+    init() {
+      try {
+        if (!localStorage.getItem('apex_cookie_consent')) this.visible = true;
+      } catch {
+        this.visible = true;
+      }
+    },
+    decide(accepted) {
+      this.visible = false;
+      try { localStorage.setItem('apex_cookie_consent', accepted ? 'accepted' : 'declined'); } catch {}
+      if (window.Shopify?.customerPrivacy?.setTrackingConsent) {
+        window.Shopify.customerPrivacy.setTrackingConsent({ analytics: accepted, marketing: accepted, preferences: accepted }, () => {});
+      }
+    }
+  }"
+  x-show="visible"
+  x-cloak
+  x-transition
+>
+  <div class="cookie-banner__content">
+    <p class="text-sm m-0">{{ section.settings.message | escape }}</p>
+    {%- if section.settings.policy_link != blank -%}
+      <a href="{{ section.settings.policy_link }}" class="size-guide__trigger">{{ section.settings.policy_label | escape }}</a>
+    {%- endif -%}
+  </div>
+  <div class="cookie-banner__actions">
+    <button type="button" class="btn btn-secondary btn-sm" @click="decide(false)">{{ section.settings.decline_label | escape }}</button>
+    <button type="button" class="btn btn-primary btn-sm" @click="decide(true)">{{ section.settings.accept_label | escape }}</button>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cookie consent banner",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Enable cookie banner", "default": false },
+    { "type": "text", "id": "message", "label": "Message", "default": "We use cookies to improve your browsing experience and analyze traffic." },
+    { "type": "text", "id": "policy_label", "label": "Policy link label", "default": "Privacy policy" },
+    { "type": "url", "id": "policy_link", "label": "Policy link" },
+    { "type": "text", "id": "accept_label", "label": "Accept button", "default": "Accept all" },
+    { "type": "text", "id": "decline_label", "label": "Decline button", "default": "Essential only" }
+  ],
+  "presets": [{ "name": "Cookie consent banner" }]
+}
+{% endschema %}

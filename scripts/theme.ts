@@ -27,10 +27,24 @@ function mq(query: string): boolean {
   return typeof window !== 'undefined' && window.matchMedia(query).matches;
 }
 
+async function copyToClipboard(text: string, label = 'Copied to clipboard'): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    const toast = window.Alpine?.store('toast') as
+      | { show: (msg: string, variant?: string) => void }
+      | undefined;
+    toast?.show(label, 'success');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 window.__theme = {
   announceToScreenReader,
   initFocusTrap,
   on,
   emit,
   mq,
+  copyToClipboard,
 };

@@ -1,0 +1,104 @@
+{%- comment -%} Section: contact-form — Inquiry form + Store Info / Map sidebar {%- endcomment -%}
+<section
+  class="contact-section section-spacing section-scheme--{{ section.settings.color_scheme }}"
+  aria-labelledby="contact-heading-{{ section.id }}"
+>
+  <div class="page-width">
+    <div class="contact-section__grid">
+      <div>
+        <div class="section-header">
+          <h2 id="contact-heading-{{ section.id }}" class="section-header__title">{{ section.settings.heading | escape }}</h2>
+          {%- if section.settings.subheading != blank -%}
+            <p class="section-header__subtitle">{{ section.settings.subheading | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- form 'contact', id: 'ContactForm', class: 'auth-card__form' -%}
+          {%- if form.posted_successfully? -%}
+            {%- render 'ui-alert', variant: 'success', message: 'Thanks for reaching out. We will reply shortly.' -%}
+          {%- endif -%}
+          {%- if form.errors -%}
+            {%- render 'ui-alert', variant: 'error', message: form.errors | default_errors -%}
+          {%- endif -%}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="field">
+              <label class="field__label" for="ContactForm-name">Name</label>
+              <input id="ContactForm-name" type="text" name="contact[name]" class="field__input" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+            </div>
+            <div class="field">
+              <label class="field__label" for="ContactForm-email">Email *</label>
+              <input id="ContactForm-email" type="email" name="contact[email]" class="field__input" autocomplete="email" required value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="ContactForm-phone">Phone (optional)</label>
+            <input id="ContactForm-phone" type="tel" name="contact[phone]" class="field__input" autocomplete="tel" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}">
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="ContactForm-body">Message *</label>
+            <textarea id="ContactForm-body" name="contact[body]" rows="4" class="field__input cart-gift-note__textarea" x-autosize required>{{- form.body -}}</textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">{{ section.settings.submit_label | default: 'Send message' | escape }}</button>
+        {%- endform -%}
+      </div>
+
+      <aside class="ui-paper contact-section__info">
+        <h3>{{ section.settings.store_heading | escape }}</h3>
+        {%- if section.settings.store_address != blank -%}
+          <div class="contact-section__item">
+            {%- render 'icon-system', icon: 'map-pin', size: 18 -%}
+            <span>{{ section.settings.store_address | escape }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.store_email != blank -%}
+          <div class="contact-section__item">
+            {%- render 'icon-system', icon: 'mail', size: 18 -%}
+            <a href="mailto:{{ section.settings.store_email | escape }}">{{ section.settings.store_email | escape }}</a>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.store_phone != blank -%}
+          <div class="contact-section__item">
+            {%- render 'icon-system', icon: 'phone', size: 18 -%}
+            <span>{{ section.settings.store_phone | escape }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.store_hours != blank -%}
+          <div class="rte text-sm">{{ section.settings.store_hours }}</div>
+        {%- endif -%}
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form & store info",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get in touch" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Questions about sizing, orders, or wholesale? Send us a note." },
+    { "type": "text", "id": "submit_label", "label": "Submit button label", "default": "Send message" },
+    { "type": "text", "id": "store_heading", "label": "Store card heading", "default": "Flagship Studio" },
+    { "type": "text", "id": "store_address", "label": "Address", "default": "123 Mercer St, New York, NY 10012" },
+    { "type": "text", "id": "store_email", "label": "Support email", "default": "support@example.com" },
+    { "type": "text", "id": "store_phone", "label": "Phone", "default": "+1 (555) 019-2834" },
+    { "type": "richtext", "id": "store_hours", "label": "Opening hours", "default": "<p>Mon–Fri: 9am – 6pm<br>Sat–Sun: 10am – 5pm</p>" },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "default", "label": "White" },
+        { "value": "surface", "label": "Light gray" },
+        { "value": "dark", "label": "Black (inverted)" }
+      ],
+      "default": "default"
+    }
+  ],
+  "presets": [{ "name": "Contact form & store info" }]
+}
+{% endschema %}

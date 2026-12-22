@@ -1,0 +1,118 @@
+{%- comment -%} Section: shop-the-look — Lifestyle image with interactive numbered product hotspots {%- endcomment -%}
+<section
+  class="shop-the-look section-spacing section-scheme--{{ section.settings.color_scheme }}"
+  aria-labelledby="shop-look-{{ section.id }}"
+  x-data="{ activeSpot: 0 }"
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header">
+        <h2 id="shop-look-{{ section.id }}" class="section-header__title">{{ section.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="shop-the-look__grid">
+      <div class="shop-the-look__media">
+        {%- if section.settings.image != blank -%}
+          {%- assign look_alt = section.settings.heading | default: 'Shop the look' -%}
+          {%- render 'responsive-image',
+            image: section.settings.image,
+            alt: look_alt,
+            loading: 'lazy',
+            sizes: '(min-width: 1024px) 60vw, 100vw',
+            class: 'shop-the-look__img'
+          -%}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'shop-the-look__img' }}
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- assign idx = forloop.index0 -%}
+          <button
+            type="button"
+            class="shop-the-look__pin"
+            :class="{ 'is-active': activeSpot === {{ idx }} }"
+            style="left: {{ block.settings.x_pos }}%; top: {{ block.settings.y_pos }}%;"
+            @click="activeSpot = {{ idx }}"
+            aria-label="View product {{ forloop.index }}: {{ block.settings.product.title | default: 'Featured item' | escape }}"
+            {{ block.shopify_attributes }}
+          >
+            {{ forloop.index }}
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <div class="shop-the-look__sidebar">
+        {%- for block in section.blocks -%}
+          {%- assign idx = forloop.index0 -%}
+          <div x-show="activeSpot === {{ idx }}" {% unless forloop.first %}x-cloak{% endunless %}>
+            {%- if block.settings.product != blank -%}
+              {%- render 'card-product', product: block.settings.product, lazy: 'lazy' -%}
+            {%- else -%}
+              {%- render 'skeleton-loader', type: 'product-card' -%}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+
+        {%- if section.blocks.size > 1 -%}
+          <div class="shop-the-look__dots">
+            {%- for block in section.blocks -%}
+              {%- assign idx = forloop.index0 -%}
+              <button
+                type="button"
+                class="btn btn-sm"
+                :class="activeSpot === {{ idx }} ? 'btn-primary' : 'btn-secondary'"
+                @click="activeSpot = {{ idx }}"
+              >
+                {{ forloop.index }}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop the look",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop the look" },
+    { "type": "image_picker", "id": "image", "label": "Lookbook image" },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "default", "label": "White" },
+        { "value": "surface", "label": "Light gray" },
+        { "value": "dark", "label": "Black (inverted)" }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Product hotspot",
+      "limit": 5,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "range", "id": "x_pos", "label": "Horizontal position (%)", "min": 10, "max": 90, "step": 2, "unit": "%", "default": 35 },
+        { "type": "range", "id": "y_pos", "label": "Vertical position (%)", "min": 10, "max": 90, "step": 2, "unit": "%", "default": 45 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop the look",
+      "blocks": [
+        { "type": "hotspot", "settings": { "x_pos": 34, "y_pos": 40 } },
+        { "type": "hotspot", "settings": { "x_pos": 64, "y_pos": 60 } }
+      ]
+    }
+  ]
+}
+{% endschema %}
