@@ -1,352 +1,280 @@
 # Apex — Master Production Roadmap & Market Release Blueprint
 
-> **Goal:** Turn **Apex** into a commercial, Shopify Theme Store–ready & agency-scalable theme with Horizon-style composable blocks, 2–3+ design variants per component, rich e-commerce features, subtle animations, and zero-code customization in the Shopify Theme Editor.
+> **Goal:** Build **Apex** into a commercial, Shopify Theme Store–grade & agency-scalable theme with Horizon-style composable blocks, 2–3+ design variants per component, full Dark/Light mode, rich e-commerce features, smooth animations, and 100% Shopify latest doc & third-party app compatibility.
 
 ---
 
-## 1. Current Baseline (`v1.1.0`)
+## 1. Live Chunk Progress Tracker
 
-Already implemented and verified (`npm run build`, `stylelint`, `eslint`, `shopify theme check`, `vitest`):
-
-- **Architecture:** Shopify OS 2.0 + Horizon-style `/blocks` (`heading`, `text`, `button`, `spacer`, `image`, `video`, `group`, `accordion`, `divider`, `icon`, `email-signup`, `product-card`) + Alpine.js 3.x + TailwindCSS 3.x + TypeScript + esbuild.
-- **Global Theme Settings (`config/settings_schema.json`):** Black & white palette (`--color-primary`, `--color-secondary`, `--color-accent`, `--color-background`, `--color-surface`, `--color-foreground`, `--color-border`), 3 font slots (`font_heading`, `font_body`, `font_accent`), heading scale & uppercase toggle, button styles (`solid`, `outline`, `soft`), badge shapes (`square`, `rounded`, `pill`), and 3 product card variants (`bordered`, `elevated`, `minimal`) with conditional toggles (badges, quick view, quick add, swatches, hover image, vendor, rating).
-- **Core Sections:** `header`, `footer`, `announcement-bar` (carousel), `hero-banner` (image + Shopify video), `slideshow`, `marquee`, `multicolumn`, `rich-text`, `image-with-text`, `featured-collections`, `featured-products`, `custom-blocks`, `custom-liquid`, `divider`, `faq`, `testimonials`, `trust-badges`, `newsletter`, `cart-drawer`, `predictive-search`, `quick-view`, `related-products`, `recently-viewed`, `sticky-add-to-cart`, `main-product` (block-based with `@app`), `main-collection`, `main-cart`, `main-page`, `main-blog`, `main-article`, `main-search`, `main-404`, `main-list-collections`.
-
----
-
-## 2. Multi-Variant Component System (2–3+ Variants Per Component)
-
-To compete with top market themes (Horizon, Prestige, Impulse, Motion), every core UI component should offer **2–3 distinct, selectable variants** in the Theme Editor:
-
-| Component             | Variant 1                      | Variant 2                                | Variant 3                                       | Status                                      |
-| :-------------------- | :----------------------------- | :--------------------------------------- | :---------------------------------------------- | :------------------------------------------ |
-| **Header**            | Logo Left + Center Nav + Icons | Centered Logo + Split/Bottom Nav         | Minimal Logo + Drawer Trigger + Search Bar      | To Build                                    |
-| **Mega Menu**         | Classic Multi-Column Links     | Columns + Featured Collection Cards      | Visual Grid with Promo Banners                  | To Upgrade                                  |
-| **Footer**            | 4-Column Classic + Newsletter  | Minimal 1-Row Links + Big Brand Wordmark | Accordion Mobile + Split Newsletter Hero        | To Build                                    |
-| **Product Card**      | Bordered (`card--bordered`)    | Elevated Shadow (`card--elevated`)       | Minimal / Editorial (`card--minimal`)           | Done (add Quick-Add-on-Hover option)        |
-| **Collection Card**   | Text Below Image               | Text Overlay Inside Image                | Circular / Pill Avatar Card                     | To Upgrade                                  |
-| **Buttons**           | Solid (`btn-primary`)          | Outline (`btn-secondary`)                | Soft (`btn-soft`) + Ghost/Link (`btn-ghost`)    | Done                                        |
-| **Typography / Text** | Clean Sans Editorial           | Uppercase Tracked Display                | Accent Font Highlight / Editorial Serif Pairing | Done (add Highlight/Gradient text block)    |
-| **Cart Experience**   | Slide-Over Drawer              | Mini Cart Popover (Header Dropdown)      | Full Cart Page (`/cart`)                        | Drawer + Page Done; Popover To Build        |
-| **Search**            | Full-Width Top Drawer          | Centered Spotlight Modal                 | Inline Header Expandable Bar                    | Top Drawer Done; Spotlight Variant To Build |
-| **Product Gallery**   | Thumbnails Bottom              | Thumbnails Left Vertical                 | Stacked Editorial Grid / 2-Col Masonry          | Bottom Done; Left & Stacked To Build        |
-| **Variant Picker**    | Pill/Square Buttons            | Dropdown `<select>`                      | Color Swatches + Size Pills                     | Buttons Done; Swatches + Dropdown To Build  |
-| **Popups & Overlays** | Promo / Newsletter Popup       | Age Verification / Cookie Consent Bar    | Slide-In Toast Notification + Info Popover      | Quick View Done; Popups/Toasts To Build     |
+| Chunk        | Scope                                                                                                                                                                                                                                                                                                                 | Status      | Verification               |
+| :----------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------- | :------------------------- |
+| **Chunk 0**  | Core Theme Foundation, 12 Horizon `/blocks`, B&W Editorial UI, JS/UI Bug Fixes                                                                                                                                                                                                                                        | **Done**    | Build + Lint + Theme Check |
+| **Chunk 1**  | Dark/Light Engine (`InitColorSchemeScript`), Base UI Primitives (`ui.css`, Toast, Alert), Compliance (no inline JS), `password` & 7 Customer Templates                                                                                                                                                                | **Done**    | 110 files, 0 errors        |
+| **Chunk 2**  | 3 Header Variants, Full-Width Mega Menu, Mobile Bottom Nav, 3 Footer Variants, Localization, Follow on Shop, 3 Collection Card Variants, Mini Cart Popover, Spotlight Search, 3 Product Gallery Layouts, RTL Drawer                                                                                                   | **Done**    | 113 files, 0 errors        |
+| **Chunk 3**  | **Cart Conversion Pack:** Free Shipping Bar, Cart Upsells, Gift Wrap & Autosize Order Note, Delivery Date/Time Picker, Bundles & Line Discounts, `@app` in Cart                                                                                                                                                       | **Done**    | Verified                   |
+| **Chunk 4**  | **Wishlist System:** `$store.wishlist`, Card & PDP Heart Toggle, Header Counter, Wishlist Drawer & `page.wishlist.json`                                                                                                                                                                                               | **Next**    | —                          |
+| **Chunk 5**  | **PDP Merchandising & Native Shopify Commerce:** Native Swatches (`value.swatch`), Selling Plans / Subscriptions, Shop Pay (`payment_terms`), Gift Card Recipient Form, Stock Scarcity, Store Pickup Drawer, Size Guide Modal (`ui-table`), Rating Breakdown Chart, Pre-Order / Back-in-Stock                         | **Pending** | —                          |
+| **Chunk 6**  | **Collection & Search Power Features:** Dual-Thumb Price Range Slider, Load-More / Infinite Scroll Pagination, Grid/List Switcher (`Button Group`), Tree View Category Explorer, Tabbed Predictive Search, Empty State Illustrations                                                                                  | **Pending** | —                          |
+| **Chunk 7**  | **Remaining Horizon `/blocks` & Interactive UI Primitives:** Blocks (`collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`) + UI (`ui-switch`, `ui-radio-group`, `ui-checkbox`, `ui-tooltip`, `ui-stepper`, `ui-transfer-list`, `ui-fab`, `ui-speed-dial`) | **Pending** | —                          |
+| **Chunk 8**  | **Advanced Sections & Popups:** Sections (`shop-the-look`, `before-after`, `contact-form`, `quick-order-grid`, `product-compare`, `guided-quiz`) + Popups (Promo/Exit-Intent, Cookie/GDPR Consent, Age Gate, Copy-to-Clipboard)                                                                                       | **Pending** | —                          |
+| **Chunk 9**  | **Motion, Image Zoom, 3D/AR & Power Tools:** Scroll-Reveal + Stagger Animations + Motion Toggle, PDP Zoom/Lightbox + `<model-viewer>`, Global & Per-Section Custom CSS + JS Event Bus, Print Stylesheet (`print.css`)                                                                                                 | **Pending** | —                          |
+| **Chunk 10** | **AI Features & Sidekick Optimization:** AI Shopping Assistant / Product Q&A (`ai-assistant.liquid`), Sidekick-ready rich schemas & semantic presets                                                                                                                                                                  | **Pending** | —                          |
+| **Chunk 11** | **Theme Style Presets & Multi-Language Expansion:** 4 Niche Presets (Mono Studio, Editorial Luxury, Modern Tech, Organic Minimal), `locales/` (`en`, `fr`, `es`, `de`, `ar` RTL), Full RTL QA                                                                                                                         | **Pending** | —                          |
+| **Chunk 12** | **Final QA & Public Release:** 0 Theme Check warnings (`seo-meta.liquid`), Empty-Store Audit, Lighthouse ≥ 90 / CWV / WCAG 2.1 AA, `CHANGELOG.md`, Support Docs & Submission                                                                                                                                          | **Pending** | —                          |
 
 ---
 
-## 3. Horizon-Style Theme Blocks (`/blocks`) Roadmap
+## 2. Sequential Chunk Specifications (Remaining Work: Chunk 3 → Chunk 12)
 
-Keep all blocks modular so merchants can build custom pages in `sections/custom-blocks.liquid` (and any section supporting `@theme`):
+### Chunk 3 — Cart Conversion Pack (Done)
 
-- **Already Built:** `heading`, `text`, `button`, `spacer`, `image`, `video`, `group` (nested container), `accordion`, `divider`, `icon`, `email-signup`, `product-card`.
-- **Blocks to Add:**
-  - `blocks/collection-card.liquid` — embed any collection with style override.
-  - `blocks/countdown.liquid` — live sale/launch countdown timer (`days : hrs : min : sec`) with auto-hide on expiry.
-  - `blocks/testimonial.liquid` — standalone quote + star rating + verified author block.
-  - `blocks/social-links.liquid` — social media icon row pulling from Theme Settings.
-  - `blocks/stats-counter.liquid` — animated metric/stat block (e.g., `50,000+ Customers`, `4.9 ★ Rating`).
-  - `blocks/tabs.liquid` — horizontal tab container using nested blocks.
-  - `blocks/badge.liquid` — inline pill/status label with icon + custom colors.
-  - `blocks/custom-liquid.liquid` — block-level custom Liquid/HTML snippet.
+- [x] **Free Shipping Progress Bar (`snippets/free-shipping-bar.liquid`):** Theme Setting toggle, threshold amount, progress & unlocked messages; live updates inside Cart Drawer, Mini Cart Popover, and Cart Page.
+- [x] **Cart Upsells (`complementary` recommendations):** Horizontal mini-cards inside Cart Drawer using `/recommendations/products.json?intent=complementary` with 1-click `+ Add`.
+- [x] **Gift Wrap & Autosize Order Note:** Configurable gift-wrap toggle + `x-autosize` textarea in Cart Drawer & Cart Page.
+- [x] **Delivery Date & Pickup Time Slot Picker (Date/Time Picker):** Styled date/time inputs with weekend/blackout validation saved to `cart.attributes`.
+- [x] **Shopify Bundles & Automatic Discounts:** Render `item.item_components` and `item.line_level_discount_allocations` + `cart.cart_level_discount_applications` in Cart Drawer & Cart Page + `@app` blocks in `main-cart.liquid`.
 
----
+### Chunk 4 — Wishlist System
 
-## 4. Essential E-Commerce & Market-Grade Features
+- [ ] **Wishlist Store (`scripts/wishlist.ts`):** Persistent `localStorage` store + optional Customer Metafield sync adapter (`$store.wishlist`).
+- [ ] **Heart Toggle Button:** Conditional toggle on Product Cards (`card_show_wishlist`) and PDP (`wishlist` block) + Toast notification feedback.
+- [ ] **Header Counter & Wishlist Drawer / Page (`templates/page.wishlist.json`):** View saved items, move directly to cart, or clear list.
 
-### A. Multi-Language, Multi-Currency & Shopify Markets
+### Chunk 5 — PDP Merchandising & Native Shopify Commerce
 
-- [ ] **Localization Selector (`snippets/localization-selector.liquid`):** Country/Currency dropdown (`localization` form) and Language selector in Footer and Header/Mobile Menu.
-- [ ] **RTL Support:** Complete `dir="rtl"` logical CSS properties (`margin-inline`, `padding-inline`, `inset-inline-start`) across all components.
-- [ ] **Full Translations:** Complete `locales/` files (`en.default.json`, `fr.json`, `es.json`, `de.json`, `ar.json` for RTL testing) with 100% key parity.
+- [ ] **Native Shopify Swatches + Hex/Image Map:** Prioritize `value.swatch.color` & `value.swatch.image`, fallback to `settings.swatch_map` hex rules, and add Dropdown `<select>` variant picker option.
+- [ ] **Selling Plans / Subscriptions UI:** Support `product.selling_plan_groups` on PDP and `item.selling_plan_allocation` in Cart.
+- [ ] **Shop Pay Installments & Gift Card Recipient Form:** Add `{{ form | payment_terms }}` in PDP `buy_buttons` and `gift_card_recipient` inputs on gift card products.
+- [ ] **Stock Scarcity & Store Pickup Availability Drawer:** Low-stock counter (`variant.inventory_quantity <= threshold`) + `variant.store_availabilities` drawer.
+- [ ] **Size Guide Modal & Rating Breakdown Chart:** Modal using `.ui-table` + SVG/CSS `5★ → 1★` bar chart + Fit Scale meter.
+- [ ] **Pre-Order & Back-in-Stock Notify:** Automatic `"Pre-order"` label via tag/metafield + sold-out email notify form.
 
-### B. Free Shipping Progress Bar & Cart Upsells (Major Conversion Feature)
+### Chunk 6 — Collection & Search Power Features
 
-- [ ] **Global Shipping Threshold Settings:** Enable toggle, threshold amount (cents/store currency), progress message (`"Add {{ amount }} more for Free Shipping!"`), and unlocked message (`"You unlocked Free Shipping!"`).
-- [ ] **Live Progress Bar Component (`snippets/free-shipping-bar.liquid`):** Renders in both `cart-drawer.liquid` and `main-cart.liquid`, updating dynamically after every add/update/remove.
-- [ ] **Cart Drawer Upsells / Complementary Products:** Horizontal mini-cards inside the cart drawer powered by `routes.product_recommendations_url?intent=complementary` with 1-click `+ Add`.
-- [ ] **Cart Order Note & Discount Code Preview / Shipping Estimator:** Collapsible order note + shipping rate calculator on `/cart`.
+- [ ] **Dual-Thumb Price Range Slider:** Interactive min/max slider synced to `collection-filters.ts`.
+- [ ] **Load-More & Infinite Scroll Pagination:** Configurable pagination mode (`numbered` | `load-more` | `infinite`).
+- [ ] **View Switcher (`Button Group`) & Tree View Category Explorer:** Grid vs List product view toggle + nested collection hierarchy tree in sidebar.
+- [ ] **Tabbed Predictive Search & Empty States:** Filter tabs (Products, Collections, Articles, Pages), popular search chips, inline header search bar variant, and clean empty-state illustrations.
 
-### C. Wishlist System
+### Chunk 7 — Remaining Horizon `/blocks` & Interactive UI Primitives
 
-- [ ] **Zero-Backend Persistent Wishlist (`scripts/wishlist.ts`):** Uses `localStorage` for guests + optional Customer Metafield sync hook for logged-in accounts.
-- [ ] **Heart Toggle Button:** Conditional toggle in Product Cards (`card_show_wishlist`) and PDP (`wishlist` block).
-- [ ] **Header Wishlist Icon + Counter & Wishlist Drawer / Page Template (`templates/page.wishlist.json`):** View saved items, move directly to cart, or clear list.
+- [ ] **New `/blocks`:** `collection-card.liquid`, `countdown.liquid`, `testimonial.liquid`, `social-links.liquid`, `stats-counter.liquid`, `tabs.liquid`, `badge.liquid`, `custom-liquid.liquid`.
+- [ ] **Interactive UI Primitives:** `ui-switch`, `ui-radio-group` (including card-style shipping/pickup radios), `ui-checkbox` (indeterminate), `ui-tooltip`, `ui-stepper`, `ui-transfer-list` (Bundle/Gift Box builder), `ui-fab`, and `ui-speed-dial`.
 
-### D. Merchandising & PDP Conversion Features
+### Chunk 8 — Advanced Sections & Popups
 
-- [ ] **Size Guide Modal Block:** Trigger button next to Size option opening a customizable page/table modal.
-- [ ] **Stock Scarcity / Inventory Bar:** Show low-stock indicator (`"Only 3 left in stock"`) when `variant.inventory_quantity <= threshold`.
-- [ ] **Color Swatch Image & Hex Mapping:** Support `settings.swatch_map` (e.g., `Midnight:#111111, Sand:#d6cbb8`) + variant featured image swatches.
-- [ ] **Pre-Order / Back-in-Stock Support:** Automatic button label swap (`"Pre-order"`) via product tag/metafield + back-in-stock email notify form when sold out.
-- [ ] **Shop the Look / Hotspots Section (`sections/shop-the-look.liquid`):** Lifestyle image with interactive numbered pins linking to product cards / quick add.
-- [ ] **Before / After Image Comparison Slider (`sections/before-after.liquid`):** Draggable split comparison for skincare, tech, or apparel.
-- [ ] **Store Locator / Map & Contact Form Section (`sections/contact-form.liquid`):** Styled contact form with custom fields + store hours/address block.
+- [ ] **Advanced Sections:**
+  - `sections/shop-the-look.liquid` (lifestyle image + clickable numbered product hotspots)
+  - `sections/before-after.liquid` (draggable image comparison slider)
+  - `sections/contact-form.liquid` (styled inquiry form + store info/map)
+  - `sections/quick-order-grid.liquid` (B2B Data Grid with search, sort, bulk qty steppers, live subtotal, bulk ATC)
+  - `sections/product-compare.liquid` (side-by-side comparison table up to 4 products)
+  - `sections/guided-quiz.liquid` (Stepper-based product finder quiz)
+- [ ] **Popups, Overlays & Utilities:** Promo/Newsletter Exit-Intent Popup, Cookie/GDPR Consent Bar (Customer Privacy API), Age Verification Gate, and 1-click Copy-to-Clipboard (discount codes / share links).
 
-### E. AI & Smart Storefront Capabilities
+### Chunk 9 — Motion, Image Zoom, 3D/AR & Developer Power Tools
 
-- [ ] **Shopify Sidekick / AI-Ready Schemas:** Clear descriptive labels, `info` helper text, and clean semantic presets on every section and block so Shopify's native AI theme tools generate accurate layouts.
-- [ ] **AI Product Q&A / Concierge Hook (`sections/ai-assistant.liquid`):** Modular, opt-in floating product-help widget/drawer with configurable endpoint URL (connects to Shopify Inbox, custom LLM proxy, or FAQ intent matcher—zero hardcoded API keys in theme code).
-- [ ] **Smart Predictive Search:** Tabbed results (Products, Collections, Articles, Pages), popular search tags, and instant "Add to Cart" from search results.
+- [ ] **Motion System:** Scroll-reveal `IntersectionObserver` (`data-animate="fade-up"`), staggered grid card reveal, and global `Enable scroll animations` toggle (`prefers-reduced-motion` compliant).
+- [ ] **PDP Image Zoom/Lightbox & 3D/AR:** Click/pinch zoom modal + native `<model-viewer>` for Shopify 3D product media.
+- [ ] **Power Overrides:** Global Custom CSS setting (`theme.liquid`), per-section Custom CSS class & visibility toggles (`Hide on mobile` / `Hide on desktop`), and Print Stylesheet (`styles/utilities/print.css`).
 
-### F. Custom CSS, Custom JS & Power Overrides
+### Chunk 10 — AI Features & Sidekick Optimization
 
-- [ ] **Global Custom CSS & JS Settings (`config/settings_schema.json`):** Safe Theme Settings fields for global custom CSS (injected in `<style>` in `theme.liquid`) and theme-level custom event hooks (`window.__theme.on('cart:updated', ...)`).
-- [ ] **Per-Section Custom CSS & Color Override:** Every major section exposes:
-  - Color scheme selector (`White`, `Light gray`, `Black`, `Custom`)
-  - Override colors toggle (`custom_bg`, `custom_text`, `custom_accent`)
-  - Top/bottom padding sliders (`padding_top`, `padding_bottom`)
-  - Visibility toggles (`Hide on mobile`, `Hide on desktop`)
-  - Optional section-level CSS class / ID for targeted styling.
+- [ ] **AI Shopping Assistant (`sections/ai-assistant.liquid`):** Opt-in product Q&A drawer/widget with configurable endpoint URL (connects to Shopify Inbox, custom LLM proxy, or FAQ intent matcher—zero hardcoded keys).
+- [ ] **Sidekick-Ready Schemas:** Audit all sections and blocks for semantic naming, helpful `info` strings, and clean presets.
 
----
+### Chunk 11 — Theme Style Presets & Multi-Language Expansion
 
-## 5. Simple & Cool Animations (Performance-Safe)
+- [ ] **4 Niche Theme Presets:** _Mono Studio_ (B&W), _Editorial Luxury_, _Modern Tech_, and _Organic Minimal_.
+- [ ] **Full Localization & RTL:** Complete `locales/es.json`, `locales/de.json`, and `locales/ar.json` (with full RTL layout QA).
 
-All animations must respect `@media (prefers-reduced-motion: reduce)` and only animate `transform` and `opacity` (zero CLS, 60fps):
+### Chunk 12 — Final QA, Theme Check Zero-Warnings & Public Release
 
-- [ ] **Scroll Reveal Directive (`x-intersect` / `IntersectionObserver`):** Subtle fade-in + `12px` upward glide (`data-animate="fade-up"`) with staggered delay on grid cards (`--stagger-index`).
-- [ ] **Image Hover & Zoom:** Smooth `scale(1.04)` + secondary image crossfade (already active on cards).
-- [ ] **Micro-Interactions:** Tactile button press (`scale(0.98)`), smooth underline reveal on nav/footer links, animated free-shipping progress bar fill, smooth accordion height/icon rotation, and drawer/modal slide+fade transitions.
-- [ ] **Optional Global Motion Toggle:** Theme Setting `Enable scroll animations` (checkbox, default `true`) so merchants can disable motion in one click.
+- [ ] Resolve the 2 `RemoteAsset` warnings in `snippets/seo-meta.liquid` (**0 errors, 0 warnings**).
+- [ ] Test fresh empty store (0 products/collections), Lighthouse Mobile ≥ 90, LCP < 2.5s, CLS < 0.1, INP < 200ms, WCAG 2.1 AA, and full responsive pass (`320px`, `390px`, `800px`, `1280px`, `2000px+`).
+- [ ] Populate real documentation/support URLs in `config/settings_schema.json` + create `CHANGELOG.md` + publish release.
 
 ---
 
-## 6. Complete Templates & Theme Store Compliance
+## 3. Multi-Variant Component System Matrix
 
-### Missing Templates to Create
-
-- [ ] `templates/password.json` + `sections/main-password.liquid` (storefront coming-soon / password gate)
-- [ ] `templates/customers/login.json` + `sections/main-login.liquid`
-- [ ] `templates/customers/register.json` + `sections/main-register.liquid`
-- [ ] `templates/customers/account.json` + `sections/main-account.liquid`
-- [ ] `templates/customers/order.json` + `sections/main-order.liquid`
-- [ ] `templates/customers/addresses.json` + `sections/main-addresses.liquid`
-- [ ] `templates/customers/reset_password.json` & `activate_account.json`
-
-### Theme Store Hardening Checklist
-
-- [ ] Replace remaining inline `onclick="..."` handlers in [main-product.liquid](file:///c:/Users/Shirajal/Documents/theme-shopify/sections/main-product.liquid) with clean Alpine/JS event listeners (Shopify Theme Store reviewers reject inline JS handlers).
-- [ ] Eliminate all warnings in `shopify theme check` (0 errors, 0 warnings).
-- [ ] Verify empty-store rendering (fresh Shopify dev store with 0 products/collections renders clean placeholders everywhere).
-- [ ] Create **3–4 Theme Style Presets** (`templates` / `settings_data.json` presets) for demo stores (e.g., _Mono Studio_ B&W, _Warm Editorial_, _Modern Tech_).
-- [ ] Achieve **Lighthouse Mobile ≥ 90**, **LCP < 2.5s**, **CLS < 0.1**, **INP < 200ms**, and **WCAG 2.1 AA** keyboard & contrast compliance.
+| Component             | Variant 1                     | Variant 2                              | Variant 3                               | Status                         |
+| :-------------------- | :---------------------------- | :------------------------------------- | :-------------------------------------- | :----------------------------- |
+| **Header**            | Logo Left (`logo-left`)       | Logo Center (`logo-center`)            | Minimal Drawer (`minimal-drawer`)       | **Done** (Chunk 2)             |
+| **Mega Menu**         | Compact Dropdown (`dropdown`) | Full-Width Multi-Column (`full-width`) | Promo Cards / Visual Grid               | **2/3 Done** (Chunk 2)         |
+| **Footer**            | Classic Columns (`columns`)   | Minimal Row (`minimal`)                | Editorial Wordmark (`editorial`)        | **Done** (Chunk 2)             |
+| **Product Card**      | Bordered (`card--bordered`)   | Elevated (`card--elevated`)            | Minimal (`card--minimal`)               | **Done** (Chunk 0)             |
+| **Collection Card**   | Text Below (`below`)          | Overlay (`overlay`)                    | Circular / Pill (`pill`)                | **Done** (Chunk 2)             |
+| **Buttons**           | Solid (`btn-primary`)         | Outline (`btn-secondary`)              | Soft (`btn-soft`) + Ghost (`btn-ghost`) | **Done** (Chunk 0)             |
+| **Typography**        | Clean Sans                    | Uppercase Tracked                      | Accent / Display Pairing                | **Done** (Chunk 0)             |
+| **Cart Experience**   | Slide-Over Drawer             | Mini Cart Popover                      | Full Cart Page (`/cart`)                | **Done** (Chunk 2)             |
+| **Search**            | Top Drawer (`top-drawer`)     | Spotlight Modal (`spotlight`)          | Inline Expandable Bar                   | **2/3 Done** (Chunk 2 / 6)     |
+| **Product Gallery**   | Thumbnails Bottom             | Thumbnails Left                        | Stacked Editorial Grid                  | **Done** (Chunk 2)             |
+| **Variant Picker**    | Pill/Square Buttons           | Dropdown `<select>`                    | Native Swatches + Size Pills            | **1/3 Done** (Chunk 5)         |
+| **Popups & Overlays** | Quick View + Toast            | Promo / Cookie / Age Gate              | Size Guide + Info Popovers              | **1/3 Done** (Chunk 1 / 5 / 8) |
 
 ---
 
-## 7. Dark & Light Theme Architecture (Zero-FOUC + Full Token Parity)
+## 4. Horizon-Style Theme Blocks (`/blocks`) Inventory
 
-Every component, block, section, modal, and form must support **Light Mode**, **Dark Mode**, and **Auto (System)** seamlessly:
-
-### A. Theme Editor Controls (`config/settings_schema.json`)
-
-- **Color Mode Setting:** `default_color_mode` (`light` | `dark` | `system`)
-- **Show Mode Toggle:** `show_theme_toggle` (renders a **Switch / Icon Toggle** in Header & Mobile Menu)
-- **Light Mode Palette Tokens:** `--color-background` (`#ffffff`), `--color-surface` (`#f6f6f6`), `--color-foreground` (`#111111`), `--color-primary` (`#111111`), `--color-secondary` (`#525252`), `--color-border` (`#e5e5e5`)
-- **Dark Mode Palette Tokens (`[data-theme="dark"]`):** `--color-background` (`#0b0b0c`), `--color-surface` (`#161618`), `--color-foreground` (`#f5f5f5`), `--color-primary` (`#ffffff`), `--color-secondary` (`#a3a3a3`), `--color-border` (`#262629`)
-- **Dual Brand Logos:** `logo` (Light mode) + `logo_dark` (Dark mode auto-swap)
-
-### B. Zero-FOUC Initialization (`InitColorSchemeScript` Pattern)
-
-- Inline blocking `<script>` in `layout/theme.liquid` `<head>` (before CSS paint) reads `localStorage.getItem('apex-theme')` or `window.matchMedia('(prefers-color-scheme: dark)')` and sets `document.documentElement.dataset.theme = 'light' | 'dark'` + `color-scheme` CSS property immediately so dark mode never flashes white on load.
-- Alpine store `$store.theme` (`mode`, `toggle()`, `setMode()`) syncs header/footer toggle switches and persists across pages.
+- **Built (12 Blocks):** `heading`, `text`, `button`, `spacer`, `image`, `video`, `group` (nested `@theme` container), `accordion`, `divider`, `icon`, `email-signup`, `product-card`.
+- **Planned (Chunk 7 — 8 Blocks):** `collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`.
 
 ---
 
-## 8. Complete UI Component Design System (MUI-Parity for Shopify)
+## 5. Dark & Light Theme Architecture
 
-All components below must follow **WCAG 2.1 AA**, **Dark & Light theme tokens**, **keyboard navigation**, and **2–3+ style variants** where applicable. Implemented via reusable `snippets/ui-*.liquid`, `styles/components/*.css`, `blocks/*.liquid`, and `scripts/ui/*.ts`:
+- **Implemented in Chunk 1:**
+  - `default_color_mode` (`light` | `dark` | `system`) + `show_theme_toggle` + 7 Dark Mode palette color pickers in `config/settings_schema.json`.
+  - Dual `:root, [data-theme='light']` and `[data-theme='dark']` tokens in `snippets/css-variables.liquid` & `styles/tokens/colors.css`.
+  - Zero-FOUC inline `InitColorSchemeScript` in `layout/theme.liquid` & `layout/password.liquid`.
+  - Alpine `$store.theme` + `snippets/theme-toggle.liquid` + dual `logo` / `logo_dark` swap in `sections/header.liquid`.
+
+---
+
+## 6. Complete UI Component Design System (MUI & MUI X Parity)
 
 ### A. Inputs (14 Components)
 
-| Component                        | Shopify / Alpine Implementation                                      | Variants / Features                                                                         | Status                            |
-| :------------------------------- | :------------------------------------------------------------------- | :------------------------------------------------------------------------------------------ | :-------------------------------- |
-| **Autocomplete**                 | Predictive search & filter search combobox (`x-data="autocomplete"`) | Async API, keyboard ↑/↓/Enter/Esc, recent searches, clear btn                               | Partial (`predictive-search`)     |
-| **Button**                       | `.btn` + `blocks/button.liquid`                                      | Solid, Outline, Soft, Ghost, Icon-only, Loading spinner state, `sm`/`md`/`lg`               | Built (add Loading/Icon-only)     |
-| **Button Group**                 | `.btn-group` segmented control                                       | Attached pill/square group, view switcher (Grid/List), variant pills                        | Planned                           |
-| **Checkbox**                     | `.ui-checkbox` custom accessible `<input type="checkbox">`           | Indeterminate state, filter count badge, error state, Dark/Light check                      | Partial (`collection-filters`)    |
-| **Floating Action Button (FAB)** | `.ui-fab` fixed corner action                                        | Back-to-top, Quick Cart, AI Concierge trigger (`sm`/`md`/`lg`, extended)                    | Planned                           |
-| **Number Field**                 | `.quantity-selector` stepper (`-` / input / `+`)                     | Min/max clamping, step validation, disabled boundary states, no inline `onclick`            | Partial (remove inline `onclick`) |
-| **Radio Group**                  | `.ui-radio-group`                                                    | Standard radio, Card-style radio (Shipping/Pickup), Color/Size swatch radio                 | Planned                           |
-| **Rating**                       | `snippets/rating.liquid` + interactive review input                  | Read-only (full/half/empty stars), interactive hover-select stars                           | Partial (read-only built)         |
-| **Select**                       | `.ui-select` native + custom styled dropdown                         | Sort-by, Country/Language, Variant select, label + helper text                              | Partial (`collection-sort`)       |
-| **Slider**                       | `.ui-slider` dual-thumb & single-thumb range                         | Collection price range slider, Before/After comparison slider                               | Planned                           |
-| **Switch**                       | `.ui-switch` accessible `role="switch"`                              | Dark/Light mode switch, "In-stock only" filter toggle, Subscription toggle                  | Planned                           |
-| **Text Field**                   | `.field` / `.field__input`                                           | Outlined, Filled, Underlined; floating label, prefix/suffix icon, char counter, error state | Partial (`forms.css`)             |
-| **Transfer List**                | `.ui-transfer-list` (Alpine)                                         | Custom Gift Box / Bundle Builder (Available items ↔ Selected box items)                     | Planned                           |
-| **Toggle Button**                | `.ui-toggle` (`aria-pressed`)                                        | Wishlist heart toggle, View mode toggle, Multi-select tag filter                            | Planned                           |
+| Component                        | Implementation                                              | Status   | Target Chunk |
+| :------------------------------- | :---------------------------------------------------------- | :------- | :----------- |
+| **Autocomplete**                 | `predictive-search` + filter combobox                       | Partial  | Chunk 6      |
+| **Button**                       | `.btn` + `blocks/button.liquid` (Solid/Outline/Soft/Ghost)  | **Done** | Chunk 0 / 1  |
+| **Button Group**                 | `.btn-group` segmented control (Grid/List, pills)           | Planned  | Chunk 6      |
+| **Checkbox**                     | Collection filter checkboxes + indeterminate state          | Partial  | Chunk 7      |
+| **Floating Action Button (FAB)** | `.ui-fab` (Back-to-top, Quick Cart, AI trigger)             | Planned  | Chunk 7      |
+| **Number Field**                 | `.quantity-selector` stepper (no inline `onclick`)          | **Done** | Chunk 1      |
+| **Radio Group**                  | `.ui-radio-group` (standard + shipping/pickup card radios)  | Planned  | Chunk 7      |
+| **Rating**                       | `snippets/rating.liquid` + interactive review stars         | Partial  | Chunk 5      |
+| **Select**                       | Sort-by, Localization (`@change`), Variant select           | **Done** | Chunk 2      |
+| **Slider**                       | Dual-thumb price range + Before/After comparison            | Planned  | Chunk 6 / 8  |
+| **Switch**                       | `.ui-switch` (CSS built) + toggle widgets                   | Partial  | Chunk 7      |
+| **Text Field**                   | `.field` / `.field__input` (Auth, Cart, Search, Newsletter) | **Done** | Chunk 0 / 1  |
+| **Transfer List**                | `.ui-transfer-list` (Custom Bundle / Gift Box builder)      | Planned  | Chunk 7      |
+| **Toggle Button**                | Variant buttons (`aria-pressed`), Wishlist heart toggle     | Partial  | Chunk 4      |
 
-### B. Data Display (10 Components)
+### B. Data Display (9 Components)
 
-| Component      | Shopify / Alpine Implementation                        | Variants / Features                                                                   | Status                      |
-| :------------- | :----------------------------------------------------- | :------------------------------------------------------------------------------------ | :-------------------------- |
-| **Avatar**     | `.ui-avatar` image / initials / icon                   | Circular/Rounded, `sm`/`md`/`lg`, status dot, Avatar Group (reviewers)                | Planned                     |
-| **Badge**      | `snippets/product-badges.liquid` + `.ui-badge`         | Dot badge, numeric count bubble, Sale/New/Sold-Out/Custom (`square`/`rounded`/`pill`) | Built                       |
-| **Chip**       | `.filter-chip` + `.ui-chip`                            | Filter chip, Tag chip, Deletable chip (`×`), Selectable chip                          | Partial (`filter-chip`)     |
-| **Divider**    | `blocks/divider.liquid` + `sections/divider.liquid`    | Horizontal, Vertical, Inset, With centered text label (`OR` / `Details`)              | Built (add label/vertical)  |
-| **Icons**      | `snippets/icon-system.liquid`                          | Unified inline SVG sprite/case library (`1.5px` stroke, `currentColor`, 24+ icons)    | Built (expand to 40+ icons) |
-| **List**       | `.ui-list`                                             | Dense/Relaxed, leading icon/avatar, trailing action, nested collapsible sub-list      | Planned                     |
-| **Table**      | `.ui-table` responsive wrapper                         | Striped, Bordered, Sticky header; Size Guide, Order History, Comparison Matrix        | Planned                     |
-| **Tooltip**    | `.ui-tooltip` (`aria-describedby`)                     | Top/Bottom/Left/Right placement, hover + keyboard focus trigger, Dark/Light contrast  | Planned                     |
-| **Typography** | `styles/base/typography.css` + `blocks/heading.liquid` | Fluid `clamp()` H1–H6, Subtitle, Body, Caption, Overline, RTE prose, Truncate         | Built                       |
+| Component      | Implementation                                          | Status   | Target Chunk |
+| :------------- | :------------------------------------------------------ | :------- | :----------- |
+| **Avatar**     | `.ui-avatar` (CSS built)                                | Partial  | Chunk 7      |
+| **Badge**      | `snippets/product-badges.liquid` + `.cart-count-bubble` | **Done** | Chunk 0      |
+| **Chip**       | `.filter-chip` + `.ui-chip`                             | **Done** | Chunk 0 / 1  |
+| **Divider**    | `blocks/divider.liquid` + `sections/divider.liquid`     | **Done** | Chunk 0      |
+| **Icons**      | `snippets/icon-system.liquid` (29 inline SVG icons)     | **Done** | Chunk 0–2    |
+| **List**       | Nav lists, Mega menu, Footer links, Mobile menu         | **Done** | Chunk 0–2    |
+| **Table**      | `.ui-table` (used in `main-account`, `main-order`)      | **Done** | Chunk 1      |
+| **Tooltip**    | `.ui-tooltip` (CSS built)                               | Partial  | Chunk 7      |
+| **Typography** | Fluid `clamp()` H1–H6, scaling, uppercase, 3 fonts      | **Done** | Chunk 0      |
 
 ### C. Feedback (6 Components)
 
-| Component            | Shopify / Alpine Implementation             | Variants / Features                                                                        | Status                      |
-| :------------------- | :------------------------------------------ | :----------------------------------------------------------------------------------------- | :-------------------------- |
-| **Alert**            | `.ui-alert` (`role="alert"`)                | Info, Success, Warning, Error; Filled / Outlined / Soft; Dismissible                       | Planned                     |
-| **Backdrop**         | `.ui-backdrop`                              | Dimmed / Blurred overlay for Drawers, Modals, and Loading states                           | Partial                     |
-| **Dialog**           | `.ui-dialog` + `quick-view`                 | Confirmation dialog, Size Guide modal, Promo/Newsletter popup, Age Gate                    | Partial (`quick-view`)      |
-| **Progress**         | `.ui-progress` (Linear + Circular)          | Free Shipping threshold bar, Top page loading bar, Circular spinner, Indeterminate         | Partial (`loading-spinner`) |
-| **Skeleton**         | `snippets/skeleton-loader.liquid`           | Product card, Text lines, Avatar, Table row shimmer (Dark/Light aware)                     | Partial                     |
-| **Snackbar / Toast** | `snippets/ui-toast.liquid` + `$store.toast` | Bottom-right/top-center auto-dismiss queue (`Add to cart`, `Saved to wishlist`, `Copied!`) | Planned                     |
+| Component            | Implementation                                         | Status   | Target Chunk |
+| :------------------- | :----------------------------------------------------- | :------- | :----------- |
+| **Alert**            | `snippets/ui-alert.liquid` + `.ui-alert`               | **Done** | Chunk 1      |
+| **Backdrop**         | Modal/Drawer/Search overlays                           | **Done** | Chunk 0–1    |
+| **Dialog**           | `quick-view`, Size Guide, Promo/Age modals             | Partial  | Chunk 5 / 8  |
+| **Progress**         | `.ui-progress` + `loading-spinner` + Free Shipping Bar | **Done** | Chunk 3      |
+| **Skeleton**         | `snippets/skeleton-loader.liquid`                      | **Done** | Chunk 0      |
+| **Snackbar / Toast** | `snippets/ui-toast.liquid` + `$store.toast`            | **Done** | Chunk 1      |
 
 ### D. Surfaces (4 Components)
 
-| Component     | Shopify / Alpine Implementation                          | Variants / Features                                                                     | Status                    |
-| :------------ | :------------------------------------------------------- | :-------------------------------------------------------------------------------------- | :------------------------ |
-| **Accordion** | `sections/faq.liquid` + `blocks/accordion.liquid`        | Native `<details>` + smooth height animation, icon rotation, group single-open mode     | Built                     |
-| **App Bar**   | `sections/header.liquid` + `announcement-bar.liquid`     | 3 Header variants, sticky hide-on-scroll-down / show-on-scroll-up option                | Partial (1 variant built) |
-| **Card**      | `snippets/card-product.liquid`, `card-collection.liquid` | Product Card (3 variants), Collection Card (3 variants), Article Card, Testimonial Card | Partial                   |
-| **Paper**     | `.ui-paper` surface container                            | Elevation 0 (flat border), 1, 2, 3 (`--color-surface` + `--shadow-*`)                   | Planned                   |
+| Component     | Implementation                                                         | Status   | Target Chunk |
+| :------------ | :--------------------------------------------------------------------- | :------- | :----------- |
+| **Accordion** | `sections/faq.liquid` + `blocks/accordion.liquid` + PDP tabs           | **Done** | Chunk 0      |
+| **App Bar**   | `sections/header.liquid` (3 variants + scroll-up) + `announcement-bar` | **Done** | Chunk 2      |
+| **Card**      | `card-product` (3 variants) + `card-collection` (3 variants)           | **Done** | Chunk 0 / 2  |
+| **Paper**     | `.ui-paper` (used in Auth, Account, Password pages)                    | **Done** | Chunk 1      |
 
-### E. Navigation (10 Components)
+### E. Navigation (9 Components)
 
-| Component             | Shopify / Alpine Implementation                       | Variants / Features                                                             | Status                   |
-| :-------------------- | :---------------------------------------------------- | :------------------------------------------------------------------------------ | :----------------------- |
-| **Bottom Navigation** | `sections/mobile-bottom-nav.liquid`                   | Fixed mobile app bar (Home, Search, Shop, Wishlist, Cart with live count)       | Planned                  |
-| **Breadcrumbs**       | `snippets/breadcrumbs.liquid`                         | Semantic `<ol>` + JSON-LD `BreadcrumbList` + `/` or `>` separator               | Built                    |
-| **Drawer**            | `cart-drawer`, `mobile-menu`, `collection-filters`    | Left, Right, Top, Bottom sheets with focus management & body scroll lock        | Built                    |
-| **Link**              | `.ui-link`                                            | Animated underline, subtle muted, external-link indicator                       | Partial                  |
-| **Menu & Menubar**    | `snippets/mega-menu.liquid`                           | Desktop horizontal menubar, multi-column mega menu, context/account dropdown    | Partial                  |
-| **Pagination**        | `snippets/pagination.liquid`                          | Numbered pages, Prev/Next, "Load More" AJAX button, Infinite Scroll option      | Partial (numbered built) |
-| **Speed Dial**        | `.ui-speed-dial` (Alpine)                             | Expandable floating quick-action menu on mobile (Chat, Wishlist, Top)           | Planned                  |
-| **Stepper**           | `.ui-stepper` (Alpine)                                | Horizontal/Vertical step indicator for Bundle Builder & Product Finder Quiz     | Planned                  |
-| **Tabs**              | `sections/product-tabs.liquid` + `blocks/tabs.liquid` | Underline, Pill/Segmented, Vertical tabs with keyboard Left/Right arrow support | Partial (`product-tabs`) |
+| Component             | Implementation                                                   | Status   | Target Chunk |
+| :-------------------- | :--------------------------------------------------------------- | :------- | :----------- |
+| **Bottom Navigation** | `sections/mobile-bottom-nav.liquid`                              | **Done** | Chunk 2      |
+| **Breadcrumbs**       | `snippets/breadcrumbs.liquid` + JSON-LD                          | **Done** | Chunk 0      |
+| **Drawer**            | `cart-drawer`, `mobile-menu`, `collection-filters`               | **Done** | Chunk 0      |
+| **Link**              | Nav, Footer, RTE links                                           | **Done** | Chunk 0      |
+| **Menu & Menubar**    | `snippets/mega-menu.liquid` (`dropdown` + `full-width`)          | **Done** | Chunk 2      |
+| **Pagination**        | `snippets/pagination.liquid` (+ Load-More / Infinite in Chunk 6) | Partial  | Chunk 6      |
+| **Speed Dial**        | `.ui-speed-dial` mobile quick actions                            | Planned  | Chunk 7      |
+| **Stepper**           | `.ui-stepper` (Guided Quiz & Bundle Builder)                     | Planned  | Chunk 7 / 8  |
+| **Tabs**              | `sections/product-tabs.liquid` (+ `blocks/tabs.liquid`)          | Partial  | Chunk 7      |
 
 ### F. Layout (5 Components)
 
-| Component      | Shopify / Alpine Implementation               | Variants / Features                                                        | Status  |
-| :------------- | :-------------------------------------------- | :------------------------------------------------------------------------- | :------ |
-| **Box**        | `blocks/group.liquid`                         | Generic padding/margin/surface/border wrapper                              | Built   |
-| **Container**  | `.page-width`, `.narrow-width`, `.full-width` | Fluid max-width containers driven by Theme Settings                        | Built   |
-| **Grid**       | `.grid-products`, `.ui-grid`                  | Responsive 1–6 col CSS grid + asymmetric editorial splits                  | Built   |
-| **Stack**      | `.ui-stack` (`theme-block-group`)             | Vertical/Horizontal flex stack with configurable `gap`, `align`, `justify` | Built   |
-| **Image List** | `sections/lookbook.liquid` / Gallery          | Standard grid, Masonry UGC gallery, Quilted/Editorial collage              | Planned |
+| Component      | Implementation                                                   | Status   | Target Chunk |
+| :------------- | :--------------------------------------------------------------- | :------- | :----------- |
+| **Box**        | `blocks/group.liquid`                                            | **Done** | Chunk 0      |
+| **Container**  | `.page-width`, `.narrow-width`, `.full-width`                    | **Done** | Chunk 0      |
+| **Grid**       | `.grid-products`, `.multicolumn__grid`, `.custom-blocks__layout` | **Done** | Chunk 0      |
+| **Stack**      | `.theme-block-group--column` / `--row`                           | **Done** | Chunk 0      |
+| **Image List** | Product Gallery (`stacked-grid`), `lookbook` / UGC gallery       | Partial  | Chunk 8      |
 
-### G. Utilities (11 Components)
+### G. Utilities (9 Components)
 
-| Utility                   | Shopify / Alpine Implementation                      | Purpose                                                                              | Status                              |
-| :------------------------ | :--------------------------------------------------- | :----------------------------------------------------------------------------------- | :---------------------------------- | ------- |
-| **Click-Away Listener**   | Alpine `@click.outside`                              | Close popovers, dropdowns, and mini-cart when clicking outside                       | Built-in (Alpine)                   |
-| **CSS Baseline**          | `reset.css` + `typography.css` + `accessibility.css` | Normalized box-sizing, font smoothing, `[x-cloak]`, `:focus-visible`                 | Built                               |
-| **InitColorSchemeScript** | Inline `<head>` script in `layout/theme.liquid`      | Zero-FOUC `data-theme="light                                                         | dark"` detection before first paint | Planned |
-| **Modal & Portal**        | `#modal-portal` + Alpine `x-teleport`                | Render modals/drawers at `<body>` root to avoid parent `overflow`/`z-index` clipping | Partial                             |
-| **No SSR / Client Guard** | `.no-js` → `.js` + `x-cloak` + client widgets        | Progressive enhancement + client-only hydrators (Wishlist, Recently Viewed)          | Built                               |
-| **Popover & Popper**      | `.ui-popover` (Alpine + Anchor/Viewport clamp)       | Mini Cart Popover, Account Menu, Share Menu, Info Popover                            | Planned                             |
-| **Textarea Autosize**     | `x-autosize` Alpine directive                        | Auto-expanding textarea for Cart Order Note & Contact Form                           | Planned                             |
-| **Transitions**           | `styles/tokens/motion.css` + Alpine `x-transition`   | Fade, Slide, Collapse, Scale (all respecting `prefers-reduced-motion`)               | Partial                             |
-| **Media Query Observer**  | `window.__theme.mq` (`matchMedia` helper)            | Reactive mobile/tablet/desktop state for JS components & `useMediaQuery` parity      | Planned                             |
+| Utility                   | Implementation                                               | Status   | Target Chunk |
+| :------------------------ | :----------------------------------------------------------- | :------- | :----------- |
+| **Click-Away Listener**   | Alpine `@click.outside` (used in `cart-popover`)             | **Done** | Chunk 2      |
+| **CSS Baseline**          | `reset.css` + `typography.css` + `accessibility.css`         | **Done** | Chunk 0      |
+| **InitColorSchemeScript** | Inline `<head>` script in `theme.liquid` & `password.liquid` | **Done** | Chunk 1      |
+| **Modal & Portal**        | `#modal-portal` + `quick-view-modal`                         | **Done** | Chunk 1      |
+| **No SSR / Client Guard** | `.no-js` → `.js`, `x-cloak`, client hydrators                | **Done** | Chunk 0      |
+| **Popover & Popper**      | `.ui-popover` + `snippets/cart-popover.liquid`               | **Done** | Chunk 2      |
+| **Textarea Autosize**     | `x-autosize` directive for Cart Note & Contact Form          | **Done** | Chunk 3      |
+| **Transitions**           | `motion.css` + Alpine `x-transition` + scroll reveal         | Partial  | Chunk 9      |
+| **Media Query Observer**  | `window.__theme.mq(query)`                                   | **Done** | Chunk 1      |
 
 ### H. Advanced Data & Commerce Modules ("MUI X" Equivalents)
 
-| Module                  | Shopify Storefront Use Case              | Implementation                                                                                          | Status  |
-| :---------------------- | :--------------------------------------- | :------------------------------------------------------------------------------------------------------ | :------ |
-| **Data Grid**           | **B2B / Wholesale Quick Order Table**    | Searchable, sortable variant matrix (SKU, Size, Color, Stock, Price, Qty stepper, Bulk Add to Cart)     | Planned |
-| **Date & Time Pickers** | **Delivery Date / Pickup Time Selector** | Native + styled date/time picker with blackout dates (weekends/holidays) saved to Cart attributes       | Planned |
-| **Charts**              | **Rating Breakdown & Fit/Impact Meters** | Accessible CSS/SVG horizontal bar charts (`5★` to `1★` distribution, True-to-Size fit scale, Eco score) | Planned |
-| **Tree View**           | **Nested Category & Filter Explorer**    | Multi-level expandable collection/menu tree in Collection Sidebar & Mobile Menu                         | Planned |
+| Module                  | Storefront Feature                                               | Status                  | Target Chunk |
+| :---------------------- | :--------------------------------------------------------------- | :---------------------- | :----------- |
+| **Data Grid**           | `sections/quick-order-grid.liquid` (B2B bulk order matrix)       | Planned                 | Chunk 8      |
+| **Date & Time Pickers** | Cart Delivery Date & Pickup Slot Picker (+ Countdown in Chunk 7) | **Partial (Cart Done)** | Chunk 3 / 7  |
+| **Charts**              | Rating Breakdown (`5★ → 1★`) + Fit Scale / Eco Meter             | Planned                 | Chunk 5      |
+| **Tree View**           | Nested Category & Filter Explorer                                | Planned                 | Chunk 6      |
 
 ---
 
-## 9. Missing Critical E-Commerce & Production Components (Expert Additions)
+## 7. Shopify Latest Docs, App Ecosystem & Support Standards
 
-Components not in the MUI list that are **mandatory for a top-selling commercial Shopify theme**:
+### Platform & App Compatibility
 
-1. **Product Media Zoom & Lightbox:** Click-to-zoom / pinch-to-zoom modal on PDP images + keyboard gallery navigation.
-2. **3D / AR Model Viewer:** Native Shopify `<model-viewer>` integration in `product-gallery.liquid` for 3D product media.
-3. **Scroll-Snap Carousel (`snippets/ui-carousel.liquid`):** Zero-dependency CSS `scroll-snap` slider with prev/next arrows + progress dots (for Featured Collections, Upsells, Testimonials, Mobile Product Gallery).
-4. **Copy-to-Clipboard Utility:** 1-click copy for Discount Codes (in Announcement Bar / Promo Popup) and Share URLs + Toast feedback.
-5. **Cookie / GDPR Consent Banner & Age Verification Gate:** Configurable modal/bar respecting Shopify Customer Privacy API.
-6. **Store Pickup Availability Drawer:** Renders `variant.store_availabilities` on PDP ("Pickup available at Downtown Store — Ready in 2 hours").
-7. **Gift Wrap & Gift Message Option:** Toggle in Cart Drawer / Cart Page that adds a configurable gift-wrap product/attribute.
-8. **Back-in-Stock & Pre-Order State:** Automatic "Pre-order" button label + sold-out email notification form.
-9. **Product Comparison Drawer / Page:** Side-by-side spec & price comparison table for up to 4 products.
-10. **Guided Product Finder / Quiz Section:** Multi-step Stepper quiz recommending matching products/collections.
-11. **Print Stylesheet (`styles/utilities/print.css`):** Clean print layout for Gift Cards, Order Confirmations, and Size Guides.
-12. **Empty State Illustrations:** Graceful empty states for Cart, Search, Collection filters, Wishlist, and Fresh Stores with 0 products.
+- **App Blocks (`"@app"`):** Supported in `main-product`, `footer`, `custom-blocks` (**Done**); expand to `main-cart` and `main-collection` (Chunk 3 / 6).
+- **Theme Editor Live Re-Init (`shopify:section:load`):** Implemented in `scripts/alpine-init.ts` (**Done**).
+- **Standardized JS Events:** `window.__theme.on` / `emit` + `cart:added` implemented (**Done**); add `cart:updated` & `variant:change` consistently (Chunk 3 / 5).
+- **Shopify Markets & Native Commerce:**
+  - Localization selector (`localization` form) & `Follow on Shop` (**Done**, Chunk 2)
+  - Subscriptions (`selling_plan_groups`), Bundles (`item_components`), Shop Pay (`payment_terms`), Native Swatches (`value.swatch`), Gift Card Recipient Form (Chunk 3 / 5)
 
----
+### Theme Store & Support Compliance
 
-## 10. Phased Execution Plan & Git Workflow
-
-### Development & Commit Workflow
-
-After every new feature or bug fix:
-
-1. Run `npm run build`
-2. Run `npm run lint:js`, `npm run lint:css`, `npm run lint:liquid`, and `npm test`
-3. Verify in both **Light Mode** and **Dark Mode** + mobile & desktop viewports
-4. Commit using Conventional Commits (see [CONTRIBUTING.md](../CONTRIBUTING.md)):
-   - `feat: ...` | `fix: ...` | `perf: ...` | `a11y: ...` | `docs: ...`
-
-### Build Phases
-
-1. **Phase 1 — Dark/Light Engine, Core UI Primitives & Required Templates:**
-   - Dual Light/Dark CSS token system + `InitColorSchemeScript` in `theme.liquid` + Header Dark Mode `Switch` + Dual logo support.
-   - Base UI primitives (`ui-alert`, `ui-toast`, `ui-tooltip`, `ui-switch`, `ui-radio`, `ui-table`, `ui-popover`, `ui-progress`, `ui-carousel`).
-   - Required templates (`password.json`, `customers/login`, `register`, `account`, `order`, `addresses`, `reset_password`, `activate_account`).
-   - Remove remaining inline `onclick` handlers in `main-product.liquid` & fix all Theme Check warnings.
-2. **Phase 2 — Multi-Variant Core Layout:**
-   - 3 Header variants + Mobile Bottom Navigation + Mega Menu upgrades.
-   - 3 Footer variants + Localization selector (Multi-Language & Multi-Currency) + RTL pass.
-   - 3 Collection Card variants + Mini Cart Popover + Spotlight Search variant + Left/Stacked Product Gallery + Price Range Slider.
-3. **Phase 3 — Conversion, Wishlist & Merchandising:**
-   - Free Shipping Progress Bar + Cart Upsells + Gift Wrap / Delivery Date Picker.
-   - Full Wishlist system (`localStorage` + Drawer/Page + Heart toggle).
-   - Size Guide modal, Stock Scarcity, Rating Breakdown chart, Swatch Color/Image Map, Store Pickup availability, Image Zoom & 3D model viewer.
-4. **Phase 4 — Advanced Sections, Blocks & Popups:**
-   - Remaining `/blocks` (`collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`).
-   - Advanced sections: `shop-the-look`, `before-after`, `contact-form`, `quick-order-grid` (Data Grid), `product-compare`, `guided-quiz` (Stepper).
-   - Popups & overlays: Promo/Newsletter Popup, Cookie/Age Gate, FAB / Speed Dial.
-5. **Phase 5 — Motion, AI & Power Developer Tools:**
-   - Scroll-reveal `IntersectionObserver` + stagger animations (`prefers-reduced-motion` compliant).
-   - Global & per-section Custom CSS + JS event bus (`window.__theme.on(...)`).
-   - AI Shopping Assistant / Q&A hook + Sidekick-ready schemas.
-6. **Phase 6 — Demo Presets, QA & Public Release:**
-   - 4 Niche Style Presets (Mono Studio, Editorial Luxury, Modern Tech, Organic Minimal).
-   - Full Lighthouse (≥ 90), Core Web Vitals, WCAG 2.1 AA, cross-browser & empty-store QA.
-   - Merchant documentation site & public / Shopify Theme Store release.
+- **Zero Inline JS Handlers (`onclick` / `onchange`):** **Done** (Chunk 1).
+- **No External CDNs:** **Done** (self-bundled CSS/JS via `postcss` + `esbuild`, fonts via Shopify `font_picker`).
+- **Required Templates:** `index`, `product`, `collection`, `cart`, `page`, `blog`, `article`, `search`, `404`, `list-collections`, `gift_card`, `password`, and all 7 `customers/*` templates (**Done**, Chunk 1).
+- **Theme Check Cleanliness:** Currently **113 files, 0 errors, 2 warnings** (`seo-meta.liquid` warnings targeted in Chunk 12).
+- **Git & Commit Policy:** After each completed chunk, run `npm run build`, `npm run lint`, and `npm test`, verify in Light + Dark modes, and commit using Conventional Commits (`feat:`, `fix:`, `docs:`).
 
 ---
 
-## 11. Shopify Latest Docs, App Ecosystem & Support Integration Standards
+## 8. Fluid & Proportional Responsive Design Standard (`320px` → `2000px+`)
 
-To ensure **Shopify Theme Store approval**, **seamless 3rd-party app compatibility**, and **easy merchant/agency support**, every phase must meet these official Shopify standards:
+Every section, grid, header, modal, and component must look intentional and balanced from **very small mobile (`320px`)** up to **ultra-wide (`2000px–2560px`)**—following mobile-first CSS while scaling **proportionally** across desktop viewports so an `800px` screen keeps the same clean layout rhythm as a `2000px` screen (scaled down cleanly, never cramped or broken).
 
-### A. Official Shopify Platform & App Integration Hooks
+### A. Core Responsive Principles
 
-- **App Blocks & App Embeds:**
-  - Support `"type": "@app"` blocks in `main-product`, `main-cart`, `main-collection`, `footer`, `header`, and `custom-blocks`.
-  - Keep `{{ content_for_header }}` and clean semantic DOM hooks (`#product-form-*`, `#cart-drawer`, `#main-collection-wrapper`) so App Embeds (reviews, loyalty, upsells, chat, pixels) mount cleanly.
-- **Standardized Storefront JS Events (`window.__theme.events` & DOM Events):**
-  - Emit standard events on `document` / `window` (`cart:added`, `cart:updated`, `cart:error`, `variant:change`, `shopify:section:load`, `shopify:section:select`, `shopify:block:select`) so Theme Editor live-reloading AND third-party apps work without page refreshes.
-- **Theme Editor (`Shopify.designMode`) Support:**
-  - Handle `shopify:section:load`, `shopify:section:unload`, `shopify:block:select`, and `shopify:block:deselect` cleanly so Alpine components, sliders, and carousels re-initialize automatically inside the Shopify Theme Editor.
-- **Shopify Native Commerce Features:**
-  - **Subscriptions / Selling Plans:** Support `product.selling_plan_groups` & `item.selling_plan_allocation` on PDP and Cart.
-  - **Shopify Bundles & Discounts:** Render `item.item_components` and `item.line_level_discount_allocations` in Cart Drawer & Cart Page.
-  - **Gift Card Recipient Form:** Support `gift_card_recipient` inputs (`properties[__shopify_send_gift_card_to_recipient]`) on gift card products.
-  - **Shop Pay Installments & Dynamic Checkout:** Render `{{ form | payment_terms }}` and `{{ form | payment_button }}` in PDP `buy_buttons` block.
-  - **Follow on Shop:** Support `{{ shop | login_button: action: 'follow' }}` in Footer.
-  - **Combined Listings & Swatches (`option_value.swatch`):** Use Shopify's native `value.swatch.color` and `value.swatch.image` (Markets/Combined Listings standard) before falling back to hex maps.
-  - **Dynamic Sources / Metafields & Metaobjects:** All text, image, color, and list schema settings must stay compatible with Shopify Dynamic Sources.
-
-### B. Strict Theme Store & Security Rules (Zero Rejection Risks)
-
-- **No Inline JS Event Attributes:** Replace all remaining `onclick="..."` (in `main-product.liquid`) and `onchange="..."` (in `main-collection.liquid` & `collection-filters.liquid`) with Alpine/JS listeners.
-- **No External CDNs or Unverified Scripts:** Bundle all JS/CSS locally into `assets/` via `esbuild` and `postcss`; load fonts exclusively via Shopify `font_picker` + `font_url`.
-- **Theme Check Cleanliness:** `shopify theme check` must pass with **0 errors and 0 warnings** (including replacing `RemoteAsset` warnings in `seo-meta.liquid`).
-- **Support & Documentation Readiness:**
-  - Populate `theme_info` in `config/settings_schema.json` (`theme_name`, `theme_version`, `theme_author`, `theme_documentation_url`, `theme_support_url`).
-  - Maintain clear merchant setup docs, changelog (`CHANGELOG.md`), and semantic versioned releases so merchants and support teams can troubleshoot or upgrade any store cleanly.
+1. **Mobile-First Base (`320px` – `767px`):**
+   - Single-column editorial stacks and 2-column compact product grids (`minmax(0, 1fr)` so long words/prices never force horizontal overflow).
+   - Minimum `44×44px` interactive tap targets, bottom mobile navigation bar, and drawer-based filters/menus.
+   - Zero horizontal scroll (`overflow-x: clip` on outer wrappers; responsive `min(92vw, ...)` on drawers/modals).
+2. **Proportional `800px` ↔ `2000px+` Scaling (No Awkward Breakpoint Jumps):**
+   - **Fluid Container & Gutters:** `.page-width` uses `width: 100%; max-width: var(--page-width); padding-inline: clamp(1rem, 3vw, 2.5rem);` (supporting `1000px` up to `1920px` ultra-wide in Theme Settings).
+   - **Fluid `clamp()` Typography, Gaps & Spacing:** Scale headings, section padding (`clamp(2rem, 5vw, var(--section-spacing))`), grid gaps (`clamp(1rem, 2vw, 2.5rem)`), and hero/banner heights (`clamp(340px, 45vw, 720px)`) continuously with viewport width (`vw`) so the whole layout **proportionally scales down from `2000px` to `800px`** with identical visual balance.
+   - **Proportional Multi-Column Layouts:** Use `minmax(0, 1fr)` and `auto-fit` / proportional `fr` tracks (e.g., Header `1fr auto 1fr`, Collection `clamp(210px, 22vw, 280px) 1fr`, PDP `1fr 1fr`, Cart `1.5fr 1fr`) so sidebars, nav links, and 2–4 column grids fit cleanly at `800px` without wrapping awkwardly or clipping.
+   - **Container Queries (`@container`):** Product cards, collection cards, and theme block groups adapt font size & padding to their **own container width**, not just screen width.
+3. **5-Viewport QA Matrix (Required Before Public Release):**
+   - `320px` (Small mobile — no text clipping, no overflow, clean 1–2 col fit)
+   - `390px` (Standard mobile — thumb-friendly bottom nav, drawers, sticky ATC)
+   - `800px` (Compact tablet/laptop — proportional scaled desktop layout, clean nav & sidebars)
+   - `1280px–1440px` (Standard desktop — primary design baseline)
+   - `2000px–2560px` (Ultra-wide — crisp max-width framing, full-bleed heroes stay balanced, no stretched text lines)

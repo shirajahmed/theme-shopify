@@ -41,6 +41,13 @@
     "section_spacing": 64,
     "card_radius": 4,
     "input_radius": 2,
-    "cart_type": "drawer"
+    "cart_type": "drawer",
+    "enable_free_shipping_bar": true,
+    "free_shipping_threshold": 75,
+    "enable_cart_note": true,
+    "enable_gift_wrap": true,
+    "enable_delivery_picker": true,
+    "delivery_disable_weekends": true,
+    "enable_cart_upsells": true
   }
 }

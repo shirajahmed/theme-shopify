@@ -1,15 +1,17 @@
 /* Layout utilities */
 
 .page-width {
+  width: 100%;
   max-width: var(--page-width);
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
 }
 
 .narrow-width {
+  width: 100%;
   max-width: var(--narrow-width);
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
 }
 
 .section-spacing {

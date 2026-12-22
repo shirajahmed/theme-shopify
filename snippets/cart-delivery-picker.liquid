@@ -1,0 +1,68 @@
+{%- comment -%}
+  Snippet: cart-delivery-picker
+  Delivery date & pickup/delivery time slot picker saved to cart.attributes.
+{%- endcomment -%}
+
+{%- if settings.enable_delivery_picker -%}
+  {%- assign min_date = 'now' | date: '%Y-%m-%d' -%}
+  <div
+    class="cart-delivery-picker"
+    x-data="{
+      date: {{ cart.attributes['Delivery Date'] | default: '' | json }},
+      slot: {{ cart.attributes['Delivery Time Slot'] | default: '' | json }},
+      disableWeekends: {{ settings.delivery_disable_weekends | json }},
+      error: '',
+      async save() {
+        this.error = '';
+        if (this.date && this.disableWeekends) {
+          const day = new Date(this.date + 'T12:00:00').getDay();
+          if (day === 0 || day === 6) {
+            this.error = 'Weekend delivery is unavailable. Please choose a weekday.';
+            this.date = '';
+            return;
+          }
+        }
+        await fetch('/cart/update.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            attributes: {
+              'Delivery Date': this.date,
+              'Delivery Time Slot': this.slot
+            }
+          })
+        }).catch(() => {});
+      }
+    }"
+  >
+    <div class="cart-delivery-picker__grid">
+      <div class="field">
+        <label class="field__label" for="cart-delivery-date-{{ section.id }}">{{ 'sections.cart.delivery_date' | t }}</label>
+        <input
+          type="date"
+          id="cart-delivery-date-{{ section.id }}"
+          class="field__input"
+          min="{{ min_date }}"
+          x-model="date"
+          @change="save()"
+        >
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="cart-delivery-slot-{{ section.id }}">{{ 'sections.cart.delivery_slot' | t }}</label>
+        <select
+          id="cart-delivery-slot-{{ section.id }}"
+          class="field__input"
+          x-model="slot"
+          @change="save()"
+        >
+          <option value="">{{ 'sections.cart.delivery_slot_any' | t }}</option>
+          <option value="Morning (9AM - 12PM)">Morning (9AM - 12PM)</option>
+          <option value="Afternoon (12PM - 4PM)">Afternoon (12PM - 4PM)</option>
+          <option value="Evening (4PM - 8PM)">Evening (4PM - 8PM)</option>
+        </select>
+      </div>
+    </div>
+    <p class="field__error" x-show="error" x-text="error" x-cloak role="alert"></p>
+  </div>
+{%- endif -%}

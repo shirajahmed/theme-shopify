@@ -1,0 +1,36 @@
+{%- comment -%}
+  Snippet: cart-upsells
+  Complementary product upsells inside Cart Drawer with 1-click Add.
+{%- endcomment -%}
+
+{%- if settings.enable_cart_upsells -%}
+  <div class="cart-upsells" x-show="upsells.length > 0" x-cloak>
+    <h3 class="cart-upsells__title">{{ 'sections.cart.upsells_title' | t }}</h3>
+    <div class="cart-upsells__list">
+      <template x-for="prod in upsells" :key="prod.id">
+        <div class="cart-upsells__item">
+          <img
+            :src="prod.featured_image"
+            :alt="prod.title"
+            width="48"
+            height="48"
+            loading="lazy"
+            class="cart-upsells__img"
+          >
+          <div class="cart-upsells__info">
+            <a :href="prod.url" class="cart-upsells__name" x-text="prod.title"></a>
+            <span class="cart-upsells__price" x-text="formatMoney(prod.price)"></span>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            :disabled="loading || !prod.variants?.[0]?.available"
+            @click="addUpsell(prod.variants[0].id)"
+          >
+            + {{ 'products.product.add_short' | t }}
+          </button>
+        </div>
+      </template>
+    </div>
+  </div>
+{%- endif -%}

@@ -3,6 +3,16 @@ import focus from '@alpinejs/focus';
 
 Alpine.plugin(focus);
 
+// Reusable autosize directive for textareas (cart notes, contact forms)
+Alpine.directive('autosize', el => {
+  const resize = () => {
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+  };
+  el.addEventListener('input', resize);
+  queueMicrotask(resize);
+});
+
 type ThemeMode = 'light' | 'dark' | 'system';
 
 interface ToastItem {

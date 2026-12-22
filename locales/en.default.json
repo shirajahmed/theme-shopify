@@ -46,6 +46,7 @@
   "products": {
     "product": {
       "add_to_cart": "Add to cart",
+      "add_short": "Add",
       "sold_out": "Sold out",
       "choose_options": "Choose options",
       "quick_view": "Quick view",
@@ -88,7 +89,18 @@
       "title": "Your cart",
       "empty": "Your cart is empty",
       "subtotal": "Subtotal",
-      "checkout": "Check out"
+      "view_cart": "View cart",
+      "checkout": "Check out",
+      "free_shipping_progress_html": "Add <strong>{{ amount }}</strong> more for free shipping",
+      "free_shipping_unlocked": "You unlocked free shipping!",
+      "upsells_title": "Complete your order",
+      "gift_wrap_label": "Add gift wrapping",
+      "order_note": "Order note / gift message",
+      "order_note_placeholder": "Add delivery instructions or a gift note...",
+      "delivery_options": "Delivery date & time slot",
+      "delivery_date": "Preferred delivery date",
+      "delivery_slot": "Preferred time slot",
+      "delivery_slot_any": "Any time"
     },
     "announcement_bar": {
       "label": "Announcement"

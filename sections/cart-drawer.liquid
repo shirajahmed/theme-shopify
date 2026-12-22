@@ -1,4 +1,4 @@
-{%- comment -%} Section: cart-drawer {%- endcomment -%}
+{%- comment -%} Section: cart-drawer — Conversion-optimized slide-over cart {%- endcomment -%}
 
 <div
   id="cart-drawer"
@@ -27,11 +27,15 @@
       </button>
     </div>
 
+    <div class="cart-drawer__shipping" id="cart-drawer-shipping">
+      {%- render 'free-shipping-bar', id: 'drawer-free-shipping' -%}
+    </div>
+
     <div class="cart-drawer__body" id="cart-drawer-items" aria-live="polite">
       {%- if cart.item_count == 0 -%}
         <div class="cart-drawer__empty">
           <p>{{ 'sections.cart.empty' | t }}</p>
-          <a href="{{ routes.root_url }}" class="btn btn-secondary">{{ 'general.continue_shopping' | t }}</a>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn-secondary">{{ 'general.continue_shopping' | t }}</a>
         </div>
       {%- else -%}
         <div class="cart-drawer__items" role="list">
@@ -56,7 +60,39 @@
                 {%- unless item.product.has_only_default_variant -%}
                   <p class="cart-drawer__item-variant">{{ item.variant.title | escape }}</p>
                 {%- endunless -%}
-                <p class="cart-drawer__item-price">{{ item.final_line_price | money }}</p>
+
+                {%- if item.selling_plan_allocation != nil -%}
+                  <p class="cart-drawer__item-plan">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                {%- endif -%}
+
+                {%- if item.item_components.size > 0 -%}
+                  <ul class="cart-drawer__bundle-list">
+                    {%- for component in item.item_components -%}
+                      <li>{{ component.quantity }} &times; {{ component.product.title | escape }}</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+                {%- if item.line_level_discount_allocations.size > 0 -%}
+                  <ul class="cart-drawer__discounts">
+                    {%- for discount in item.line_level_discount_allocations -%}
+                      <li>
+                        <span class="ui-chip">
+                          {%- render 'icon-system', icon: 'tag', size: 12 -%}
+                          {{ discount.discount_application.title | escape }} (-{{ discount.amount | money }})
+                        </span>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+                <p class="cart-drawer__item-price">
+                  {%- if item.original_line_price != item.final_line_price -%}
+                    <s class="price__compare">{{ item.original_line_price | money }}</s>
+                  {%- endif -%}
+                  {{ item.final_line_price | money }}
+                </p>
+
                 <div class="cart-drawer__quantity">
                   <button
                     type="button"
@@ -88,17 +124,49 @@
             </div>
           {%- endfor -%}
         </div>
+
+        {%- render 'cart-gift-note', id: 'drawer' -%}
+
+        {%- if settings.enable_delivery_picker -%}
+          <details class="cart-drawer__delivery">
+            <summary class="cart-drawer__delivery-toggle">
+              {{ 'sections.cart.delivery_options' | t }}
+              {%- render 'icon-system', icon: 'chevron-down', size: 14 -%}
+            </summary>
+            {%- render 'cart-delivery-picker' -%}
+          </details>
+        {%- endif -%}
       {%- endif -%}
+
+      {%- render 'cart-upsells' -%}
     </div>
 
     <div class="cart-drawer__footer" id="cart-drawer-footer">
+      {%- if cart.cart_level_discount_applications.size > 0 -%}
+        <ul class="cart-drawer__discounts mb-2">
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <li>
+              <span class="ui-chip">
+                {%- render 'icon-system', icon: 'tag', size: 12 -%}
+                {{ discount.title | escape }} (-{{ discount.total_allocated_amount | money }})
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
       <div class="cart-drawer__subtotal">
         <span>{{ 'sections.cart.subtotal' | t }}</span>
         <span>{{ cart.total_price | money }}</span>
       </div>
-      <a href="{{ routes.checkout_url }}" class="btn btn-primary btn-full">
-        {{ 'sections.cart.checkout' | t }}
-      </a>
+      <div class="cart-drawer__cta-row">
+        <a href="{{ routes.cart_url }}" class="btn btn-secondary btn-full">
+          {{ 'sections.cart.view_cart' | t }}
+        </a>
+        <a href="{{ routes.checkout_url }}" class="btn btn-primary btn-full">
+          {{ 'sections.cart.checkout' | t }}
+        </a>
+      </div>
     </div>
   </div>
 </div>

@@ -46,6 +46,7 @@
   "products": {
     "product": {
       "add_to_cart": "Ajouter au panier",
+      "add_short": "Ajouter",
       "sold_out": "Épuisé",
       "choose_options": "Choisir les options",
       "quick_view": "Aperçu rapide",
@@ -88,7 +89,18 @@
       "title": "Votre panier",
       "empty": "Votre panier est vide",
       "subtotal": "Sous-total",
-      "checkout": "Commander"
+      "view_cart": "Voir le panier",
+      "checkout": "Commander",
+      "free_shipping_progress_html": "Ajoutez <strong>{{ amount }}</strong> pour la livraison gratuite",
+      "free_shipping_unlocked": "Livraison gratuite débloquée !",
+      "upsells_title": "Complétez votre commande",
+      "gift_wrap_label": "Ajouter un emballage cadeau",
+      "order_note": "Note de commande / message cadeau",
+      "order_note_placeholder": "Instructions de livraison ou message cadeau...",
+      "delivery_options": "Date et créneau de livraison",
+      "delivery_date": "Date de livraison souhaitée",
+      "delivery_slot": "Créneau horaire",
+      "delivery_slot_any": "À tout moment"
     },
     "announcement_bar": {
       "label": "Annonce"

@@ -403,6 +403,61 @@
           { "value": "notification", "label": "Toast notification" }
         ],
         "default": "drawer"
+      },
+      {
+        "type": "header",
+        "content": "Free shipping bar"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_free_shipping_bar",
+        "label": "Enable free shipping progress bar",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold (in store currency)",
+        "default": 75
+      },
+      {
+        "type": "header",
+        "content": "Conversion & order options"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_note",
+        "label": "Enable order note",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_gift_wrap",
+        "label": "Enable gift wrap toggle",
+        "default": true
+      },
+      {
+        "type": "product",
+        "id": "gift_wrap_product",
+        "label": "Gift wrap product (optional)"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_delivery_picker",
+        "label": "Enable delivery date & time slot picker",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_disable_weekends",
+        "label": "Disable weekend delivery dates",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_upsells",
+        "label": "Enable complementary upsells in cart drawer",
+        "default": true
       }
     ]
   }

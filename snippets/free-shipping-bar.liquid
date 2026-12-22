@@ -1,0 +1,32 @@
+{%- comment -%}
+  Snippet: free-shipping-bar
+  Live free shipping progress indicator for Cart Drawer, Popover, and Cart Page.
+{%- endcomment -%}
+
+{%- if settings.enable_free_shipping_bar -%}
+  {%- liquid
+    assign threshold_cents = settings.free_shipping_threshold | default: 75 | times: 100
+    if threshold_cents <= 0
+      assign threshold_cents = 7500
+    endif
+    assign remaining_cents = threshold_cents | minus: cart.total_price
+    assign progress_pct = cart.total_price | times: 100 | divided_by: threshold_cents
+    if progress_pct > 100
+      assign progress_pct = 100
+    endif
+    assign formatted_remaining = remaining_cents | money
+  -%}
+
+  <div class="free-shipping-bar" id="{{ id | default: 'free-shipping-bar' }}">
+    <p class="free-shipping-bar__text">
+      {%- if remaining_cents <= 0 -%}
+        <strong>{{ 'sections.cart.free_shipping_unlocked' | t }}</strong>
+      {%- else -%}
+        {{ 'sections.cart.free_shipping_progress_html' | t: amount: formatted_remaining }}
+      {%- endif -%}
+    </p>
+    <div class="ui-progress" role="progressbar" aria-valuenow="{{ progress_pct }}" aria-valuemin="0" aria-valuemax="100">
+      <div class="ui-progress__bar" style="width: {{ progress_pct }}%;"></div>
+    </div>
+  </div>
+{%- endif -%}

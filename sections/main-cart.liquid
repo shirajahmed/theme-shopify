@@ -1,4 +1,4 @@
-{%- comment -%} Section: main-cart {%- endcomment -%}
+{%- comment -%} Section: main-cart — Full Cart Page with Free Shipping Bar, Bundles, Discounts, Gift Wrap, Delivery Picker & @app blocks {%- endcomment -%}
 <div class="cart-page page-width section-spacing">
   <div class="cart-page__header">
     <h1>{{ 'sections.cart.title' | t }}</h1>
@@ -15,6 +15,8 @@
       </a>
     </div>
   {%- else -%}
+    {%- render 'free-shipping-bar', id: 'page-free-shipping' -%}
+
     <form action="{{ routes.cart_url }}" method="post" id="cart-page-form" class="cart-page__grid">
       <div class="cart-page__items">
         {%- for item in cart.items -%}
@@ -39,6 +41,32 @@
               {%- unless item.product.has_only_default_variant -%}
                 <p class="cart-page__item-meta">{{ item.variant.title | escape }}</p>
               {%- endunless -%}
+
+              {%- if item.selling_plan_allocation != nil -%}
+                <p class="cart-page__item-meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+              {%- endif -%}
+
+              {%- if item.item_components.size > 0 -%}
+                <ul class="cart-drawer__bundle-list">
+                  {%- for component in item.item_components -%}
+                    <li>{{ component.quantity }} &times; {{ component.product.title | escape }}</li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              {%- if item.line_level_discount_allocations.size > 0 -%}
+                <ul class="cart-drawer__discounts">
+                  {%- for discount in item.line_level_discount_allocations -%}
+                    <li>
+                      <span class="ui-chip">
+                        {%- render 'icon-system', icon: 'tag', size: 12 -%}
+                        {{ discount.discount_application.title | escape }} (-{{ discount.amount | money }})
+                      </span>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
               <p class="cart-page__item-meta">{{ item.final_price | money }}</p>
 
               <div class="cart-page__item-actions">
@@ -61,6 +89,9 @@
             </div>
 
             <div class="cart-page__item-total">
+              {%- if item.original_line_price != item.final_line_price -%}
+                <s class="price__compare">{{ item.original_line_price | money }}</s>
+              {%- endif -%}
               <strong>{{ item.final_line_price | money }}</strong>
             </div>
           </div>
@@ -68,6 +99,28 @@
       </div>
 
       <aside class="cart-page__summary">
+        {%- render 'cart-gift-note', id: 'page' -%}
+        {%- render 'cart-delivery-picker' -%}
+
+        {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}
+            <div {{ block.shopify_attributes }}>{% render block %}</div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if cart.cart_level_discount_applications.size > 0 -%}
+          <ul class="cart-drawer__discounts">
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <li>
+                <span class="ui-chip">
+                  {%- render 'icon-system', icon: 'tag', size: 12 -%}
+                  {{ discount.title | escape }} (-{{ discount.total_allocated_amount | money }})
+                </span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
         <div class="cart-page__summary-row">
           <span>{{ 'sections.cart.subtotal' | t }}</span>
           <span>{{ cart.total_price | money }}</span>
@@ -86,6 +139,9 @@
 {
   "name": "Cart",
   "tag": "section",
-  "settings": []
+  "settings": [],
+  "blocks": [
+    { "type": "@app" }
+  ]
 }
 {% endschema %}

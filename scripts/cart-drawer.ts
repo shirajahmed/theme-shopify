@@ -1,5 +1,6 @@
 interface CartItem {
   key: string;
+  product_id: number;
   title: string;
   variant_title: string | null;
   price: number;
@@ -17,10 +18,20 @@ interface Cart {
   total_price: number;
 }
 
+interface UpsellProduct {
+  id: number;
+  title: string;
+  url: string;
+  featured_image: string | null;
+  price: number;
+  variants: Array<{ id: number; available: boolean }>;
+}
+
 function registerCartDrawer() {
   window.Alpine.data('cartDrawer', () => ({
     open: false,
     items: [] as CartItem[],
+    upsells: [] as UpsellProduct[],
     itemCount: 0,
     totalPrice: 0,
     loading: false,
@@ -29,7 +40,11 @@ function registerCartDrawer() {
       window.addEventListener('cart-open', () => {
         void this.openDrawer();
       });
+      window.addEventListener('cart-refresh', () => {
+        void this.refreshSection();
+      });
       await this.fetchCart();
+      await this.loadUpsells();
     },
 
     async openDrawer(): Promise<void> {
@@ -53,23 +68,61 @@ function registerCartDrawer() {
       this.itemCount = cart.item_count;
       this.totalPrice = cart.total_price;
       this.syncHeaderBubble(cart.item_count);
+      window.__theme?.emit('cart:updated', cart);
+    },
+
+    async loadUpsells(): Promise<void> {
+      if (!this.items.length) {
+        this.upsells = [];
+        return;
+      }
+      try {
+        const productId = this.items[0].product_id;
+        const res = await fetch(
+          `/recommendations/products.json?product_id=${productId}&limit=4&intent=complementary`
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as { products?: UpsellProduct[] };
+        const inCartIds = new Set(this.items.map(i => i.product_id));
+        this.upsells = (data.products || []).filter(p => !inCartIds.has(p.id)).slice(0, 3);
+      } catch {
+        this.upsells = [];
+      }
+    },
+
+    async addUpsell(variantId: number): Promise<void> {
+      this.loading = true;
+      try {
+        const res = await fetch('/cart/add.json', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: variantId, quantity: 1 }),
+        });
+        if (res.ok) {
+          const added = await res.json();
+          window.__theme?.emit('cart:added', added);
+          await this.refreshSection();
+        }
+      } finally {
+        this.loading = false;
+      }
     },
 
     syncHeaderBubble(count: number): void {
-      const cartBtn = document.querySelector('.header__cart-btn');
-      if (!cartBtn) return;
-      let bubble = cartBtn.querySelector('.cart-count-bubble');
-      if (count > 0) {
-        if (!bubble) {
-          bubble = document.createElement('span');
-          bubble.className = 'cart-count-bubble';
-          bubble.setAttribute('aria-hidden', 'true');
-          cartBtn.appendChild(bubble);
+      document.querySelectorAll('.header__cart-btn, .mobile-bottom-nav__cart').forEach(btn => {
+        let bubble = btn.querySelector('.cart-count-bubble');
+        if (count > 0) {
+          if (!bubble) {
+            bubble = document.createElement('span');
+            bubble.className = 'cart-count-bubble';
+            bubble.setAttribute('aria-hidden', 'true');
+            btn.appendChild(bubble);
+          }
+          bubble.textContent = String(count);
+        } else if (bubble) {
+          bubble.remove();
         }
-        bubble.textContent = String(count);
-      } else if (bubble) {
-        bubble.remove();
-      }
+      });
     },
 
     async refreshSection(): Promise<void> {
@@ -79,14 +132,13 @@ function registerCartDrawer() {
         const data = await res.json();
         if (data['cart-drawer']) {
           const doc = new DOMParser().parseFromString(data['cart-drawer'], 'text/html');
-          const newItems = doc.getElementById('cart-drawer-items');
-          const currentItems = document.getElementById('cart-drawer-items');
-          if (newItems && currentItems) currentItems.innerHTML = newItems.innerHTML;
-
-          const newFooter = doc.getElementById('cart-drawer-footer');
-          const currentFooter = document.getElementById('cart-drawer-footer');
-          if (newFooter && currentFooter) currentFooter.innerHTML = newFooter.innerHTML;
+          ['cart-drawer-shipping', 'cart-drawer-items', 'cart-drawer-footer'].forEach(id => {
+            const nextEl = doc.getElementById(id);
+            const curEl = document.getElementById(id);
+            if (nextEl && curEl) curEl.innerHTML = nextEl.innerHTML;
+          });
         }
+        await this.loadUpsells();
       } catch {
         // Ignore transient network errors
       }
