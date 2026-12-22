@@ -1,0 +1,35 @@
+{%- comment -%} Theme Block: collection-card — Embed a collection card anywhere {%- endcomment -%}
+<div class="theme-block-collection-card" {{ block.shopify_attributes }}>
+  {%- assign chosen_style = block.settings.card_style -%}
+  {%- if chosen_style == 'inherit' -%}
+    {%- assign chosen_style = settings.collection_card_style -%}
+  {%- endif -%}
+  {%- render 'card-collection',
+    collection: block.settings.collection,
+    card_style: chosen_style,
+    show_product_count: block.settings.show_product_count
+  -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection card",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card variant",
+      "options": [
+        { "value": "inherit", "label": "Use theme default" },
+        { "value": "below", "label": "Text below image" },
+        { "value": "overlay", "label": "Text overlay" },
+        { "value": "pill", "label": "Circular / pill" }
+      ],
+      "default": "inherit"
+    },
+    { "type": "checkbox", "id": "show_product_count", "label": "Show product count", "default": true }
+  ],
+  "presets": [{ "name": "Collection card" }]
+}
+{% endschema %}

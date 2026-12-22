@@ -1,0 +1,14 @@
+{%- comment -%} Theme Block: custom-liquid — Embed custom Liquid/HTML inside any @theme block section {%- endcomment -%}
+<div class="theme-block-custom-liquid" {{ block.shopify_attributes }}>
+  {{ block.settings.custom_liquid }}
+</div>
+
+{% schema %}
+{
+  "name": "Custom Liquid",
+  "settings": [
+    { "type": "liquid", "id": "custom_liquid", "label": "Custom Liquid" }
+  ],
+  "presets": [{ "name": "Custom Liquid" }]
+}
+{% endschema %}

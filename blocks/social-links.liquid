@@ -1,0 +1,26 @@
+{%- comment -%} Theme Block: social-links — Social icon links from Theme Settings {%- endcomment -%}
+<ul class="theme-block-social" aria-label="Social media" {{ block.shopify_attributes }}>
+  {%- if settings.social_instagram_link != blank -%}
+    <li><a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">{%- render 'icon-system', icon: 'instagram', size: 20 -%}</a></li>
+  {%- endif -%}
+  {%- if settings.social_tiktok_link != blank -%}
+    <li><a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">{%- render 'icon-system', icon: 'tiktok', size: 20 -%}</a></li>
+  {%- endif -%}
+  {%- if settings.social_facebook_link != blank -%}
+    <li><a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{%- render 'icon-system', icon: 'facebook', size: 20 -%}</a></li>
+  {%- endif -%}
+  {%- if settings.social_twitter_link != blank -%}
+    <li><a href="{{ settings.social_twitter_link }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter">{%- render 'icon-system', icon: 'twitter', size: 20 -%}</a></li>
+  {%- endif -%}
+  {%- if settings.social_youtube_link != blank -%}
+    <li><a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">{%- render 'icon-system', icon: 'youtube', size: 20 -%}</a></li>
+  {%- endif -%}
+</ul>
+
+{% schema %}
+{
+  "name": "Social links",
+  "settings": [],
+  "presets": [{ "name": "Social links" }]
+}
+{% endschema %}

@@ -15,8 +15,8 @@
 | **Chunk 4**  | **Wishlist System:** `$store.wishlist`, Card & PDP Heart Toggle, Header Counter, Wishlist Drawer & `page.wishlist.json`                                                                                                                                                                                               | **Done**    | Verified                   |
 | **Chunk 5**  | **PDP Merchandising & Native Shopify Commerce:** Native Swatches (`value.swatch`), Selling Plans / Subscriptions, Shop Pay (`payment_terms`), Gift Card Recipient Form, Stock Scarcity, Store Pickup Drawer, Size Guide Modal (`ui-table`), Rating Breakdown Chart, Pre-Order / Back-in-Stock                         | **Done**    | Verified                   |
 | **Chunk 6**  | **Collection & Search Power Features:** Dual-Thumb Price Range Slider, Load-More / Infinite Scroll Pagination, Grid/List Switcher (`Button Group`), Tree View Category Explorer, Tabbed Predictive Search, Empty State Illustrations                                                                                  | **Done**    | Verified                   |
-| **Chunk 7**  | **Remaining Horizon `/blocks` & Interactive UI Primitives:** Blocks (`collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`) + UI (`ui-switch`, `ui-radio-group`, `ui-checkbox`, `ui-tooltip`, `ui-stepper`, `ui-transfer-list`, `ui-fab`, `ui-speed-dial`) | **Next**    | —                          |
-| **Chunk 8**  | **Advanced Sections & Popups:** Sections (`shop-the-look`, `before-after`, `contact-form`, `quick-order-grid`, `product-compare`, `guided-quiz`) + Popups (Promo/Exit-Intent, Cookie/GDPR Consent, Age Gate, Copy-to-Clipboard)                                                                                       | **Pending** | —                          |
+| **Chunk 7**  | **Remaining Horizon `/blocks` & Interactive UI Primitives:** Blocks (`collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`) + UI (`ui-switch`, `ui-radio-group`, `ui-checkbox`, `ui-tooltip`, `ui-stepper`, `ui-transfer-list`, `ui-fab`, `ui-speed-dial`) | **Done**    | Verified                   |
+| **Chunk 8**  | **Advanced Sections & Popups:** Sections (`shop-the-look`, `before-after`, `contact-form`, `quick-order-grid`, `product-compare`, `guided-quiz`) + Popups (Promo/Exit-Intent, Cookie/GDPR Consent, Age Gate, Copy-to-Clipboard)                                                                                       | **Next**    | —                          |
 | **Chunk 9**  | **Motion, Image Zoom, 3D/AR & Power Tools:** Scroll-Reveal + Stagger Animations + Motion Toggle, PDP Zoom/Lightbox + `<model-viewer>`, Global & Per-Section Custom CSS + JS Event Bus, Print Stylesheet (`print.css`)                                                                                                 | **Pending** | —                          |
 | **Chunk 10** | **AI Features & Sidekick Optimization:** AI Shopping Assistant / Product Q&A (`ai-assistant.liquid`), Sidekick-ready rich schemas & semantic presets                                                                                                                                                                  | **Pending** | —                          |
 | **Chunk 11** | **Theme Style Presets & Multi-Language Expansion:** 4 Niche Presets (Mono Studio, Editorial Luxury, Modern Tech, Organic Minimal), `locales/` (`en`, `fr`, `es`, `de`, `ar` RTL), Full RTL QA                                                                                                                         | **Pending** | —                          |
@@ -56,10 +56,10 @@
 - [x] **View Switcher (`Button Group`) & Tree View Category Explorer:** Grid vs List switcher + nested `snippets/tree-view.liquid` category explorer in sidebar.
 - [x] **Tabbed Predictive Search & Empty States:** Filter tabs (All, Products, Collections, Articles, Pages), popular search chips, `inline-bar` search variant, and `snippets/empty-state.liquid`.
 
-### Chunk 7 — Remaining Horizon `/blocks` & Interactive UI Primitives
+### Chunk 7 — Remaining Horizon `/blocks` & Interactive UI Primitives (Done)
 
-- [ ] **New `/blocks`:** `collection-card.liquid`, `countdown.liquid`, `testimonial.liquid`, `social-links.liquid`, `stats-counter.liquid`, `tabs.liquid`, `badge.liquid`, `custom-liquid.liquid`.
-- [ ] **Interactive UI Primitives:** `ui-switch`, `ui-radio-group` (including card-style shipping/pickup radios), `ui-checkbox` (indeterminate), `ui-tooltip`, `ui-stepper`, `ui-transfer-list` (Bundle/Gift Box builder), `ui-fab`, and `ui-speed-dial`.
+- [x] **New `/blocks`:** `collection-card.liquid`, `countdown.liquid`, `testimonial.liquid`, `social-links.liquid`, `stats-counter.liquid`, `tabs.liquid`, `badge.liquid`, `custom-liquid.liquid`.
+- [x] **Interactive UI Primitives:** `ui-switch.liquid`, `ui-radio-group.liquid`, `ui-checkbox.liquid`, `ui-tooltip.liquid`, `ui-stepper.liquid`, `ui-transfer-list.liquid` (Bundle/Gift Box builder), and `sections/floating-actions.liquid` (`ui-fab` + `ui-speed-dial`).
 
 ### Chunk 8 — Advanced Sections & Popups
 
@@ -117,8 +117,7 @@
 
 ## 4. Horizon-Style Theme Blocks (`/blocks`) Inventory
 
-- **Built (12 Blocks):** `heading`, `text`, `button`, `spacer`, `image`, `video`, `group` (nested `@theme` container), `accordion`, `divider`, `icon`, `email-signup`, `product-card`.
-- **Planned (Chunk 7 — 8 Blocks):** `collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`.
+- **Built (20 Blocks):** `heading`, `text`, `button`, `spacer`, `image`, `video`, `group` (nested `@theme` container), `accordion`, `divider`, `icon`, `email-signup`, `product-card`, `collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`.
 
 ---
 
@@ -141,31 +140,31 @@
 | **Autocomplete**                 | `predictive-search` + filter combobox                       | **Done**                 | Chunk 6      |
 | **Button**                       | `.btn` + `blocks/button.liquid` (Solid/Outline/Soft/Ghost)  | **Done**                 | Chunk 0 / 1  |
 | **Button Group**                 | `.btn-group` segmented control (Grid/List, pills)           | **Done**                 | Chunk 6      |
-| **Checkbox**                     | Collection filter checkboxes + indeterminate state          | Partial                  | Chunk 7      |
-| **Floating Action Button (FAB)** | `.ui-fab` (Back-to-top, Quick Cart, AI trigger)             | Planned                  | Chunk 7      |
+| **Checkbox**                     | `snippets/ui-checkbox.liquid` + indeterminate state         | **Done**                 | Chunk 7      |
+| **Floating Action Button (FAB)** | `sections/floating-actions.liquid` (`.ui-fab`)              | **Done**                 | Chunk 7      |
 | **Number Field**                 | `.quantity-selector` stepper (no inline `onclick`)          | **Done**                 | Chunk 1      |
-| **Radio Group**                  | `.ui-radio-group` (standard + shipping/pickup card radios)  | Planned                  | Chunk 7      |
+| **Radio Group**                  | `snippets/ui-radio-group.liquid` (standard + card radios)   | **Done**                 | Chunk 7      |
 | **Rating**                       | `snippets/rating.liquid` + interactive review stars         | Partial                  | Chunk 5      |
 | **Select**                       | Sort-by, Localization (`@change`), Variant select           | **Done**                 | Chunk 2      |
 | **Slider**                       | Dual-thumb price range (+ Before/After in Chunk 8)          | **Partial (Price Done)** | Chunk 6 / 8  |
-| **Switch**                       | `.ui-switch` (CSS built) + toggle widgets                   | Partial                  | Chunk 7      |
+| **Switch**                       | `snippets/ui-switch.liquid` (`.ui-switch`)                  | **Done**                 | Chunk 7      |
 | **Text Field**                   | `.field` / `.field__input` (Auth, Cart, Search, Newsletter) | **Done**                 | Chunk 0 / 1  |
-| **Transfer List**                | `.ui-transfer-list` (Custom Bundle / Gift Box builder)      | Planned                  | Chunk 7      |
+| **Transfer List**                | `snippets/ui-transfer-list.liquid` (Bundle / Gift Box)      | **Done**                 | Chunk 7      |
 | **Toggle Button**                | Variant buttons (`aria-pressed`), Wishlist heart toggle     | **Done**                 | Chunk 4      |
 
 ### B. Data Display (9 Components)
 
-| Component      | Implementation                                          | Status   | Target Chunk |
-| :------------- | :------------------------------------------------------ | :------- | :----------- |
-| **Avatar**     | `.ui-avatar` (CSS built)                                | Partial  | Chunk 7      |
-| **Badge**      | `snippets/product-badges.liquid` + `.cart-count-bubble` | **Done** | Chunk 0      |
-| **Chip**       | `.filter-chip` + `.ui-chip`                             | **Done** | Chunk 0 / 1  |
-| **Divider**    | `blocks/divider.liquid` + `sections/divider.liquid`     | **Done** | Chunk 0      |
-| **Icons**      | `snippets/icon-system.liquid` (29 inline SVG icons)     | **Done** | Chunk 0–2    |
-| **List**       | Nav lists, Mega menu, Footer links, Mobile menu         | **Done** | Chunk 0–2    |
-| **Table**      | `.ui-table` (used in `main-account`, `main-order`)      | **Done** | Chunk 1      |
-| **Tooltip**    | `.ui-tooltip` (CSS built)                               | Partial  | Chunk 7      |
-| **Typography** | Fluid `clamp()` H1–H6, scaling, uppercase, 3 fonts      | **Done** | Chunk 0      |
+| Component      | Implementation                                           | Status   | Target Chunk |
+| :------------- | :------------------------------------------------------- | :------- | :----------- |
+| **Avatar**     | `.ui-avatar` (used in `blocks/testimonial.liquid`)       | **Done** | Chunk 7      |
+| **Badge**      | `snippets/product-badges.liquid` + `blocks/badge.liquid` | **Done** | Chunk 0 / 7  |
+| **Chip**       | `.filter-chip` + `.ui-chip`                              | **Done** | Chunk 0 / 1  |
+| **Divider**    | `blocks/divider.liquid` + `sections/divider.liquid`      | **Done** | Chunk 0      |
+| **Icons**      | `snippets/icon-system.liquid` (36+ inline SVG icons)     | **Done** | Chunk 0–7    |
+| **List**       | Nav lists, Mega menu, Footer links, Mobile menu          | **Done** | Chunk 0–2    |
+| **Table**      | `.ui-table` (used in `main-account`, `main-order`)       | **Done** | Chunk 1      |
+| **Tooltip**    | `snippets/ui-tooltip.liquid` (`.ui-tooltip`)             | **Done** | Chunk 7      |
+| **Typography** | Fluid `clamp()` H1–H6, scaling, uppercase, 3 fonts       | **Done** | Chunk 0      |
 
 ### C. Feedback (6 Components)
 
@@ -197,9 +196,9 @@
 | **Link**              | Nav, Footer, RTE links                                       | **Done** | Chunk 0      |
 | **Menu & Menubar**    | `snippets/mega-menu.liquid` (`dropdown` + `full-width`)      | **Done** | Chunk 2      |
 | **Pagination**        | `snippets/pagination.liquid` (Numbered, Load-More, Infinite) | **Done** | Chunk 6      |
-| **Speed Dial**        | `.ui-speed-dial` mobile quick actions                        | Planned  | Chunk 7      |
-| **Stepper**           | `.ui-stepper` (Guided Quiz & Bundle Builder)                 | Planned  | Chunk 7 / 8  |
-| **Tabs**              | `sections/product-tabs.liquid` (+ `blocks/tabs.liquid`)      | Partial  | Chunk 7      |
+| **Speed Dial**        | `sections/floating-actions.liquid` (`.ui-speed-dial`)        | **Done** | Chunk 7      |
+| **Stepper**           | `snippets/ui-stepper.liquid` (`.ui-stepper`)                 | **Done** | Chunk 7      |
+| **Tabs**              | `sections/product-tabs.liquid` + `blocks/tabs.liquid`        | **Done** | Chunk 7      |
 
 ### F. Layout (5 Components)
 
@@ -227,12 +226,12 @@
 
 ### H. Advanced Data & Commerce Modules ("MUI X" Equivalents)
 
-| Module                  | Storefront Feature                                               | Status                  | Target Chunk |
-| :---------------------- | :--------------------------------------------------------------- | :---------------------- | :----------- |
-| **Data Grid**           | `sections/quick-order-grid.liquid` (B2B bulk order matrix)       | Planned                 | Chunk 8      |
-| **Date & Time Pickers** | Cart Delivery Date & Pickup Slot Picker (+ Countdown in Chunk 7) | **Partial (Cart Done)** | Chunk 3 / 7  |
-| **Charts**              | Rating Breakdown (`5★ → 1★`) + Fit Scale / Eco Meter             | **Done**                | Chunk 5      |
-| **Tree View**           | `snippets/tree-view.liquid` Nested Category Explorer             | **Done**                | Chunk 6      |
+| Module                  | Storefront Feature                                                  | Status   | Target Chunk |
+| :---------------------- | :------------------------------------------------------------------ | :------- | :----------- |
+| **Data Grid**           | `sections/quick-order-grid.liquid` (B2B bulk order matrix)          | Planned  | Chunk 8      |
+| **Date & Time Pickers** | Cart Delivery Date & Pickup Slot Picker + `blocks/countdown.liquid` | **Done** | Chunk 3 / 7  |
+| **Charts**              | Rating Breakdown (`5★ → 1★`) + Fit Scale / Eco Meter                | **Done** | Chunk 5      |
+| **Tree View**           | `snippets/tree-view.liquid` Nested Category Explorer                | **Done** | Chunk 6      |
 
 ---
 

@@ -1,0 +1,14 @@
+{%- comment -%}
+  Snippet: ui-tooltip
+  Accessible hover/focus tooltip.
+  Usage: {%- render 'ui-tooltip', text: 'Ships within 24 hours', trigger_label: 'Shipping info' -%}
+{%- endcomment -%}
+
+<span class="ui-tooltip">
+  <button type="button" class="ui-tooltip__trigger" aria-describedby="tooltip-{{ id | default: 'info' }}">
+    {{ trigger_label | default: '?' | escape }}
+  </button>
+  <span id="tooltip-{{ id | default: 'info' }}" role="tooltip" class="ui-tooltip__content">
+    {{ text | escape }}
+  </span>
+</span>

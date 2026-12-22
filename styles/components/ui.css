@@ -356,3 +356,210 @@
   color: rgb(var(--color-secondary));
   max-width: 28rem;
 }
+/* Chunk 7: Radio Group, Checkbox, Tooltip Trigger, Stepper, Transfer List, FAB & Speed Dial */
+.ui-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.ui-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.ui-radio-group--card .ui-radio {
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-input, var(--radius-sm));
+  background: rgb(var(--color-background));
+}
+
+.ui-radio-group--card .ui-radio:has(input:checked) {
+  border-color: rgb(var(--color-primary));
+  background: rgb(var(--color-surface));
+}
+
+.ui-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.ui-checkbox__input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: rgb(var(--color-primary));
+}
+
+.ui-checkbox__box {
+  display: none;
+}
+
+.ui-tooltip__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgb(var(--color-border));
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(var(--color-muted));
+}
+
+.ui-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ui-stepper--vertical {
+  flex-direction: column;
+}
+
+.ui-stepper__step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: rgb(var(--color-muted));
+}
+
+.ui-stepper__num {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgb(var(--color-border));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.ui-stepper__step.is-active {
+  color: rgb(var(--color-foreground));
+  font-weight: 600;
+}
+
+.ui-stepper__step.is-active .ui-stepper__num,
+.ui-stepper__step.is-done .ui-stepper__num {
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-background));
+  border-color: rgb(var(--color-primary));
+}
+
+.ui-transfer-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (width >= 768px) {
+  .ui-transfer-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ui-transfer-list__heading {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+
+.ui-transfer-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ui-transfer-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: rgb(var(--color-background));
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.ui-transfer-list__footer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(var(--color-border));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ui-fab-group {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 4.75rem;
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.625rem;
+}
+
+@media (width >= 768px) {
+  .ui-fab-group {
+    bottom: 1.5rem;
+  }
+}
+
+.ui-speed-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.ui-speed-dial__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ui-fab {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-full);
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-background));
+  box-shadow: var(--shadow-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--duration-fast);
+}
+
+.ui-fab:hover {
+  transform: translateY(-2px);
+}
+
+.ui-fab--sm {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.ui-fab--secondary {
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  border: 1px solid rgb(var(--color-border));
+}

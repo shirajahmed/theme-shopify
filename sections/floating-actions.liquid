@@ -1,0 +1,94 @@
+{%- comment -%} Section: floating-actions — Floating Action Button (FAB) & Speed Dial {%- endcomment -%}
+<div
+  class="ui-fab-group"
+  x-data="{
+    open: false,
+    showTop: false,
+    init() {
+      window.addEventListener('scroll', () => {
+        this.showTop = window.scrollY > 360;
+      }, { passive: true });
+    },
+    scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }"
+>
+  {%- if section.settings.enable_speed_dial -%}
+    <div class="ui-speed-dial" @click.outside="open = false">
+      <div class="ui-speed-dial__actions" x-show="open" x-cloak x-transition>
+        {%- if settings.enable_wishlist -%}
+          <button
+            type="button"
+            class="ui-fab ui-fab--sm"
+            @click="$dispatch('wishlist-open'); open = false"
+            aria-label="{{ 'sections.wishlist.title' | t }}"
+            title="{{ 'sections.wishlist.title' | t }}"
+          >
+            {%- render 'icon-system', icon: 'heart', size: 18 -%}
+          </button>
+        {%- endif -%}
+
+        <button
+          type="button"
+          class="ui-fab ui-fab--sm"
+          @click="$dispatch('cart-open'); open = false"
+          aria-label="{{ 'sections.cart.title' | t }}"
+          title="{{ 'sections.cart.title' | t }}"
+        >
+          {%- render 'icon-system', icon: 'cart', size: 18 -%}
+        </button>
+
+        {%- if section.settings.support_link != blank -%}
+          <a
+            href="{{ section.settings.support_link }}"
+            class="ui-fab ui-fab--sm"
+            aria-label="Customer support"
+            title="Customer support"
+          >
+            {%- render 'icon-system', icon: 'message-circle', size: 18 -%}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <button
+        type="button"
+        class="ui-fab"
+        @click="open = !open"
+        :aria-expanded="open.toString()"
+        aria-label="Quick actions"
+      >
+        <span x-show="!open">{%- render 'icon-system', icon: 'plus', size: 20 -%}</span>
+        <span x-show="open" x-cloak>{%- render 'icon-system', icon: 'close', size: 20 -%}</span>
+      </button>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.enable_back_to_top -%}
+    <button
+      type="button"
+      class="ui-fab ui-fab--secondary"
+      x-show="showTop"
+      x-cloak
+      x-transition
+      @click="scrollToTop()"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      {%- render 'icon-system', icon: 'arrow-up', size: 20 -%}
+    </button>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Floating actions (FAB)",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "enable_back_to_top", "label": "Show Back-to-top FAB", "default": true },
+    { "type": "checkbox", "id": "enable_speed_dial", "label": "Show Speed Dial quick actions", "default": true },
+    { "type": "url", "id": "support_link", "label": "Support / Contact URL" }
+  ],
+  "presets": [{ "name": "Floating actions (FAB)" }]
+}
+{% endschema %}

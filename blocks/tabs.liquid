@@ -1,0 +1,56 @@
+{%- comment -%} Theme Block: tabs — Reusable keyboard-accessible tab group {%- endcomment -%}
+<div class="theme-block-tabs" x-data="{ active: 0 }" {{ block.shopify_attributes }}>
+  <div class="product-tabs__nav" role="tablist">
+    {%- for i in (1..3) -%}
+      {%- assign title_key = 'tab_' | append: i | append: '_title' -%}
+      {%- assign tab_title = block.settings[title_key] -%}
+      {%- if tab_title != blank -%}
+        {%- assign idx = i | minus: 1 -%}
+        <button
+          type="button"
+          class="product-tabs__tab"
+          role="tab"
+          :aria-selected="(active === {{ idx }}).toString()"
+          :tabindex="active === {{ idx }} ? 0 : -1"
+          @click="active = {{ idx }}"
+          @keydown.arrow-right.prevent="active = (active + 1) % 3"
+          @keydown.arrow-left.prevent="active = (active + 2) % 3"
+        >
+          {{ tab_title | escape }}
+        </button>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  {%- for i in (1..3) -%}
+    {%- assign title_key = 'tab_' | append: i | append: '_title' -%}
+    {%- assign content_key = 'tab_' | append: i | append: '_content' -%}
+    {%- assign tab_title = block.settings[title_key] -%}
+    {%- if tab_title != blank -%}
+      {%- assign idx = i | minus: 1 -%}
+      <div
+        class="product-tabs__panel rte"
+        role="tabpanel"
+        x-show="active === {{ idx }}"
+        {% unless forloop.first %}x-cloak{% endunless %}
+      >
+        {{ block.settings[content_key] }}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Tabs",
+  "settings": [
+    { "type": "text", "id": "tab_1_title", "label": "Tab 1 title", "default": "Overview" },
+    { "type": "richtext", "id": "tab_1_content", "label": "Tab 1 content", "default": "<p>Overview details and highlights.</p>" },
+    { "type": "text", "id": "tab_2_title", "label": "Tab 2 title", "default": "Materials" },
+    { "type": "richtext", "id": "tab_2_content", "label": "Tab 2 content", "default": "<p>100% organic combed cotton.</p>" },
+    { "type": "text", "id": "tab_3_title", "label": "Tab 3 title", "default": "Care" },
+    { "type": "richtext", "id": "tab_3_content", "label": "Tab 3 content", "default": "<p>Machine wash cold, tumble dry low.</p>" }
+  ],
+  "presets": [{ "name": "Tabs" }]
+}
+{% endschema %}

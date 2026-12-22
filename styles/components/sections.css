@@ -940,3 +940,95 @@
 .blog-page h1 {
   margin-bottom: 2rem;
 }
+/* Chunk 7: Countdown, Testimonial Avatar, Social Block, Stats Counter & Badge Block */
+.theme-block-countdown__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.theme-block-countdown__grid {
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(3.25rem, 1fr));
+  gap: 0.5rem;
+}
+
+.theme-block-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.625rem 0.5rem;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-sm);
+  background: rgb(var(--color-surface));
+}
+
+.theme-block-countdown__unit strong {
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.theme-block-countdown__unit span {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgb(var(--color-muted));
+}
+
+.testimonial__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.testimonial__role {
+  font-size: 0.75rem;
+  color: rgb(var(--color-muted));
+}
+
+.theme-block-social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.theme-block-social a {
+  color: rgb(var(--color-secondary));
+  display: inline-flex;
+}
+
+.theme-block-social a:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.theme-block-stat__value {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.theme-block-stat__label {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: rgb(var(--color-muted));
+}
+
+.theme-block-badge {
+  gap: 0.35rem;
+}
+
+.theme-block-badge--square {
+  border-radius: 0;
+}
+
+.theme-block-badge--rounded {
+  border-radius: 4px;
+}
+
+.theme-block-badge--pill {
+  border-radius: var(--radius-full);
+}

@@ -1,0 +1,25 @@
+{%- comment -%}
+  Snippet: ui-checkbox
+  Accessible checkbox with optional indeterminate support.
+  Usage: {%- render 'ui-checkbox', id: 'agree-terms', label: 'I agree', indeterminate: false -%}
+{%- endcomment -%}
+
+<label class="ui-checkbox" for="{{ id }}">
+  <input
+    type="checkbox"
+    id="{{ id }}"
+    class="ui-checkbox__input"
+    {% if name != blank %}name="{{ name }}"{% endif %}
+    {% if value != blank %}value="{{ value }}"{% endif %}
+    {% if model != blank %}x-model="{{ model }}"{% endif %}
+    {% if indeterminate %}x-init="$el.indeterminate = true"{% endif %}
+    {% if checked %}checked{% endif %}
+    {% if disabled %}disabled{% endif %}
+  >
+  <span class="ui-checkbox__box" aria-hidden="true">
+    {%- render 'icon-system', icon: 'check', size: 12 -%}
+  </span>
+  {%- if label != blank -%}
+    <span class="ui-checkbox__label">{{ label | escape }}</span>
+  {%- endif -%}
+</label>

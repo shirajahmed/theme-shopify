@@ -1,0 +1,56 @@
+{%- comment -%} Theme Block: badge — Inline promo/status pill with optional icon & custom colors {%- endcomment -%}
+{%- liquid
+  assign custom_style = ''
+  if block.settings.override_colors
+    assign custom_style = 'background-color: ' | append: block.settings.bg_color | append: '; color: ' | append: block.settings.text_color | append: '; border-color: transparent;'
+  endif
+-%}
+
+<div class="theme-block-badge-wrap" {{ block.shopify_attributes }}>
+  <span
+    class="badge theme-block-badge theme-block-badge--{{ block.settings.shape | default: 'pill' }}"
+    style="{{ custom_style }}"
+  >
+    {%- if block.settings.icon != 'none' -%}
+      {%- render 'icon-system', icon: block.settings.icon, size: 12 -%}
+    {%- endif -%}
+    <span>{{ block.settings.text | escape }}</span>
+  </span>
+</div>
+
+{% schema %}
+{
+  "name": "Badge",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Label", "default": "New Release" },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "sparkles", "label": "Sparkles" },
+        { "value": "tag", "label": "Tag" },
+        { "value": "check", "label": "Checkmark" },
+        { "value": "truck", "label": "Truck" }
+      ],
+      "default": "sparkles"
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "Shape",
+      "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "rounded", "label": "Rounded" },
+        { "value": "pill", "label": "Pill" }
+      ],
+      "default": "pill"
+    },
+    { "type": "checkbox", "id": "override_colors", "label": "Custom colors", "default": false },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#111111" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" }
+  ],
+  "presets": [{ "name": "Badge" }]
+}
+{% endschema %}

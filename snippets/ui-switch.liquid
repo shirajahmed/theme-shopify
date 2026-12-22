@@ -1,0 +1,22 @@
+{%- comment -%}
+  Snippet: ui-switch
+  Accessible ARIA switch toggle.
+  Usage: {%- render 'ui-switch', id: 'my-switch', label: 'Express delivery', model: 'express' -%}
+{%- endcomment -%}
+
+<label class="ui-switch" for="{{ id }}">
+  <input
+    type="checkbox"
+    id="{{ id }}"
+    class="sr-only"
+    role="switch"
+    {% if model != blank %}x-model="{{ model }}"{% endif %}
+    {% if checked %}checked{% endif %}
+  >
+  <span class="ui-switch__track" aria-hidden="true">
+    <span class="ui-switch__thumb"></span>
+  </span>
+  {%- if label != blank -%}
+    <span class="ui-switch__label">{{ label | escape }}</span>
+  {%- endif -%}
+</label>

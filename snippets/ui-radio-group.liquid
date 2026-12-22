@@ -1,0 +1,27 @@
+{%- comment -%}
+  Snippet: ui-radio-group
+  Reusable radio group supporting standard and card-style options.
+  Usage: {%- render 'ui-radio-group', name: 'shipping', options: 'Standard|Express', model: 'method', variant: 'card' -%}
+{%- endcomment -%}
+
+{%- liquid
+  assign items = options | split: '|'
+  assign group_variant = variant | default: 'standard'
+-%}
+
+<div class="ui-radio-group ui-radio-group--{{ group_variant }}" role="radiogroup" aria-label="{{ legend | default: name | escape }}">
+  {%- for item in items -%}
+    {%- assign clean_item = item | strip -%}
+    <label class="ui-radio">
+      <input
+        type="radio"
+        name="{{ name }}"
+        value="{{ clean_item | handleize }}"
+        {% if model != blank %}x-model="{{ model }}"{% endif %}
+        {% if forloop.first and checked_first %}checked{% endif %}
+      >
+      <span class="ui-radio__dot" aria-hidden="true"></span>
+      <span class="ui-radio__label">{{ clean_item | escape }}</span>
+    </label>
+  {%- endfor -%}
+</div>

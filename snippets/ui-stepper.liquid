@@ -1,0 +1,29 @@
+{%- comment -%}
+  Snippet: ui-stepper
+  Reusable multi-step progress indicator (horizontal or vertical).
+  Usage: {%- render 'ui-stepper', steps: 'Select Style|Pick Size|Review Bundle', active_var: 'step', orientation: 'horizontal' -%}
+{%- endcomment -%}
+
+{%- liquid
+  assign step_list = steps | split: '|'
+  assign dir = orientation | default: 'horizontal'
+  assign active_binding = active_var | default: 'step'
+-%}
+
+<ol class="ui-stepper ui-stepper--{{ dir }}" aria-label="Steps">
+  {%- for label in step_list -%}
+    <li
+      class="ui-stepper__step"
+      :class="{
+        'is-active': {{ active_binding }} === {{ forloop.index }},
+        'is-done': {{ active_binding }} > {{ forloop.index }}
+      }"
+    >
+      <span class="ui-stepper__num">
+        <span x-show="{{ active_binding }} <= {{ forloop.index }}">{{ forloop.index }}</span>
+        <span x-show="{{ active_binding }} > {{ forloop.index }}" x-cloak>✓</span>
+      </span>
+      <span class="ui-stepper__label">{{ label | strip | escape }}</span>
+    </li>
+  {%- endfor -%}
+</ol>
