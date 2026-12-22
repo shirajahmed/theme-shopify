@@ -1,6 +1,7 @@
 /* Card component — 3 variants (bordered, elevated, minimal) + swatches + quick view */
 
 .card {
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -11,6 +12,16 @@
     border-color var(--duration-base) var(--ease-smooth),
     box-shadow var(--duration-base) var(--ease-smooth),
     transform var(--duration-base) var(--ease-smooth);
+}
+
+@container (max-width: 210px) {
+  .card__content {
+    padding: 0.75rem;
+  }
+
+  .card__title {
+    font-size: 0.8125rem;
+  }
 }
 
 .card--bordered {

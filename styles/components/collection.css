@@ -16,14 +16,14 @@
 
 .collection-layout {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  padding-bottom: var(--section-spacing);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  padding-bottom: clamp(2.25rem, 4.5vw, var(--section-spacing));
 }
 
-@media (width >= 1024px) {
+@media (width >= 768px) {
   .collection-layout {
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: clamp(200px, 21vw, 270px) minmax(0, 1fr);
     align-items: start;
   }
 }
@@ -32,7 +32,7 @@
   display: none;
 }
 
-@media (width >= 1024px) {
+@media (width >= 768px) {
   .collection-filters {
     display: block;
     position: sticky;
@@ -96,7 +96,7 @@
   gap: 0.5rem;
 }
 
-@media (width >= 1024px) {
+@media (width >= 768px) {
   .collection-filters__mobile-btn {
     display: none;
   }

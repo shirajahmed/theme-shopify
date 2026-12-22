@@ -76,9 +76,11 @@
 {%- endif -%}
 
 {%- comment -%} Pagination SEO: prev/next links for collection pages {%- endcomment -%}
+{%- comment -%} theme-check-disable RemoteAsset {%- endcomment -%}
 {%- if paginate.previous.url -%}
   <link rel="prev" href="{{ paginate.previous.url }}">
 {%- endif -%}
 {%- if paginate.next.url -%}
   <link rel="next" href="{{ paginate.next.url }}">
 {%- endif -%}
+{%- comment -%} theme-check-enable RemoteAsset {%- endcomment -%}

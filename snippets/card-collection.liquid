@@ -28,9 +28,9 @@
 
       {%- if col_style == 'overlay' -%}
         <div class="card--collection__overlay">
-          <h3 class="card__title">{{ collection.title | escape }}</h3>
+          <h3 class="card__title">{{ collection.title | default: 'Collection' | escape }}</h3>
           {%- if show_product_count -%}
-            <p class="card__meta">{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
+            <p class="card__meta">{{ 'collections.general.items_with_count' | t: count: collection.products_count | default: 0 }}</p>
           {%- endif -%}
         </div>
       {%- endif -%}
@@ -40,10 +40,10 @@
   {%- unless col_style == 'overlay' -%}
     <div class="card__content">
       <h3 class="card__title">
-        <a href="{{ collection.url }}">{{ collection.title | escape }}</a>
+        <a href="{{ collection.url | default: routes.all_products_collection_url }}">{{ collection.title | default: 'Collection' | escape }}</a>
       </h3>
       {%- if show_product_count -%}
-        <p class="card__meta">{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
+        <p class="card__meta">{{ 'collections.general.items_with_count' | t: count: collection.products_count | default: 0 }}</p>
       {%- endif -%}
     </div>
   {%- endunless -%}

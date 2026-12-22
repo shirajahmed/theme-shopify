@@ -2,10 +2,10 @@
   {
     "name": "theme_info",
     "theme_name": "Apex",
-    "theme_version": "1.1.0",
-    "theme_author": "Your Studio",
-    "theme_documentation_url": "https://your-docs-url.com",
-    "theme_support_url": "https://your-support-url.com"
+    "theme_version": "1.2.0",
+    "theme_author": "Apex Studio",
+    "theme_documentation_url": "https://github.com/shirajal/theme-shopify#documentation",
+    "theme_support_url": "https://github.com/shirajal/theme-shopify/issues"
   },
   {
     "name": "Colors",

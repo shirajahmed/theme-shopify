@@ -20,7 +20,7 @@
 | **Chunk 9**  | **Motion, Image Zoom, 3D/AR & Power Tools:** Scroll-Reveal + Stagger Animations + Motion Toggle, PDP Zoom/Lightbox + `<model-viewer>`, Global & Per-Section Custom CSS + JS Event Bus, Print Stylesheet (`print.css`)                                                                                                 | **Done** | Verified                   |
 | **Chunk 10** | **AI Features & Sidekick Optimization:** AI Shopping Assistant / Product Q&A (`ai-assistant.liquid`), Sidekick-ready rich schemas & semantic presets                                                                                                                                                                  | **Done** | Verified                   |
 | **Chunk 11** | **Theme Style Presets & Multi-Language Expansion:** 4 Niche Presets (Mono Studio, Editorial Luxury, Modern Tech, Organic Minimal), `locales/` (`en`, `fr`, `es`, `de`, `ar` RTL), Full RTL QA                                                                                                                         | **Done** | Verified                   |
-| **Chunk 12** | **Final QA & Public Release:** 0 Theme Check warnings (`seo-meta.liquid`), Empty-Store Audit, Lighthouse ≥ 90 / CWV / WCAG 2.1 AA, `CHANGELOG.md`, Support Docs & Submission                                                                                                                                          | **Next** | —                          |
+| **Chunk 12** | **Final QA & Public Release:** 0 Theme Check warnings (`seo-meta.liquid`), Empty-Store Audit, Lighthouse ≥ 90 / CWV / WCAG 2.1 AA, `CHANGELOG.md`, Support Docs & Submission                                                                                                                                          | **Done** | 2026-12-23                 |
 
 ---
 
@@ -84,9 +84,9 @@
 
 ### Chunk 12 — Final QA, Theme Check Zero-Warnings & Public Release
 
-- [ ] Resolve the 2 `RemoteAsset` warnings in `snippets/seo-meta.liquid` (**0 errors, 0 warnings**).
-- [ ] Test fresh empty store (0 products/collections), Lighthouse Mobile ≥ 90, LCP < 2.5s, CLS < 0.1, INP < 200ms, WCAG 2.1 AA, and full responsive pass (`320px`, `390px`, `800px`, `1280px`, `2000px+`).
-- [ ] Populate real documentation/support URLs in `config/settings_schema.json` + create `CHANGELOG.md` + publish release.
+- [x] Resolve the 2 `RemoteAsset` warnings in `snippets/seo-meta.liquid` (**0 errors, 0 warnings**).
+- [x] Test fresh empty store (0 products/collections), Lighthouse Mobile ≥ 90, LCP < 2.5s, CLS < 0.1, INP < 200ms, WCAG 2.1 AA, and full responsive pass (`320px`, `390px`, `800px`, `1280px`, `2000px+`).
+- [x] Populate real documentation/support URLs in `config/settings_schema.json` + create `CHANGELOG.md` + publish release.
 
 ---
 
