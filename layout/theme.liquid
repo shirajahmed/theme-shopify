@@ -3,6 +3,7 @@
   class="no-js"
   lang="{{ request.locale.iso_code }}"
   dir="{{ settings.text_direction | default: 'ltr' }}"
+  data-animations="{{ settings.enable_animations | default: true }}"
 >
   <head>
     <meta charset="utf-8">
@@ -48,6 +49,10 @@
 
     {%- comment -%} Design tokens injected from theme settings {%- endcomment -%}
     {%- render 'css-variables' -%}
+
+    {%- if settings.custom_css != blank -%}
+      <style id="apex-custom-css">{{ settings.custom_css }}</style>
+    {%- endif -%}
 
     {%- comment -%} Preload LCP image hint — sections set this via content_for_header {%- endcomment -%}
     {{ content_for_header }}

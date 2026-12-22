@@ -40,6 +40,7 @@
     "swatch_map": "Black:#111111, White:#ffffff, Ivory:#f8f6f0, Sand:#d6cbb8, Charcoal:#363636, Navy:#1b263b, Olive:#556b2f",
     "collection_card_style": "below",
     "page_width": 1280,
+    "enable_animations": true,
     "section_spacing": 64,
     "card_radius": 4,
     "input_radius": 2,

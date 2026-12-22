@@ -3,6 +3,8 @@ function registerProductGallery() {
     activeIndex: 0,
     totalImages: 0,
     touchStartX: 0,
+    zoomOpen: false,
+    zoomSrc: '',
 
     init() {
       this.totalImages = (this.$el as HTMLElement).querySelectorAll(
@@ -14,6 +16,19 @@ function registerProductGallery() {
           this.setActive(detail.imageIndex);
         }
       });
+    },
+
+    openZoom(src: string): void {
+      if (!src) return;
+      this.zoomSrc = src;
+      this.zoomOpen = true;
+      document.body.style.overflow = 'hidden';
+    },
+
+    closeZoom(): void {
+      this.zoomOpen = false;
+      this.zoomSrc = '';
+      document.body.style.overflow = '';
     },
 
     setActive(index: number): void {

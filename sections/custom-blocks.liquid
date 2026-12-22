@@ -12,7 +12,7 @@
 -%}
 
 <section
-  class="custom-blocks {{ scheme_class }}"
+  class="custom-blocks {{ scheme_class }} {% if section.settings.hide_on_mobile %}hide-mobile{% endif %} {% if section.settings.hide_on_desktop %}hide-desktop{% endif %} {{ section.settings.custom_class | escape }}"
   style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; {{ custom_style }}"
 >
   <div class="{% if section.settings.narrow_width %}narrow-width{% else %}page-width{% endif %}">
@@ -92,6 +92,23 @@
       "step": 8,
       "unit": "px",
       "default": 48
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom CSS class"
     }
   ],
   "blocks": [

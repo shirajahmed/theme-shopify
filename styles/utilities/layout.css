@@ -39,3 +39,15 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+/* Responsive visibility utilities */
+@media (width < 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (width >= 768px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}

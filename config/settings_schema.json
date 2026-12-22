@@ -324,10 +324,16 @@
         "id": "page_width",
         "label": "Page width",
         "min": 1000,
-        "max": 1600,
-        "step": 10,
+        "max": 1920,
+        "step": 20,
         "unit": "px",
         "default": 1280
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable subtle scroll & reveal animations",
+        "default": true
       },
       {
         "type": "range",
@@ -486,6 +492,17 @@
         "type": "page",
         "id": "wishlist_page",
         "label": "Dedicated wishlist page (optional)"
+      }
+    ]
+  },
+  {
+    "name": "Custom Code",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "custom_css",
+        "label": "Global Custom CSS",
+        "info": "Applied across the entire storefront. Avoid overriding core layout unless needed."
       }
     ]
   }

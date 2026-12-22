@@ -1,0 +1,27 @@
+/* Print stylesheet — clean output for invoices, gift cards, and size guides */
+@media print {
+  .header,
+  .footer,
+  .announcement-bar,
+  .mobile-bottom-nav,
+  .ui-fab-group,
+  .sticky-atc,
+  .cart-drawer,
+  .wishlist-drawer,
+  .predictive-search,
+  .cookie-banner,
+  .skip-to-content {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .page-width,
+  .narrow-width {
+    max-width: 100% !important;
+    padding-inline: 0 !important;
+  }
+}

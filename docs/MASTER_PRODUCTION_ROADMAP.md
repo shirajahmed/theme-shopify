@@ -17,8 +17,8 @@
 | **Chunk 6**  | **Collection & Search Power Features:** Dual-Thumb Price Range Slider, Load-More / Infinite Scroll Pagination, Grid/List Switcher (`Button Group`), Tree View Category Explorer, Tabbed Predictive Search, Empty State Illustrations                                                                                  | **Done**    | Verified                   |
 | **Chunk 7**  | **Remaining Horizon `/blocks` & Interactive UI Primitives:** Blocks (`collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`) + UI (`ui-switch`, `ui-radio-group`, `ui-checkbox`, `ui-tooltip`, `ui-stepper`, `ui-transfer-list`, `ui-fab`, `ui-speed-dial`) | **Done**    | Verified                   |
 | **Chunk 8**  | **Advanced Sections & Popups:** Sections (`shop-the-look`, `before-after`, `contact-form`, `quick-order-grid`, `product-compare`, `guided-quiz`) + Popups (Promo/Exit-Intent, Cookie/GDPR Consent, Age Gate, Copy-to-Clipboard)                                                                                       | **Done**    | Verified                   |
-| **Chunk 9**  | **Motion, Image Zoom, 3D/AR & Power Tools:** Scroll-Reveal + Stagger Animations + Motion Toggle, PDP Zoom/Lightbox + `<model-viewer>`, Global & Per-Section Custom CSS + JS Event Bus, Print Stylesheet (`print.css`)                                                                                                 | **Next**    | —                          |
-| **Chunk 10** | **AI Features & Sidekick Optimization:** AI Shopping Assistant / Product Q&A (`ai-assistant.liquid`), Sidekick-ready rich schemas & semantic presets                                                                                                                                                                  | **Pending** | —                          |
+| **Chunk 9**  | **Motion, Image Zoom, 3D/AR & Power Tools:** Scroll-Reveal + Stagger Animations + Motion Toggle, PDP Zoom/Lightbox + `<model-viewer>`, Global & Per-Section Custom CSS + JS Event Bus, Print Stylesheet (`print.css`)                                                                                                 | **Done**    | Verified                   |
+| **Chunk 10** | **AI Features & Sidekick Optimization:** AI Shopping Assistant / Product Q&A (`ai-assistant.liquid`), Sidekick-ready rich schemas & semantic presets                                                                                                                                                                  | **Next**    | —                          |
 | **Chunk 11** | **Theme Style Presets & Multi-Language Expansion:** 4 Niche Presets (Mono Studio, Editorial Luxury, Modern Tech, Organic Minimal), `locales/` (`en`, `fr`, `es`, `de`, `ar` RTL), Full RTL QA                                                                                                                         | **Pending** | —                          |
 | **Chunk 12** | **Final QA & Public Release:** 0 Theme Check warnings (`seo-meta.liquid`), Empty-Store Audit, Lighthouse ≥ 90 / CWV / WCAG 2.1 AA, `CHANGELOG.md`, Support Docs & Submission                                                                                                                                          | **Pending** | —                          |
 
@@ -66,11 +66,11 @@
 - [x] **Advanced Sections:** `sections/shop-the-look.liquid`, `sections/before-after.liquid`, `sections/contact-form.liquid`, `sections/quick-order-grid.liquid`, `sections/product-compare.liquid`, and `sections/guided-quiz.liquid`.
 - [x] **Popups, Overlays & Utilities:** `sections/promo-popup.liquid`, `sections/cookie-consent.liquid`, `sections/age-gate.liquid`, and `window.__theme.copyToClipboard()` with Toast confirmation.
 
-### Chunk 9 — Motion, Image Zoom, 3D/AR & Developer Power Tools
+### Chunk 9 — Motion, Image Zoom, 3D/AR & Developer Power Tools (Done)
 
-- [ ] **Motion System:** Scroll-reveal `IntersectionObserver` (`data-animate="fade-up"`), staggered grid card reveal, and global `Enable scroll animations` toggle (`prefers-reduced-motion` compliant).
-- [ ] **PDP Image Zoom/Lightbox & 3D/AR:** Click/pinch zoom modal + native `<model-viewer>` for Shopify 3D product media.
-- [ ] **Power Overrides:** Global Custom CSS setting (`theme.liquid`), per-section Custom CSS class & visibility toggles (`Hide on mobile` / `Hide on desktop`), and Print Stylesheet (`styles/utilities/print.css`).
+- [x] **Motion System:** Scroll-reveal `IntersectionObserver` (`scripts/utils/scroll-reveal.ts`), staggered grid card reveal, and global `enable_animations` toggle (`prefers-reduced-motion` compliant).
+- [x] **PDP Image Zoom/Lightbox & 3D/AR:** Click-to-zoom lightbox modal + native `model_viewer_tag` & `video_tag` in `snippets/product-gallery.liquid`.
+- [x] **Power Overrides:** Global Custom CSS (`theme.liquid`), per-section Custom CSS class & visibility toggles (`hide_on_mobile` / `hide_on_desktop`), and Print Stylesheet (`styles/utilities/print.css`).
 
 ### Chunk 10 — AI Features & Sidekick Optimization
 
@@ -215,7 +215,7 @@
 | **No SSR / Client Guard** | `.no-js` → `.js`, `x-cloak`, client hydrators                | **Done** | Chunk 0      |
 | **Popover & Popper**      | `.ui-popover` + `snippets/cart-popover.liquid`               | **Done** | Chunk 2      |
 | **Textarea Autosize**     | `x-autosize` directive for Cart Note & Contact Form          | **Done** | Chunk 3      |
-| **Transitions**           | `motion.css` + Alpine `x-transition` + scroll reveal         | Partial  | Chunk 9      |
+| **Transitions**           | `motion.css` + Alpine `x-transition` + `scroll-reveal.ts`    | **Done** | Chunk 9      |
 | **Media Query Observer**  | `window.__theme.mq(query)`                                   | **Done** | Chunk 1      |
 
 ### H. Advanced Data & Commerce Modules ("MUI X" Equivalents)

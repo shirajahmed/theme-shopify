@@ -1,7 +1,7 @@
 {%- comment -%}
   Snippet: product-gallery
-  Interactive product image gallery supporting 3 layouts:
-  thumbnails-bottom, thumbnails-left, and stacked-grid.
+  Interactive product media gallery supporting Images, Video, 3D/AR Models,
+  Click-to-Zoom Lightbox, and 3 layouts (thumbnails-bottom, thumbnails-left, stacked-grid).
 {%- endcomment -%}
 
 {%- assign layout = gallery_layout | default: 'thumbnails-bottom' -%}
@@ -11,10 +11,11 @@
   x-data="productGallery"
   @touchstart="onTouchStart($event)"
   @touchend="onTouchEnd($event)"
+  @keydown.escape.window="closeZoom()"
 >
   <div class="product-gallery__main">
-    {%- if product.images.size > 0 -%}
-      {%- for image in product.images -%}
+    {%- if product.media.size > 0 -%}
+      {%- for media in product.media -%}
         <div
           class="product-gallery__slide"
           {% if layout != 'stacked-grid' %}
@@ -22,17 +23,36 @@
             {% unless forloop.first %}x-cloak{% endunless %}
           {% endif %}
         >
-          {%- assign img_alt = image.alt | default: product.title -%}
-          {%- assign img_loading = 'lazy' -%}
-          {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
-          {%- render 'responsive-image',
-            image: image,
-            alt: img_alt,
-            loading: img_loading,
-            widths: '600, 900, 1200',
-            sizes: '(min-width: 768px) 50vw, 100vw',
-            class: 'product-gallery__image'
-          -%}
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              {%- assign img_alt = media.alt | default: product.title -%}
+              {%- assign img_loading = 'lazy' -%}
+              {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
+              {%- assign zoom_url = media | image_url: width: 1800 -%}
+              <button
+                type="button"
+                class="product-gallery__zoom-trigger"
+                @click="openZoom({{ zoom_url | json }})"
+                aria-label="Zoom image {{ forloop.index }}"
+              >
+                {%- render 'responsive-image',
+                  image: media,
+                  alt: img_alt,
+                  loading: img_loading,
+                  widths: '600, 900, 1200',
+                  sizes: '(min-width: 768px) 50vw, 100vw',
+                  class: 'product-gallery__image'
+                -%}
+              </button>
+
+            {%- when 'video' -%}
+              {{ media | video_tag: controls: true, autoplay: false, loop: true, muted: true, class: 'product-gallery__image' }}
+
+            {%- when 'model' -%}
+              <div class="product-gallery__model">
+                {{ media | model_viewer_tag: image_size: '1024x', reveal: 'interaction', toggleable: true }}
+              </div>
+          {%- endcase -%}
         </div>
       {%- endfor -%}
     {%- else -%}
@@ -40,9 +60,9 @@
     {%- endif -%}
   </div>
 
-  {%- if product.images.size > 1 and layout != 'stacked-grid' -%}
+  {%- if product.media.size > 1 and layout != 'stacked-grid' -%}
     <div class="product-gallery__thumbnails" role="list" aria-label="{{ 'products.product.media.gallery_viewer' | t }}">
-      {%- for image in product.images -%}
+      {%- for media in product.media -%}
         <button
           type="button"
           class="product-gallery__thumb"
@@ -50,9 +70,20 @@
           :aria-pressed="(activeIndex === {{ forloop.index0 }}).toString()"
           aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index }}"
         >
-          {%- render 'responsive-image', image: image, alt: image.alt, loading: 'lazy', widths: '100, 200', sizes: '80px' -%}
+          {%- render 'responsive-image', image: media.preview_image, alt: media.alt, loading: 'lazy', widths: '100, 200', sizes: '80px' -%}
         </button>
       {%- endfor -%}
     </div>
   {%- endif -%}
+
+  {%- comment -%} Lightbox Zoom Modal {%- endcomment -%}
+  <div class="quick-view-modal product-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed product image" x-show="zoomOpen" x-cloak>
+    <div class="quick-view-modal__overlay" @click="closeZoom()" aria-hidden="true"></div>
+    <div class="product-lightbox__panel">
+      <button type="button" class="quick-view-modal__close btn-ghost" @click="closeZoom()" aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon-system', icon: 'close' -%}
+      </button>
+      <img :src="zoomSrc" alt="{{ product.title | escape }}" width="1600" height="1600" class="product-lightbox__img">
+    </div>
+  </div>
 </div>

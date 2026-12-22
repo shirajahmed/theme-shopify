@@ -8,9 +8,16 @@
 import { initLazyImages } from './utils/lazy-images';
 import { initFocusTrap } from './utils/focus-trap';
 import { announceToScreenReader } from './utils/accessibility';
+import { initScrollReveal } from './utils/scroll-reveal';
 
 document.documentElement.classList.replace('no-js', 'js');
 initLazyImages();
+initScrollReveal();
+
+document.addEventListener('shopify:section:load', (e: Event) => {
+  const target = e.target as ParentNode | null;
+  if (target) initScrollReveal(target);
+});
 
 function on(event: string, handler: (detail?: unknown) => void): () => void {
   const listener = (e: Event) => handler((e as CustomEvent).detail);

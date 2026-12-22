@@ -1,7 +1,7 @@
 {%- comment -%} Section: rich-text — Editorial statement or promotional callout {%- endcomment -%}
 
 <section
-  class="rich-text section-spacing section-scheme--{{ section.settings.color_scheme }}"
+  class="rich-text section-spacing section-scheme--{{ section.settings.color_scheme }} {% if section.settings.hide_on_mobile %}hide-mobile{% endif %} {% if section.settings.hide_on_desktop %}hide-desktop{% endif %} {{ section.settings.custom_class | escape }}"
   aria-labelledby="rich-text-{{ section.id }}"
 >
   <div class="narrow-width rich-text__inner rich-text__inner--{{ section.settings.text_alignment }}">
@@ -57,7 +57,10 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Talk about your brand" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label" },
-    { "type": "url", "id": "button_link", "label": "Button link" }
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "hide_on_mobile", "label": "Hide on mobile", "default": false },
+    { "type": "checkbox", "id": "hide_on_desktop", "label": "Hide on desktop", "default": false },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS class" }
   ],
   "presets": [{ "name": "Rich text" }]
 }
