@@ -1,4 +1,9 @@
-/* Layout utilities */
+/* Layout utilities — Mobile-first & proportional 320px to 2000px+ scaling */
+
+html,
+body {
+  overflow-x: clip;
+}
 
 .page-width {
   width: 100%;
@@ -15,28 +20,28 @@
 }
 
 .section-spacing {
-  padding-block: var(--section-spacing);
+  padding-block: clamp(2.25rem, 4.5vw, var(--section-spacing));
 }
 
 .section-spacing-sm {
-  padding-block: var(--section-spacing-sm);
+  padding-block: clamp(1.25rem, 2.5vw, var(--section-spacing-sm));
 }
 /* Responsive grid */
 .grid-products {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--grid-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.875rem, 2vw, 1.75rem);
 }
 
 @media (width >= 768px) {
   .grid-products {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (width >= 1024px) {
   .grid-products {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 /* Responsive visibility utilities */
@@ -50,4 +55,40 @@
   .hide-desktop {
     display: none !important;
   }
+}
+/* RTL Support for Drawers, Badges, Popovers & Tables */
+[dir='rtl'] .mobile-menu__panel,
+[dir='rtl'] .collection-filters__drawer-panel {
+  left: auto;
+  right: 0;
+}
+
+[dir='rtl'] .product-badges {
+  left: auto;
+  right: 0.75rem;
+}
+
+[dir='rtl'] .card__wishlist-btn {
+  right: auto;
+  left: 0.75rem;
+}
+
+[dir='rtl'] .ui-popover__panel {
+  right: auto;
+  left: 0;
+}
+
+[dir='rtl'] .ui-table {
+  text-align: right;
+}
+
+[dir='rtl'] .ui-fab-group {
+  right: auto;
+  left: 1.25rem;
+}
+
+[dir='rtl'] .ai-assistant__trigger,
+[dir='rtl'] .ai-assistant__panel {
+  left: auto;
+  right: 1.25rem;
 }

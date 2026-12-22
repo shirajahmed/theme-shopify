@@ -1,0 +1,211 @@
+{
+  "general": {
+    "breadcrumbs": { "home": "Inicio" },
+    "continue_shopping": "Seguir comprando",
+    "search": {
+      "search": "Buscar",
+      "placeholder": "Buscar productos...",
+      "popular": "Popular",
+      "title": "Resultados de búsqueda",
+      "results": "Resultados",
+      "no_results_html": "Sin resultados para \"{{ terms }}\"",
+      "results_with_count_and_term": "{{ count }} resultados para \"{{ terms }}\""
+    },
+    "social": {
+      "share": "Compartir",
+      "share_on": "Compartir en {{ network }}"
+    },
+    "pagination": {
+      "label": "Paginación",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "load_more": "Cargar más",
+      "page": "Página {{ number }}",
+      "current_page": "Página {{ number }}, página actual"
+    },
+    "password_page": {
+      "opening_soon": "Próxima apertura",
+      "login_password_button": "Entrar con contraseña",
+      "login_form_password_label": "Contraseña",
+      "login_form_submit": "Entrar"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Ir al contenido",
+    "open_menu": "Abrir menú",
+    "close": "Cerrar",
+    "main_menu": "Menú principal",
+    "breadcrumbs": "Ruta de navegación",
+    "loading": "Cargando",
+    "cart_count": "Carrito ({{ count }} artículos)"
+  },
+  "newsletter": {
+    "label": "Correo electrónico",
+    "placeholder": "Ingresa tu correo",
+    "button_label": "Suscribirse",
+    "success": "¡Gracias por suscribirte!"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Agregar al carrito",
+      "pre_order": "Reservar",
+      "add_short": "Agregar",
+      "sold_out": "Agotado",
+      "choose_options": "Elegir opciones",
+      "inventory_in_stock": "En stock, listo para enviar",
+      "inventory_low": "Solo quedan {{ count }} unidades",
+      "one_time_purchase": "Compra única",
+      "subscribe_save": "Suscríbete y ahorra",
+      "delivery_frequency": "Frecuencia de entrega",
+      "notify_when_available": "Avísame cuando vuelva",
+      "notify_btn": "Notificarme",
+      "pickup_check_stores": "Ver disponibilidad en tiendas",
+      "recipient": {
+        "checkbox": "Quiero enviar esto como regalo",
+        "email_label": "Correo del destinatario",
+        "name_label": "Nombre del destinatario (opcional)",
+        "message_label": "Mensaje (opcional)",
+        "send_on_label": "Enviar el (opcional)"
+      },
+      "quick_view": "Vista rápida",
+      "wishlist_add": "Guardar en favoritos",
+      "wishlist_saved": "Guardado en favoritos",
+      "wishlist_toggle": "Alternar favoritos para {{ title }}",
+      "new": "Nuevo",
+      "price": {
+        "regular_price": "Precio regular",
+        "sale_price": "Precio de oferta",
+        "from_price_html": "Desde {{ price }}",
+        "save": "Ahorra {{ percent }}%"
+      },
+      "rating": {
+        "aria_label": "{{ rating }} de {{ max }} estrellas"
+      },
+      "media": {
+        "gallery_viewer": "Galería de productos",
+        "load_image": "Cargar imagen {{ index }}"
+      }
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Leer más"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Todas las colecciones",
+      "items_with_count": "{{ count }} productos",
+      "no_matches": "No se encontraron productos"
+    },
+    "filters": {
+      "title": "Filtrar"
+    }
+  },
+  "sections": {
+    "header": {
+      "cart_count": "Carrito ({{ count }} artículos)"
+    },
+    "cart": {
+      "title": "Tu carrito",
+      "empty": "Tu carrito está vacío",
+      "subtotal": "Subtotal",
+      "view_cart": "Ver carrito",
+      "checkout": "Finalizar compra",
+      "free_shipping_progress_html": "Agrega <strong>{{ amount }}</strong> más para envío gratis",
+      "free_shipping_unlocked": "¡Envío gratis desbloqueado!",
+      "upsells_title": "Completa tu pedido",
+      "gift_wrap_label": "Agregar envoltorio de regalo",
+      "order_note": "Nota del pedido / mensaje",
+      "order_note_placeholder": "Instrucciones de entrega o nota de regalo...",
+      "delivery_options": "Fecha y horario de entrega",
+      "delivery_date": "Fecha de entrega preferida",
+      "delivery_slot": "Franja horaria preferida",
+      "delivery_slot_any": "Cualquier horario"
+    },
+    "announcement_bar": {
+      "label": "Anuncio"
+    },
+    "footer": {
+      "payment_methods": "Métodos de pago"
+    },
+    "wishlist": {
+      "title": "Favoritos",
+      "empty": "Tu lista de favoritos está vacía.",
+      "move_to_cart": "Mover al carrito",
+      "clear_all": "Borrar todo",
+      "view_page": "Ver favoritos completos"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Iniciar sesión",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "sign_in": "Entrar",
+      "forgot_password": "¿Olvidaste tu contraseña?",
+      "create_account": "Crear cuenta"
+    },
+    "recover_password": {
+      "title": "Restablecer contraseña",
+      "subtext": "Te enviaremos un correo para restablecer tu contraseña.",
+      "submit": "Enviar",
+      "cancel": "Cancelar"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "first_name": "Nombre",
+      "last_name": "Apellido",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Crear"
+    },
+    "account": {
+      "title": "Cuenta",
+      "details": "Detalles de la cuenta",
+      "view_addresses": "Ver direcciones",
+      "return": "Volver a los detalles de la cuenta",
+      "log_out": "Cerrar sesión"
+    },
+    "orders": {
+      "title": "Historial de pedidos",
+      "order_number": "Pedido",
+      "date": "Fecha",
+      "payment_status": "Estado del pago",
+      "fulfillment_status": "Estado del envío",
+      "total": "Total",
+      "none": "Aún no has realizado pedidos."
+    },
+    "order": {
+      "title": "Pedido {{ name }}",
+      "shipping_address": "Dirección de envío",
+      "billing_address": "Dirección de facturación"
+    },
+    "addresses": {
+      "title": "Direcciones",
+      "add_new": "Agregar nueva dirección",
+      "add": "Agregar dirección",
+      "default": "Predeterminada",
+      "delete": "Eliminar",
+      "address1": "Dirección",
+      "city": "Ciudad",
+      "country": "País",
+      "zip": "Código postal"
+    },
+    "reset_password": {
+      "title": "Restablecer contraseña",
+      "password_confirm": "Confirmar contraseña",
+      "submit": "Restablecer"
+    },
+    "activate_account": {
+      "title": "Activar cuenta",
+      "submit": "Activar cuenta",
+      "cancel": "Rechazar invitación"
+    }
+  },
+  "404": {
+    "title": "Página no encontrada",
+    "subtext": "La página solicitada no existe.",
+    "link": "Seguir comprando"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "general": {
+    "breadcrumbs": { "home": "الرئيسية" },
+    "continue_shopping": "متابعة التسوق",
+    "search": {
+      "search": "بحث",
+      "placeholder": "ابحث عن المنتجات...",
+      "popular": "الأكثر بحثاً",
+      "title": "نتائج البحث",
+      "results": "النتائج",
+      "no_results_html": "لا توجد نتائج لـ \"{{ terms }}\"",
+      "results_with_count_and_term": "{{ count }} نتيجة لـ \"{{ terms }}\""
+    },
+    "social": {
+      "share": "مشاركة",
+      "share_on": "مشاركة على {{ network }}"
+    },
+    "pagination": {
+      "label": "ترقيم الصفحات",
+      "previous": "السابق",
+      "next": "التالي",
+      "load_more": "تحميل المزيد",
+      "page": "صفحة {{ number }}",
+      "current_page": "صفحة {{ number }}، الصفحة الحالية"
+    },
+    "password_page": {
+      "opening_soon": "الافتتاح قريباً",
+      "login_password_button": "الدخول بكلمة المرور",
+      "login_form_password_label": "كلمة المرور",
+      "login_form_submit": "دخول"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "تخطي إلى المحتوى",
+    "open_menu": "فتح القائمة",
+    "close": "إغلاق",
+    "main_menu": "القائمة الرئيسية",
+    "breadcrumbs": "مسار التنقل",
+    "loading": "جاري التحميل",
+    "cart_count": "السلة ({{ count }} منتجات)"
+  },
+  "newsletter": {
+    "label": "البريد الإلكتروني",
+    "placeholder": "أدخل بريدك الإلكتروني",
+    "button_label": "اشتراك",
+    "success": "شكراً لاشتراكك!"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "أضف إلى السلة",
+      "pre_order": "طلب مسبق",
+      "add_short": "إضافة",
+      "sold_out": "نفد المخزون",
+      "choose_options": "اختر الخيارات",
+      "inventory_in_stock": "متوفر وجاهز للشحن",
+      "inventory_low": "متبقي {{ count }} فقط في المخزون",
+      "one_time_purchase": "شراء لمرة واحدة",
+      "subscribe_save": "اشترك ووفر",
+      "delivery_frequency": "تكرار التوصيل",
+      "notify_when_available": "أعلمني عند التوفر",
+      "notify_btn": "أعلمني",
+      "pickup_check_stores": "تحقق من التوفر في المتاجر",
+      "recipient": {
+        "checkbox": "أريد إرسال هذا كهدية",
+        "email_label": "بريد المستلم",
+        "name_label": "اسم المستلم (اختياري)",
+        "message_label": "رسالة (اختياري)",
+        "send_on_label": "تاريخ الإرسال (اختياري)"
+      },
+      "quick_view": "نظرة سريعة",
+      "wishlist_add": "حفظ في المفضلة",
+      "wishlist_saved": "محفوظ في المفضلة",
+      "wishlist_toggle": "تبديل المفضلة لـ {{ title }}",
+      "new": "جديد",
+      "price": {
+        "regular_price": "السعر العادي",
+        "sale_price": "سعر العرض",
+        "from_price_html": "من {{ price }}",
+        "save": "وفر {{ percent }}%"
+      },
+      "rating": {
+        "aria_label": "{{ rating }} من {{ max }} نجوم"
+      },
+      "media": {
+        "gallery_viewer": "معرض المنتج",
+        "load_image": "عرض الصورة {{ index }}"
+      }
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "اقرأ المزيد"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "جميع المجموعات",
+      "items_with_count": "{{ count }} منتج",
+      "no_matches": "لم يتم العثور على منتجات"
+    },
+    "filters": {
+      "title": "تصفية"
+    }
+  },
+  "sections": {
+    "header": {
+      "cart_count": "السلة ({{ count }} منتجات)"
+    },
+    "cart": {
+      "title": "سلة التسوق",
+      "empty": "سلة التسوق فارغة",
+      "subtotal": "المجموع الفرعي",
+      "view_cart": "عرض السلة",
+      "checkout": "إتمام الطلب",
+      "free_shipping_progress_html": "أضف <strong>{{ amount }}</strong> للحصول على شحن مجاني",
+      "free_shipping_unlocked": "تم تفعيل الشحن المجاني!",
+      "upsells_title": "أكمل طلبك",
+      "gift_wrap_label": "إضافة تغليف هدية",
+      "order_note": "ملاحظة الطلب / رسالة هدية",
+      "order_note_placeholder": "تعليمات التوصيل أو رسالة هدية...",
+      "delivery_options": "تاريخ ووقت التوصيل",
+      "delivery_date": "تاريخ التوصيل المفضل",
+      "delivery_slot": "الفترة الزمنية المفضلة",
+      "delivery_slot_any": "أي وقت"
+    },
+    "announcement_bar": {
+      "label": "إعلان"
+    },
+    "footer": {
+      "payment_methods": "طرق الدفع"
+    },
+    "wishlist": {
+      "title": "المفضلة",
+      "empty": "قائمة المفضلة فارغة حالياً.",
+      "move_to_cart": "نقل إلى السلة",
+      "clear_all": "مسح الكل",
+      "view_page": "عرض المفضلة"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "تسجيل الدخول",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "sign_in": "دخول",
+      "forgot_password": "نسيت كلمة المرور؟",
+      "create_account": "إنشاء حساب"
+    },
+    "recover_password": {
+      "title": "إعادة تعيين كلمة المرور",
+      "subtext": "سنرسل لك بريداً إلكترونياً لإعادة تعيين كلمة المرور.",
+      "submit": "إرسال",
+      "cancel": "إلغاء"
+    },
+    "register": {
+      "title": "إنشاء حساب",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "submit": "إنشاء"
+    },
+    "account": {
+      "title": "الحساب",
+      "details": "تفاصيل الحساب",
+      "view_addresses": "عرض العناوين",
+      "return": "العودة إلى تفاصيل الحساب",
+      "log_out": "تسجيل الخروج"
+    },
+    "orders": {
+      "title": "سجل الطلبات",
+      "order_number": "الطلب",
+      "date": "التاريخ",
+      "payment_status": "حالة الدفع",
+      "fulfillment_status": "حالة الشحن",
+      "total": "الإجمالي",
+      "none": "لم تقم بأي طلبات بعد."
+    },
+    "order": {
+      "title": "الطلب {{ name }}",
+      "shipping_address": "عنوان الشحن",
+      "billing_address": "عنوان الفاتورة"
+    },
+    "addresses": {
+      "title": "العناوين",
+      "add_new": "إضافة عنوان جديد",
+      "add": "إضافة العنوان",
+      "default": "الافتراضي",
+      "delete": "حذف",
+      "address1": "العنوان",
+      "city": "المدينة",
+      "country": "الدولة",
+      "zip": "الرمز البريدي"
+    },
+    "reset_password": {
+      "title": "إعادة تعيين كلمة مرور الحساب",
+      "password_confirm": "تأكيد كلمة المرور",
+      "submit": "إعادة التعيين"
+    },
+    "activate_account": {
+      "title": "تفعيل الحساب",
+      "submit": "تفعيل الحساب",
+      "cancel": "رفض الدعوة"
+    }
+  },
+  "404": {
+    "title": "الصفحة غير موجودة",
+    "subtext": "الصفحة التي طلبتها غير موجودة.",
+    "link": "متابعة التسوق"
+  }
+}
