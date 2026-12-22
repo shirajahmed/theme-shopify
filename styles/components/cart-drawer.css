@@ -2,10 +2,6 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  pointer-events: none;
-}
-
-.cart-drawer[style*='display'] {
   pointer-events: auto;
 }
 
@@ -13,7 +9,6 @@
   position: fixed;
   inset: 0;
   background: rgb(0 0 0 / 50%);
-  backdrop-filter: blur(2px);
 }
 
 .cart-drawer__panel {

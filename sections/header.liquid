@@ -15,16 +15,13 @@
 <header
   class="header {% if sticky_header %}header--sticky{% endif %}"
   role="banner"
-  x-data="{ mobileMenuOpen: false }"
 >
   <div class="page-width header__inner">
     {%- comment -%} Mobile menu toggle {%- endcomment -%}
     <button
       type="button"
       class="header__menu-toggle btn-ghost"
-      @click="mobileMenuOpen = true"
-      aria-expanded="false"
-      :aria-expanded="mobileMenuOpen.toString()"
+      @click="$dispatch('mobile-menu-open')"
       aria-controls="mobile-menu"
       aria-label="{{ 'accessibility.open_menu' | t }}"
     >

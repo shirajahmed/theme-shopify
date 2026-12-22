@@ -5,7 +5,7 @@
 {%- endcomment -%}
 
 {%- if collection.filters.size > 0 -%}
-  <form id="collection-filters-form">
+  <form id="collection-filters-form" @filter-change="applyFilters($el)">
     {%- for filter in collection.filters -%}
       <div
         class="collection-filters__group"

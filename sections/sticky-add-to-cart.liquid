@@ -4,26 +4,56 @@
   Uses IntersectionObserver via Alpine for zero-scroll-listener performance.
 {%- endcomment -%}
 
+{%- if product -%}
 <div
   class="sticky-atc"
-  x-data="{ visible: false }"
+  x-data="{
+    visible: false,
+    init() {
+      const target = document.getElementById('product-atc-btn');
+      if (!target || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        this.visible = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      }, { threshold: 0 });
+      obs.observe(target);
+    },
+    triggerAtc() {
+      const btn = document.getElementById('product-atc-btn');
+      if (btn && !btn.disabled) btn.click();
+    }
+  }"
   x-show="visible"
+  x-cloak
   x-transition
-  aria-hidden="true"
 >
   <div class="page-width sticky-atc__inner">
     <div class="sticky-atc__product">
-      {%- render 'responsive-image', image: product.featured_image, alt: product.title, loading: 'lazy', widths: '80', sizes: '40px', class: 'sticky-atc__image' -%}
+      {%- if product.featured_image -%}
+        {%- render 'responsive-image', image: product.featured_image, alt: product.title, loading: 'lazy', widths: '80', sizes: '40px', class: 'sticky-atc__image' -%}
+      {%- endif -%}
       <span class="sticky-atc__title">{{ product.title | escape }}</span>
     </div>
-    <div class="sticky-atc__price">
-      {%- render 'price', product: product -%}
-    </div>
-    <button type="button" class="btn btn-primary sticky-atc__btn" data-sticky-atc>
-      {{ 'products.product.add_to_cart' | t }}
+    {%- if section.settings.show_price -%}
+      <div class="sticky-atc__price">
+        {%- render 'price', product: product -%}
+      </div>
+    {%- endif -%}
+    <button
+      type="button"
+      class="btn btn-primary btn-sm sticky-atc__btn"
+      @click="triggerAtc()"
+      {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+    >
+      {%- if product.selected_or_first_available_variant.available -%}
+        {{ 'products.product.add_to_cart' | t }}
+      {%- else -%}
+        {{ 'products.product.sold_out' | t }}
+      {%- endif -%}
     </button>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {

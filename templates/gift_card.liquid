@@ -1,0 +1,23 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ shop.name }} — {{ gift_card.balance | money }}</title>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {%- render 'css-variables' -%}
+    {{ content_for_header }}
+  </head>
+  <body class="page-width section-spacing" style="text-align: center;">
+    <main>
+      <h1>{{ shop.name }}</h1>
+      <p>{{ gift_card.balance | money }}</p>
+      <p><strong>{{ gift_card.code | format_code }}</strong></p>
+      {%- if gift_card.pass_url -%}
+        <p><a href="{{ gift_card.pass_url }}" class="btn btn-primary">Add to Apple Wallet</a></p>
+      {%- endif -%}
+      <p><a href="{{ shop.url }}" class="btn btn-secondary">{{ 'general.continue_shopping' | t }}</a></p>
+    </main>
+  </body>
+</html>

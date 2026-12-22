@@ -9,10 +9,87 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-index",
+    "hero-banner": {
+      "type": "hero-banner",
+      "settings": {
+        "subheading": "New Season",
+        "heading": "Minimalist Essentials",
+        "text": "<p>Clean silhouettes crafted for everyday wear.</p>",
+        "button_label": "Shop Collection",
+        "button_link": "/collections/all"
+      }
+    },
+    "featured-collections": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection-1": { "type": "collection", "settings": {} },
+        "collection-2": { "type": "collection", "settings": {} },
+        "collection-3": { "type": "collection", "settings": {} }
+      },
+      "block_order": ["collection-1", "collection-2", "collection-3"],
       "settings": {}
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "blocks": {
+        "product-1": { "type": "product", "settings": {} },
+        "product-2": { "type": "product", "settings": {} },
+        "product-3": { "type": "product", "settings": {} },
+        "product-4": { "type": "product", "settings": {} }
+      },
+      "block_order": ["product-1", "product-2", "product-3", "product-4"],
+      "settings": {
+        "heading": "Featured Products",
+        "subheading": "Curated pieces designed with timeless black-and-white balance."
+      }
+    },
+    "image-with-text": {
+      "type": "image-with-text",
+      "settings": {
+        "subheading": "Our Philosophy",
+        "heading": "Designed with intention",
+        "text": "<p>Every detail is pared back to what matters: proportion, contrast, and enduring quality.</p>",
+        "button_label": "Explore Story",
+        "button_link": "/collections/all"
+      }
+    },
+    "trust-badges": {
+      "type": "trust-badges",
+      "blocks": {
+        "badge-1": {
+          "type": "badge",
+          "settings": { "heading": "Free Shipping", "subtext": "On orders over $75" }
+        },
+        "badge-2": {
+          "type": "badge",
+          "settings": { "heading": "30-Day Returns", "subtext": "Simple, hassle-free exchanges" }
+        },
+        "badge-3": {
+          "type": "badge",
+          "settings": { "heading": "Secure Checkout", "subtext": "Encrypted payment protection" }
+        },
+        "badge-4": {
+          "type": "badge",
+          "settings": { "heading": "24/7 Support", "subtext": "Dedicated customer care" }
+        }
+      },
+      "block_order": ["badge-1", "badge-2", "badge-3", "badge-4"],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the list",
+        "subheading": "Early access to new arrivals and private releases."
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "hero-banner",
+    "featured-collections",
+    "featured-products",
+    "image-with-text",
+    "trust-badges",
+    "newsletter"
+  ]
 }

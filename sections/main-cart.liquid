@@ -1,12 +1,91 @@
 {%- comment -%} Section: main-cart {%- endcomment -%}
 <div class="cart-page page-width section-spacing">
-  <h1>{{ 'sections.cart.title' | t }}</h1>
+  <div class="cart-page__header">
+    <h1>{{ 'sections.cart.title' | t }}</h1>
+    <a href="{{ routes.all_products_collection_url }}" class="btn btn-secondary">
+      {{ 'general.continue_shopping' | t }}
+    </a>
+  </div>
+
   {%- if cart.item_count == 0 -%}
-    <p>{{ 'sections.cart.empty' | t }}</p>
-    <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">{{ 'general.continue_shopping' | t }}</a>
+    <div class="cart-page__empty">
+      <p>{{ 'sections.cart.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">
+        {{ 'general.continue_shopping' | t }}
+      </a>
+    </div>
   {%- else -%}
-    {%- comment -%} TODO: Cart items table {%- endcomment -%}
-    {%- comment -%} TODO: Cart totals and checkout button {%- endcomment -%}
+    <form action="{{ routes.cart_url }}" method="post" id="cart-page-form" class="cart-page__grid">
+      <div class="cart-page__items">
+        {%- for item in cart.items -%}
+          <div class="cart-page__item">
+            <a href="{{ item.url }}">
+              {%- if item.image -%}
+                <img
+                  src="{{ item.image | image_url: width: 240 }}"
+                  alt="{{ item.title | escape }}"
+                  width="88"
+                  height="112"
+                  loading="lazy"
+                  class="cart-page__item-image"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'cart-page__item-image' }}
+              {%- endif -%}
+            </a>
+
+            <div>
+              <a href="{{ item.url }}" class="cart-page__item-title">{{ item.product.title | escape }}</a>
+              {%- unless item.product.has_only_default_variant -%}
+                <p class="cart-page__item-meta">{{ item.variant.title | escape }}</p>
+              {%- endunless -%}
+              <p class="cart-page__item-meta">{{ item.final_price | money }}</p>
+
+              <div class="cart-page__item-actions">
+                <div class="quantity-selector">
+                  <label for="cart-qty-{{ forloop.index }}" class="sr-only">Quantity</label>
+                  <input
+                    id="cart-qty-{{ forloop.index }}"
+                    type="number"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    class="quantity-selector__input"
+                    aria-label="Quantity for {{ item.title | escape }}"
+                  >
+                </div>
+                <a href="{{ item.url_to_remove }}" class="btn-ghost" aria-label="Remove {{ item.title | escape }}">
+                  {%- render 'icon-system', icon: 'trash', size: 16 -%}
+                </a>
+              </div>
+            </div>
+
+            <div class="cart-page__item-total">
+              <strong>{{ item.final_line_price | money }}</strong>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <aside class="cart-page__summary">
+        <div class="cart-page__summary-row">
+          <span>{{ 'sections.cart.subtotal' | t }}</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <p class="cart-page__summary-note">Taxes and shipping calculated at checkout.</p>
+        <button type="submit" name="update" class="btn btn-secondary btn-full">Update cart</button>
+        <button type="submit" name="checkout" class="btn btn-primary btn-full">
+          {{ 'sections.cart.checkout' | t }}
+        </button>
+      </aside>
+    </form>
   {%- endif -%}
 </div>
-{% schema %}{ "name": "Cart", "tag": "section", "settings": [] }{% endschema %}
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

@@ -1,14 +1,56 @@
-{%- comment -%} Section: related-products — TODO: Implement {%- endcomment -%}
+{%- comment -%} Section: related-products — Powered by Shopify Product Recommendations API {%- endcomment -%}
 
-<section class="related-products section-spacing" aria-labelledby="related-products-{{ section.id }}">
+<section
+  class="related-products section-spacing"
+  aria-labelledby="related-products-{{ section.id }}"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+>
   <div class="page-width">
-    <h2 id="related-products-{{ section.id }}">{{ section.settings.heading | default: 'You may also like' | escape }}</h2>
-    <div class="grid-products" id="related-products-grid">
-      {%- comment -%} TODO: Populated via Shopify Product Recommendations API {%- endcomment -%}
-      {%- comment -%} GET /recommendations/products.json?product_id={{ product.id }}&limit=4 {%- endcomment -%}
-    </div>
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header">
+        <h2 id="related-products-{{ section.id }}" class="section-header__title">
+          {{ section.settings.heading | escape }}
+        </h2>
+      </div>
+    {%- endif -%}
+
+    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+      <div class="grid-products">
+        {%- for rec_product in recommendations.products -%}
+          {%- render 'card-product',
+            product: rec_product,
+            show_quick_add: section.settings.show_quick_add,
+            lazy: 'lazy'
+          -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="grid-products" id="related-products-grid-{{ section.id }}"></div>
+    {%- endif -%}
   </div>
 </section>
+
+<script>
+(function() {
+  const section = document.querySelector('[data-url*="section_id={{ section.id }}"]');
+  if (!section || !section.dataset.url) return;
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    fetch(section.dataset.url)
+      .then((res) => res.text())
+      .then((html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const next = doc.querySelector('.related-products');
+        if (next && next.querySelector('.card')) {
+          section.innerHTML = next.innerHTML;
+        }
+      })
+      .catch(() => {});
+  }, { rootMargin: '200px' });
+  observer.observe(section);
+})();
+</script>
 
 {% schema %}
 {
@@ -16,7 +58,8 @@
   "tag": "section",
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "You may also like" },
-    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_quick_add", "label": "Show quick add", "default": true }
   ],
   "presets": [{ "name": "Related products" }]
 }

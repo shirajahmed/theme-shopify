@@ -11,8 +11,7 @@
 .quick-view-modal__overlay {
   position: fixed;
   inset: 0;
-  background: rgb(0 0 0 / 60%);
-  backdrop-filter: blur(2px);
+  background: rgb(0 0 0 / 55%);
 }
 
 .quick-view-modal__panel {
@@ -47,4 +46,8 @@
   align-items: center;
   justify-content: center;
   min-height: 300px;
+}
+
+.quick-view-modal__body {
+  padding: 2rem;
 }

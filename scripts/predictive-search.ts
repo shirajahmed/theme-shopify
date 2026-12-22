@@ -20,7 +20,7 @@ function debounce<T extends (...args: Parameters<T>) => void>(fn: T, delay: numb
   }) as T;
 }
 
-document.addEventListener('alpine:init', () => {
+function registerPredictiveSearch() {
   window.Alpine.data('predictiveSearch', () => ({
     open: false,
     query: '',
@@ -67,4 +67,10 @@ document.addEventListener('alpine:init', () => {
       this.results = {};
     },
   }));
-});
+}
+
+if (window.Alpine) {
+  registerPredictiveSearch();
+} else {
+  document.addEventListener('alpine:init', registerPredictiveSearch);
+}

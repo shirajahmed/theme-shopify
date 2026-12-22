@@ -1,0 +1,51 @@
+{%- comment -%} Theme Block: heading {%- endcomment -%}
+{%- assign tag_name = block.settings.heading_size | default: 'h2' -%}
+<{{ tag_name }}
+  class="theme-block-heading text-{{ block.settings.alignment | default: 'left' }}"
+  style="{% if block.settings.custom_color != blank and block.settings.custom_color != 'rgba(0,0,0,0)' %}color: {{ block.settings.custom_color }};{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {{ block.settings.text | escape }}
+</{{ tag_name }}>
+
+{% schema %}
+{
+  "name": "Heading",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h1", "label": "Large (H1)" },
+        { "value": "h2", "label": "Medium (H2)" },
+        { "value": "h3", "label": "Small (H3)" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "custom_color",
+      "label": "Custom color override"
+    }
+  ],
+  "presets": [{ "name": "Heading" }]
+}
+{% endschema %}

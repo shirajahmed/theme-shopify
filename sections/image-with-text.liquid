@@ -7,7 +7,7 @@
   assign image_position = section.settings.image_position
 -%}
 
-<section class="image-with-text section-spacing">
+<section class="image-with-text section-spacing section-scheme--{{ section.settings.color_scheme | default: 'default' }}">
   <div class="page-width">
     <div class="image-with-text__grid image-with-text__grid--{{ image_position }}">
       <div class="image-with-text__media">
@@ -48,6 +48,17 @@
   "name": "Image with text",
   "tag": "section",
   "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "default", "label": "White" },
+        { "value": "surface", "label": "Light gray" },
+        { "value": "dark", "label": "Black (inverted)" }
+      ],
+      "default": "default"
+    },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "select", "id": "image_position", "label": "Image position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
     { "type": "text", "id": "subheading", "label": "Subheading" },

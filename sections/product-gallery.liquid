@@ -3,11 +3,14 @@
 <div class="product-gallery" x-data="{ activeIndex: 0 }">
   <div class="product-gallery__main">
     {%- for image in product.images -%}
+      {%- assign img_alt = image.alt | default: product.title -%}
+      {%- assign img_loading = 'lazy' -%}
+      {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
       <div class="product-gallery__slide" x-show="activeIndex === {{ forloop.index0 }}">
         {%- render 'responsive-image',
           image: image,
-          alt: image.alt | default: product.title,
-          loading: forloop.first | ternary: 'eager', 'lazy',
+          alt: img_alt,
+          loading: img_loading,
           widths: '600, 900, 1200',
           sizes: '(min-width: 768px) 50vw, 100vw',
           class: 'product-gallery__image'

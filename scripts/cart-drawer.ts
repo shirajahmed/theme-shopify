@@ -17,7 +17,7 @@ interface Cart {
   total_price: number;
 }
 
-document.addEventListener('alpine:init', () => {
+function registerCartDrawer() {
   window.Alpine.data('cartDrawer', () => ({
     open: false,
     items: [] as CartItem[],
@@ -26,10 +26,24 @@ document.addEventListener('alpine:init', () => {
     loading: false,
 
     async init() {
-      await this.fetchCart();
       window.addEventListener('cart-open', () => {
-        this.open = true;
+        void this.openDrawer();
       });
+      await this.fetchCart();
+    },
+
+    async openDrawer(): Promise<void> {
+      this.open = true;
+      document.body.style.overflow = 'hidden';
+      this.$nextTick(() => {
+        (this.$refs as Record<string, HTMLElement>).closeBtn?.focus();
+      });
+      await this.refreshSection();
+    },
+
+    close(): void {
+      this.open = false;
+      document.body.style.overflow = '';
     },
 
     async fetchCart(): Promise<void> {
@@ -38,6 +52,44 @@ document.addEventListener('alpine:init', () => {
       this.items = cart.items;
       this.itemCount = cart.item_count;
       this.totalPrice = cart.total_price;
+      this.syncHeaderBubble(cart.item_count);
+    },
+
+    syncHeaderBubble(count: number): void {
+      const cartBtn = document.querySelector('.header__cart-btn');
+      if (!cartBtn) return;
+      let bubble = cartBtn.querySelector('.cart-count-bubble');
+      if (count > 0) {
+        if (!bubble) {
+          bubble = document.createElement('span');
+          bubble.className = 'cart-count-bubble';
+          bubble.setAttribute('aria-hidden', 'true');
+          cartBtn.appendChild(bubble);
+        }
+        bubble.textContent = String(count);
+      } else if (bubble) {
+        bubble.remove();
+      }
+    },
+
+    async refreshSection(): Promise<void> {
+      try {
+        await this.fetchCart();
+        const res = await fetch('/?sections=cart-drawer');
+        const data = await res.json();
+        if (data['cart-drawer']) {
+          const doc = new DOMParser().parseFromString(data['cart-drawer'], 'text/html');
+          const newItems = doc.getElementById('cart-drawer-items');
+          const currentItems = document.getElementById('cart-drawer-items');
+          if (newItems && currentItems) currentItems.innerHTML = newItems.innerHTML;
+
+          const newFooter = doc.getElementById('cart-drawer-footer');
+          const currentFooter = document.getElementById('cart-drawer-footer');
+          if (newFooter && currentFooter) currentFooter.innerHTML = newFooter.innerHTML;
+        }
+      } catch {
+        // Ignore transient network errors
+      }
     },
 
     async updateQuantity(key: string, quantity: number): Promise<void> {
@@ -48,16 +100,7 @@ document.addEventListener('alpine:init', () => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id: key, quantity }),
         });
-        await this.fetchCart();
-        // Re-render drawer body via Section Rendering API
-        const res = await fetch('/?sections=cart-drawer');
-        const data = await res.json();
-        if (data['cart-drawer']) {
-          const doc = new DOMParser().parseFromString(data['cart-drawer'], 'text/html');
-          const newItems = doc.getElementById('cart-drawer-items');
-          const current = document.getElementById('cart-drawer-items');
-          if (newItems && current) current.innerHTML = newItems.innerHTML;
-        }
+        await this.refreshSection();
       } finally {
         this.loading = false;
       }
@@ -74,4 +117,10 @@ document.addEventListener('alpine:init', () => {
       }).format(cents / 100);
     },
   }));
-});
+}
+
+if (window.Alpine) {
+  registerCartDrawer();
+} else {
+  document.addEventListener('alpine:init', registerCartDrawer);
+}

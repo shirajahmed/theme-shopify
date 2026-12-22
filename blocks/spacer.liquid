@@ -1,0 +1,26 @@
+{%- comment -%} Theme Block: spacer {%- endcomment -%}
+<div
+  class="theme-block-spacer"
+  style="height: {{ block.settings.height | default: 24 }}px;"
+  aria-hidden="true"
+  {{ block.shopify_attributes }}
+></div>
+
+{% schema %}
+{
+  "name": "Spacer",
+  "settings": [
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Height",
+      "min": 8,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "presets": [{ "name": "Spacer" }]
+}
+{% endschema %}

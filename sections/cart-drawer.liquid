@@ -8,11 +8,10 @@
   aria-label="{{ 'sections.cart.title' | t }}"
   x-data="cartDrawer"
   x-show="open"
-  @cart-open.window="open = true"
-  @keydown.escape.window="open = false"
-  x-trap.noscroll="open"
+  x-cloak
+  @keydown.escape.window="close()"
 >
-  <div class="cart-drawer__overlay" @click="open = false" aria-hidden="true"></div>
+  <div class="cart-drawer__overlay" @click="close()" aria-hidden="true"></div>
 
   <div class="cart-drawer__panel">
     <div class="cart-drawer__header">
@@ -20,7 +19,8 @@
       <button
         type="button"
         class="cart-drawer__close btn-ghost"
-        @click="open = false"
+        x-ref="closeBtn"
+        @click="close()"
         aria-label="{{ 'accessibility.close' | t }}"
       >
         {%- render 'icon-system', icon: 'close' -%}
@@ -91,7 +91,7 @@
       {%- endif -%}
     </div>
 
-    <div class="cart-drawer__footer">
+    <div class="cart-drawer__footer" id="cart-drawer-footer">
       <div class="cart-drawer__subtotal">
         <span>{{ 'sections.cart.subtotal' | t }}</span>
         <span>{{ cart.total_price | money }}</span>

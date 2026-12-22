@@ -1,0 +1,44 @@
+{%- comment -%} Theme Block: product-card — Embed any product card inside a blocks section/group {%- endcomment -%}
+<div class="theme-block-product-card" {{ block.shopify_attributes }}>
+  {%- if block.settings.product != blank -%}
+    {%- assign chosen_style = block.settings.card_style -%}
+    {%- if chosen_style == 'inherit' -%}
+      {%- assign chosen_style = settings.card_style -%}
+    {%- endif -%}
+    {%- render 'card-product',
+      product: block.settings.product,
+      card_style: chosen_style,
+      show_quick_add: block.settings.show_quick_add,
+      show_quick_view: block.settings.show_quick_view,
+      show_badges: block.settings.show_badges,
+      lazy: 'lazy'
+    -%}
+  {%- else -%}
+    {%- render 'skeleton-loader', type: 'product-card' -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product card",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card variant",
+      "options": [
+        { "value": "inherit", "label": "Use theme default" },
+        { "value": "bordered", "label": "Bordered" },
+        { "value": "elevated", "label": "Elevated shadow" },
+        { "value": "minimal", "label": "Minimal" }
+      ],
+      "default": "inherit"
+    },
+    { "type": "checkbox", "id": "show_badges", "label": "Show badges", "default": true },
+    { "type": "checkbox", "id": "show_quick_view", "label": "Show quick view", "default": true },
+    { "type": "checkbox", "id": "show_quick_add", "label": "Show quick add", "default": true }
+  ],
+  "presets": [{ "name": "Product card" }]
+}
+{% endschema %}

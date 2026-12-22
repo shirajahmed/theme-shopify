@@ -20,15 +20,25 @@
   {%- comment -%} Background media {%- endcomment -%}
   <div class="hero-banner__media">
     {%- if section.settings.video != blank -%}
-      {%- comment -%} TODO: Implement video background with poster image fallback {%- endcomment -%}
+      {{
+        section.settings.video
+        | video_tag:
+          autoplay: true,
+          loop: true,
+          muted: true,
+          controls: false,
+          playsinline: true,
+          class: 'hero-banner__image'
+      }}
     {%- elsif section.settings.image != blank -%}
       {%- comment -%}
         LCP image: loading="eager" + fetchpriority="high" + preload link in <head>.
         Explicit width/height prevents CLS.
       {%- endcomment -%}
+      {%- assign hero_alt = section.settings.heading | default: shop.name -%}
       {%- render 'responsive-image',
         image: section.settings.image,
-        alt: section.settings.heading | default: shop.name,
+        alt: hero_alt,
         loading: 'eager',
         widths: '750, 1100, 1500, 1780, 2000',
         sizes: '100vw',

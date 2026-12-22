@@ -1,18 +1,28 @@
 {%- comment -%}
   Snippet: product-gallery
-  Interactive product image gallery with thumbnails.
+  Interactive product image gallery with thumbnails and touch swipe.
 {%- endcomment -%}
 
-<div class="product-gallery" x-data="{ activeIndex: 0 }" @variant-changed.window="if (typeof $event.detail?.imageIndex === 'number' && $event.detail.imageIndex >= 0) activeIndex = $event.detail.imageIndex">
+<div
+  class="product-gallery"
+  x-data="productGallery"
+  @touchstart="onTouchStart($event)"
+  @touchend="onTouchEnd($event)"
+>
   <div class="product-gallery__main">
     {%- if product.images.size > 0 -%}
       {%- for image in product.images -%}
-        <div class="product-gallery__slide" x-show="activeIndex === {{ forloop.index0 }}">
+        <div
+          class="product-gallery__slide"
+          x-show="activeIndex === {{ forloop.index0 }}"
+          {% unless forloop.first %}x-cloak{% endunless %}
+        >
+          {%- assign img_alt = image.alt | default: product.title -%}
           {%- assign img_loading = 'lazy' -%}
           {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
           {%- render 'responsive-image',
             image: image,
-            alt: image.alt | default: product.title,
+            alt: img_alt,
             loading: img_loading,
             widths: '600, 900, 1200',
             sizes: '(min-width: 768px) 50vw, 100vw',
@@ -31,8 +41,8 @@
         <button
           type="button"
           class="product-gallery__thumb"
-          @click="activeIndex = {{ forloop.index0 }}"
-          :aria-pressed="activeIndex === {{ forloop.index0 }}"
+          @click="setActive({{ forloop.index0 }})"
+          :aria-pressed="(activeIndex === {{ forloop.index0 }}).toString()"
           aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index }}"
         >
           {%- render 'responsive-image', image: image, alt: image.alt, loading: 'lazy', widths: '100, 200', sizes: '80px' -%}

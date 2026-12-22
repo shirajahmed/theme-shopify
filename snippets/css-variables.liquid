@@ -1,22 +1,28 @@
 {%- liquid
   assign font_heading = settings.font_heading
   assign font_body = settings.font_body
+  assign font_accent = settings.font_accent
+  assign heading_scale = settings.heading_scale | default: 100 | times: 0.01
 -%}
 
 {%- style -%}
   :root {
-    --color-primary: {{ settings.color_primary.red | default: 26 }} {{ settings.color_primary.green | default: 26 }} {{ settings.color_primary.blue | default: 26 }};
-    --color-secondary: {{ settings.color_secondary.red | default: 74 }} {{ settings.color_secondary.green | default: 74 }} {{ settings.color_secondary.blue | default: 74 }};
-    --color-accent: {{ settings.color_accent.red | default: 0 }} {{ settings.color_accent.green | default: 102 }} {{ settings.color_accent.blue | default: 204 }};
+    --color-primary: {{ settings.color_primary.red | default: 17 }} {{ settings.color_primary.green | default: 17 }} {{ settings.color_primary.blue | default: 17 }};
+    --color-secondary: {{ settings.color_secondary.red | default: 82 }} {{ settings.color_secondary.green | default: 82 }} {{ settings.color_secondary.blue | default: 82 }};
+    --color-accent: {{ settings.color_accent.red | default: 17 }} {{ settings.color_accent.green | default: 17 }} {{ settings.color_accent.blue | default: 17 }};
     --color-background: {{ settings.color_background.red | default: 255 }} {{ settings.color_background.green | default: 255 }} {{ settings.color_background.blue | default: 255 }};
-    --color-foreground: {{ settings.color_foreground.red | default: 26 }} {{ settings.color_foreground.green | default: 26 }} {{ settings.color_foreground.blue | default: 26 }};
+    --color-surface: {{ settings.color_surface.red | default: 246 }} {{ settings.color_surface.green | default: 246 }} {{ settings.color_surface.blue | default: 246 }};
+    --color-foreground: {{ settings.color_foreground.red | default: 17 }} {{ settings.color_foreground.green | default: 17 }} {{ settings.color_foreground.blue | default: 17 }};
     --color-border: {{ settings.color_border.red | default: 229 }} {{ settings.color_border.green | default: 229 }} {{ settings.color_border.blue | default: 229 }};
     --page-width: {{ settings.page_width | default: 1280 }}px;
-    --section-spacing: {{ settings.section_spacing | default: 60 }}px;
-    --section-spacing-sm: {{ settings.section_spacing | default: 60 | divided_by: 2 }}px;
-    --radius-button: {{ settings.button_radius | default: 4 }}px;
-    --radius-card: {{ settings.card_radius | default: 8 }}px;
-    --radius-input: {{ settings.input_radius | default: 4 }}px;
+    --section-spacing: {{ settings.section_spacing | default: 64 }}px;
+    --section-spacing-sm: {{ settings.section_spacing | default: 64 | divided_by: 2 }}px;
+    --radius-button: {{ settings.button_radius | default: 2 }}px;
+    --radius-card: {{ settings.card_radius | default: 4 }}px;
+    --radius-input: {{ settings.input_radius | default: 2 }}px;
+    --heading-scale: {{ heading_scale }};
+    --heading-transform: {% if settings.heading_uppercase %}uppercase{% else %}none{% endif %};
+    --button-transform: {% if settings.button_uppercase %}uppercase{% else %}none{% endif %};
     {%- if font_heading -%}
     --font-heading-family: {{ font_heading.family }}, {{ font_heading.fallback_families }};
     --font-heading-weight: {{ font_heading.weight }};
@@ -24,6 +30,10 @@
     {%- if font_body -%}
     --font-body-family: {{ font_body.family }}, {{ font_body.fallback_families }};
     --font-body-weight: {{ font_body.weight }};
+    {%- endif -%}
+    {%- if font_accent -%}
+    --font-accent-family: {{ font_accent.family }}, {{ font_accent.fallback_families }};
+    --font-accent-weight: {{ font_accent.weight }};
     {%- endif -%}
     --font-body-size: {{ settings.font_body_size | default: 16 }}px;
   }
@@ -52,6 +62,16 @@
       font-display: swap;
       src: url('{{ font_body | font_url: format: 'woff2' }}') format('woff2'),
            url('{{ font_body | font_url: format: 'woff' }}') format('woff');
+    }
+  {%- endif -%}
+  {%- if font_accent and font_accent.family != font_heading.family and font_accent.family != font_body.family -%}
+    @font-face {
+      font-family: {{ font_accent.family }};
+      font-weight: {{ font_accent.weight }};
+      font-style: {{ font_accent.style }};
+      font-display: swap;
+      src: url('{{ font_accent | font_url: format: 'woff2' }}') format('woff2'),
+           url('{{ font_accent | font_url: format: 'woff' }}') format('woff');
     }
   {%- endif -%}
 {%- endstyle -%}

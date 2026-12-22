@@ -1,0 +1,57 @@
+{%- comment -%} Theme Block: image {%- endcomment -%}
+{%- assign img_alt = block.settings.caption | default: block.settings.image.alt | default: shop.name -%}
+<figure class="theme-block-image" {{ block.shopify_attributes }}>
+  {%- if block.settings.link != blank -%}
+    <a href="{{ block.settings.link }}" class="theme-block-image__link">
+  {%- endif -%}
+
+  <div
+    class="theme-block-image__media"
+    style="{% if block.settings.aspect_ratio != 'auto' %}aspect-ratio: {{ block.settings.aspect_ratio }};{% endif %} border-radius: {{ block.settings.border_radius }}px;"
+  >
+    {%- if block.settings.image != blank -%}
+      {%- render 'responsive-image',
+        image: block.settings.image,
+        alt: img_alt,
+        loading: 'lazy',
+        sizes: '(min-width: 768px) 50vw, 100vw',
+        class: 'theme-block-image__img'
+      -%}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'theme-block-image__placeholder' }}
+    {%- endif -%}
+  </div>
+
+  {%- if block.settings.link != blank -%}
+    </a>
+  {%- endif -%}
+
+  {%- if block.settings.caption != blank -%}
+    <figcaption class="theme-block-image__caption">{{ block.settings.caption | escape }}</figcaption>
+  {%- endif -%}
+</figure>
+
+{% schema %}
+{
+  "name": "Image",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Aspect ratio",
+      "options": [
+        { "value": "auto", "label": "Original" },
+        { "value": "1/1", "label": "Square (1:1)" },
+        { "value": "4/5", "label": "Portrait (4:5)" },
+        { "value": "16/9", "label": "Landscape (16:9)" }
+      ],
+      "default": "auto"
+    },
+    { "type": "range", "id": "border_radius", "label": "Corner radius", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 4 },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "caption", "label": "Caption" }
+  ],
+  "presets": [{ "name": "Image" }]
+}
+{% endschema %}

@@ -22,7 +22,7 @@
 -%}
 
 {%- if is_sold_out or is_on_sale or is_new -%}
-  <div class="product-badges" aria-hidden="true">
+  <div class="product-badges product-badges--{{ settings.badge_style | default: 'rounded' }}" aria-hidden="true">
     {%- if is_sold_out -%}
       <span class="badge badge-sold-out">{{ 'products.product.sold_out' | t }}</span>
     {%- elsif is_on_sale -%}

@@ -1,10 +1,12 @@
-document.addEventListener('alpine:init', () => {
+function registerCollectionFilters() {
   window.Alpine.data('collectionFilters', () => ({
     loading: false,
     mobileOpen: false,
 
     init() {
-      window.addEventListener('popstate', () => this.fetchCollection(window.location.href));
+      window.addEventListener('popstate', () => {
+        void this.fetchCollection(window.location.href);
+      });
     },
 
     toggleMobileFilters(): void {
@@ -28,18 +30,29 @@ document.addEventListener('alpine:init', () => {
 
     async fetchCollection(url: string): Promise<void> {
       try {
-        const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(`${url}${sep}sections=main-collection`);
-        const data = await res.json();
-        const html = data['main-collection'];
+        const res = await fetch(url);
+        const html = await res.text();
         if (!html) return;
         const doc = new DOMParser().parseFromString(html, 'text/html');
-        const newContent = doc.getElementById('main-collection-content');
-        const current = document.getElementById('main-collection-content');
-        if (newContent && current) current.innerHTML = newContent.innerHTML;
+        const newWrapper = doc.getElementById('main-collection-wrapper');
+        const currentWrapper = document.getElementById('main-collection-wrapper');
+        if (newWrapper && currentWrapper) {
+          currentWrapper.innerHTML = newWrapper.innerHTML;
+        }
+        const newCount = doc.querySelector('.collection-header__count');
+        const currentCount = document.querySelector('.collection-header__count');
+        if (newCount && currentCount) {
+          currentCount.textContent = newCount.textContent;
+        }
       } finally {
         this.loading = false;
       }
     },
   }));
-});
+}
+
+if (window.Alpine) {
+  registerCollectionFilters();
+} else {
+  document.addEventListener('alpine:init', registerCollectionFilters);
+}

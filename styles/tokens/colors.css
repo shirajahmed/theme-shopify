@@ -10,11 +10,12 @@
 
 :root {
   /* Colors — RGB channels for Tailwind alpha modifier support */
-  --color-primary: 26 26 26;
-  --color-secondary: 74 74 74;
-  --color-accent: 0 102 204;
+  --color-primary: 17 17 17;
+  --color-secondary: 82 82 82;
+  --color-accent: 17 17 17;
   --color-background: 255 255 255;
-  --color-foreground: 26 26 26;
+  --color-foreground: 17 17 17;
+  --color-surface: 246 246 246;
   --color-muted: 115 115 115;
   --color-border: 229 229 229;
   --color-error: 220 38 38;

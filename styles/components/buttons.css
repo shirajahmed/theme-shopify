@@ -19,6 +19,7 @@
     border-color var(--duration-fast) var(--ease-smooth),
     transform var(--duration-fast) var(--ease-smooth);
   text-decoration: none;
+  text-transform: var(--button-transform, none);
   white-space: nowrap;
   user-select: none;
 }
@@ -63,6 +64,40 @@
 
 .btn-ghost:hover {
   background-color: rgb(var(--color-border));
+}
+
+.btn-soft {
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-primary));
+  border-color: rgb(var(--color-border));
+}
+
+.btn-soft:hover {
+  background-color: rgb(var(--color-primary));
+  color: rgb(var(--color-background));
+  border-color: rgb(var(--color-primary));
+}
+
+.btn-style--outline .btn-primary {
+  background-color: transparent;
+  color: rgb(var(--color-primary));
+  border-color: rgb(var(--color-primary));
+}
+
+.btn-style--outline .btn-primary:hover {
+  background-color: rgb(var(--color-primary));
+  color: rgb(var(--color-background));
+}
+
+.btn-style--soft .btn-primary {
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-primary));
+  border-color: rgb(var(--color-border));
+}
+
+.btn-style--soft .btn-primary:hover {
+  background-color: rgb(var(--color-primary));
+  color: rgb(var(--color-background));
 }
 /* Sizes */
 .btn-sm {

@@ -1,0 +1,67 @@
+{%- comment -%} Theme Block: video — Shopify-hosted or YouTube/Vimeo video {%- endcomment -%}
+<div
+  class="theme-block-video"
+  style="aspect-ratio: {{ block.settings.aspect_ratio | default: '16/9' }}; border-radius: {{ block.settings.border_radius | default: 4 }}px;"
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.video != blank -%}
+    {{
+      block.settings.video
+      | video_tag:
+        autoplay: block.settings.autoplay,
+        loop: block.settings.loop,
+        muted: block.settings.autoplay,
+        controls: true,
+        playsinline: true,
+        class: 'theme-block-video__player'
+    }}
+  {%- elsif block.settings.video_url != blank -%}
+    {%- if block.settings.video_url.type == 'youtube' -%}
+      <iframe
+        src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?enablejsapi=1{% if block.settings.autoplay %}&autoplay=1&mute=1{% endif %}"
+        class="theme-block-video__iframe"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+        loading="lazy"
+        title="{{ block.settings.description | default: 'Video' | escape }}"
+      ></iframe>
+    {%- elsif block.settings.video_url.type == 'vimeo' -%}
+      <iframe
+        src="https://player.vimeo.com/video/{{ block.settings.video_url.id }}{% if block.settings.autoplay %}?autoplay=1&muted=1{% endif %}"
+        class="theme-block-video__iframe"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+        loading="lazy"
+        title="{{ block.settings.description | default: 'Video' | escape }}"
+      ></iframe>
+    {%- endif -%}
+  {%- else -%}
+    {{ 'lifestyle-2' | placeholder_svg_tag: 'theme-block-video__placeholder' }}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Video",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Shopify-hosted video" },
+    { "type": "video_url", "id": "video_url", "label": "External video URL", "accept": ["youtube", "vimeo"] },
+    { "type": "text", "id": "description", "label": "Video alt description" },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Aspect ratio",
+      "options": [
+        { "value": "16/9", "label": "Widescreen (16:9)" },
+        { "value": "4/5", "label": "Portrait (4:5)" },
+        { "value": "1/1", "label": "Square (1:1)" }
+      ],
+      "default": "16/9"
+    },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay (muted)", "default": false },
+    { "type": "checkbox", "id": "loop", "label": "Loop video", "default": true },
+    { "type": "range", "id": "border_radius", "label": "Corner radius", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 4 }
+  ],
+  "presets": [{ "name": "Video" }]
+}
+{% endschema %}

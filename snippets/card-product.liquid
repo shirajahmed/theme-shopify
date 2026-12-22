@@ -1,48 +1,84 @@
 {%- comment -%}
   Snippet: card-product
-  Reusable product card used in collections, featured products, related products, etc.
-
-  Usage:
-    {%- render 'card-product', product: product, show_quick_add: true -%}
+  Advanced reusable product card supporting multiple card variants, image ratios,
+  conditional badges, quick view, color swatches, hover image, and quick add.
 {%- endcomment -%}
 
 {%- liquid
-  assign show_quick_add = show_quick_add | default: false
-  assign show_vendor = show_vendor | default: false
-  assign show_rating = show_rating | default: false
-  assign image_ratio = image_ratio | default: '1/1'
+  assign card_style = card_style | default: settings.card_style | default: 'bordered'
+  assign image_ratio = image_ratio | default: settings.card_image_ratio | default: '4/5'
+  assign text_align = text_align | default: settings.card_text_align | default: 'left'
   assign lazy = lazy | default: 'lazy'
+
+  if show_quick_add == nil
+    assign show_quick_add = settings.card_show_quick_add
+  endif
+  if show_quick_view == nil
+    assign show_quick_view = settings.card_show_quick_view
+  endif
+  if show_badges == nil
+    assign show_badges = settings.card_show_badges
+  endif
+  if show_swatches == nil
+    assign show_swatches = settings.card_show_swatches
+  endif
+  if show_hover_image == nil
+    assign show_hover_image = settings.card_show_hover_image
+  endif
+  if show_vendor == nil
+    assign show_vendor = settings.card_show_vendor
+  endif
+  if show_rating == nil
+    assign show_rating = settings.card_show_rating
+  endif
 -%}
 
-<article class="card card--product" aria-label="{{ product.title | escape }}">
-  <a href="{{ product.url }}" class="card__media-link" tabindex="-1" aria-hidden="true">
-    <div class="card__media" style="aspect-ratio: {{ image_ratio }}">
-      {%- render 'responsive-image',
-        image: product.featured_image,
-        alt: product.title,
-        loading: lazy,
-        class: 'card__image',
-        sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'
-      -%}
-
-      {%- comment -%} Hover image — second image if available {%- endcomment -%}
-      {%- if product.images[1] -%}
+<article
+  class="card card--product card--{{ card_style }} card--align-{{ text_align }}"
+  aria-label="{{ product.title | escape }}"
+>
+  <div class="card__media-wrap">
+    <a href="{{ product.url }}" class="card__media-link" tabindex="-1" aria-hidden="true">
+      <div class="card__media" style="aspect-ratio: {{ image_ratio }}">
         {%- render 'responsive-image',
-          image: product.images[1],
+          image: product.featured_image,
           alt: product.title,
-          loading: 'lazy',
-          class: 'card__image card__image--hover',
+          loading: lazy,
+          class: 'card__image',
           sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'
         -%}
-      {%- endif -%}
-    </div>
 
-    {%- render 'product-badges', product: product -%}
-  </a>
+        {%- if show_hover_image and product.images[1] -%}
+          {%- render 'responsive-image',
+            image: product.images[1],
+            alt: product.title,
+            loading: 'lazy',
+            class: 'card__image card__image--hover',
+            sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'
+          -%}
+        {%- endif -%}
+      </div>
+    </a>
+
+    {%- if show_badges -%}
+      {%- render 'product-badges', product: product -%}
+    {%- endif -%}
+
+    {%- if show_quick_view -%}
+      <button
+        type="button"
+        class="card__quick-view"
+        @click="$dispatch('quick-view-open', { url: '{{ product.url }}', trigger: $el })"
+        aria-label="{{ 'products.product.quick_view' | t }}: {{ product.title | escape }}"
+      >
+        {{ 'products.product.quick_view' | t }}
+      </button>
+    {%- endif -%}
+  </div>
 
   <div class="card__content">
-    {%- if show_vendor -%}
-      <p class="card__vendor">{{ product.vendor }}</p>
+    {%- if show_vendor and product.vendor != blank -%}
+      <p class="card__vendor">{{ product.vendor | escape }}</p>
     {%- endif -%}
 
     <h3 class="card__title">
@@ -55,8 +91,31 @@
 
     {%- render 'price', product: product -%}
 
+    {%- if show_swatches -%}
+      {%- for option in product.options_with_values -%}
+        {%- assign opt_name = option.name | downcase -%}
+        {%- if opt_name == 'color' or opt_name == 'colour' -%}
+          <div class="card__swatches" aria-label="{{ option.name | escape }}">
+            {%- for value in option.values limit: 5 -%}
+              <span
+                class="card__swatch"
+                title="{{ value | escape }}"
+                style="background-color: {{ value | handleize }};"
+              ></span>
+            {%- endfor -%}
+            {%- if option.values.size > 5 -%}
+              <span class="card__swatch-more">+{{ option.values.size | minus: 5 }}</span>
+            {%- endif -%}
+          </div>
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
     {%- if show_quick_add -%}
-      {%- render 'quick-add', product: product -%}
+      <div class="card__actions">
+        {%- render 'quick-add', product: product -%}
+      </div>
     {%- endif -%}
   </div>
 </article>

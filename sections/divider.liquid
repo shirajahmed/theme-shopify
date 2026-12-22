@@ -1,0 +1,24 @@
+{%- comment -%} Section: divider — Full-width or contained horizontal rule {%- endcomment -%}
+<div
+  class="section-divider"
+  style="padding-block: {{ section.settings.padding_y }}px;"
+  aria-hidden="true"
+>
+  <div class="{% if section.settings.full_width %}w-full{% else %}page-width{% endif %}">
+    <hr class="theme-block-divider" style="border-top-width: {{ section.settings.thickness }}px; opacity: {{ section.settings.opacity | times: 0.01 }};">
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Divider",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false },
+    { "type": "range", "id": "thickness", "label": "Thickness", "min": 1, "max": 4, "step": 1, "unit": "px", "default": 1 },
+    { "type": "range", "id": "opacity", "label": "Opacity", "min": 10, "max": 100, "step": 10, "unit": "%", "default": 100 },
+    { "type": "range", "id": "padding_y", "label": "Vertical padding", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 16 }
+  ],
+  "presets": [{ "name": "Divider" }]
+}
+{% endschema %}

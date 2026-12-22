@@ -1,31 +1,64 @@
 {%- comment -%}
   Section: announcement-bar
-  Dismissible announcement bar with multiple messages support.
-  Placed in header-group for section everywhere support.
+  Dismissible announcement bar with multi-message rotation and custom color override.
 {%- endcomment -%}
+
+{%- liquid
+  assign custom_style = ''
+  if section.settings.override_colors
+    assign custom_style = 'background-color: ' | append: section.settings.custom_bg | append: '; color: ' | append: section.settings.custom_text | append: ';'
+  endif
+-%}
 
 {%- if section.blocks.size > 0 -%}
 <div
   class="announcement-bar"
+  style="{{ custom_style }}"
   role="region"
   aria-label="{{ 'sections.announcement_bar.label' | t }}"
-  x-data="{ visible: true }"
+  x-data="{
+    visible: true,
+    active: 0,
+    total: {{ section.blocks.size }},
+    init() {
+      if (this.total > 1 && {{ section.settings.auto_rotate | json }}) {
+        setInterval(() => { this.active = (this.active + 1) % this.total; }, 4500);
+      }
+    },
+    prev() { this.active = (this.active - 1 + this.total) % this.total; },
+    next() { this.active = (this.active + 1) % this.total; }
+  }"
   x-show="visible"
   x-transition
 >
   <div class="page-width announcement-bar__inner">
-    {%- if section.blocks.size == 1 -%}
-      {%- assign block = section.blocks[0] -%}
-      <p class="announcement-bar__message">
-        {%- if block.settings.link != blank -%}
-          <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
-        {%- else -%}
-          {{ block.settings.text | escape }}
-        {%- endif -%}
-      </p>
-    {%- else -%}
-      {%- comment -%} TODO: Implement carousel for multiple messages {%- endcomment -%}
-      <p class="announcement-bar__message">{{ section.blocks[0].settings.text | escape }}</p>
+    {%- if section.blocks.size > 1 -%}
+      <button type="button" class="announcement-bar__nav btn-ghost" @click="prev()" aria-label="Previous announcement">
+        {%- render 'icon-system', icon: 'chevron-left', size: 14 -%}
+      </button>
+    {%- endif -%}
+
+    <div class="announcement-bar__messages">
+      {%- for block in section.blocks -%}
+        <p
+          class="announcement-bar__message"
+          x-show="active === {{ forloop.index0 }}"
+          {% unless forloop.first %}x-cloak{% endunless %}
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+          {%- else -%}
+            {{ block.settings.text | escape }}
+          {%- endif -%}
+        </p>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.blocks.size > 1 -%}
+      <button type="button" class="announcement-bar__nav btn-ghost" @click="next()" aria-label="Next announcement">
+        {%- render 'icon-system', icon: 'chevron-right', size: 14 -%}
+      </button>
     {%- endif -%}
 
     {%- if section.settings.show_close -%}
@@ -47,30 +80,20 @@
   "name": "Announcement bar",
   "class": "section-announcement-bar",
   "settings": [
-    {
-      "type": "checkbox",
-      "id": "show_close",
-      "label": "Show close button",
-      "default": true
-    }
+    { "type": "checkbox", "id": "auto_rotate", "label": "Auto-rotate announcements", "default": true },
+    { "type": "checkbox", "id": "show_close", "label": "Show close button", "default": true },
+    { "type": "checkbox", "id": "override_colors", "label": "Override bar colors", "default": false },
+    { "type": "color", "id": "custom_bg", "label": "Background color", "default": "#111111" },
+    { "type": "color", "id": "custom_text", "label": "Text color", "default": "#ffffff" }
   ],
   "blocks": [
     {
       "type": "announcement",
       "name": "Announcement",
-      "limit": 3,
+      "limit": 5,
       "settings": [
-        {
-          "type": "text",
-          "id": "text",
-          "label": "Text",
-          "default": "Announce something here"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Link"
-        }
+        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping on orders over $75" },
+        { "type": "url", "id": "link", "label": "Link" }
       ]
     }
   ],

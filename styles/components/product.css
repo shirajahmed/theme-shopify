@@ -49,10 +49,11 @@
 
 .product-gallery__main {
   position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: var(--radius-lg);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-card, var(--radius-lg));
   overflow: hidden;
-  background: rgb(var(--color-border) / 30%);
+  background: rgb(var(--color-surface));
+  border: 1px solid rgb(var(--color-border) / 60%);
 }
 
 .product-gallery__slide {
@@ -63,7 +64,8 @@
 .product-gallery__image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 1rem;
 }
 
 .product-gallery__thumbnails {

@@ -43,7 +43,7 @@
   </head>
 
   <body
-    class="template-{{ template.name }} {% if template.suffix %}template-{{ template.name }}-{{ template.suffix }}{% endif %}"
+    class="template-{{ template.name }} {% if template.suffix %}template-{{ template.name }}-{{ template.suffix }}{% endif %} btn-style--{{ settings.button_style | default: 'solid' }}"
     x-data
   >
     {%- comment -%} Skip-to-content: WCAG 2.4.1 requirement {%- endcomment -%}
@@ -66,6 +66,6 @@
     {%- section 'predictive-search' -%}
 
     {%- comment -%} Quick view modal portal {%- endcomment -%}
-    <div id="quick-view-portal" aria-live="polite"></div>
+    {%- section 'quick-view' -%}
   </body>
 </html>

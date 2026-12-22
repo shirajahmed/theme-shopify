@@ -1,0 +1,69 @@
+{%- comment -%} Theme Block: group — Horizon-style nested container block {%- endcomment -%}
+{%- liquid
+  assign bg_style = ''
+  if block.settings.show_background
+    assign bg_style = 'background-color: ' | append: block.settings.bg_color | append: '; padding: ' | append: block.settings.padding | append: 'px; border-radius: ' | append: block.settings.border_radius | append: 'px;'
+  endif
+  if block.settings.show_border
+    assign bg_style = bg_style | append: ' border: 1px solid rgb(var(--color-border));'
+  endif
+-%}
+
+<div
+  class="theme-block-group theme-block-group--{{ block.settings.direction }}"
+  style="gap: {{ block.settings.gap }}px; align-items: {{ block.settings.align }}; justify-content: {{ block.settings.justify }}; {{ bg_style }}"
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Group",
+  "settings": [
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Layout direction",
+      "options": [
+        { "value": "column", "label": "Vertical (column)" },
+        { "value": "row", "label": "Horizontal (row)" }
+      ],
+      "default": "column"
+    },
+    { "type": "range", "id": "gap", "label": "Gap between blocks", "min": 0, "max": 48, "step": 4, "unit": "px", "default": 16 },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Cross-axis alignment",
+      "options": [
+        { "value": "stretch", "label": "Stretch" },
+        { "value": "flex-start", "label": "Start" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "End" }
+      ],
+      "default": "stretch"
+    },
+    {
+      "type": "select",
+      "id": "justify",
+      "label": "Main-axis alignment",
+      "options": [
+        { "value": "flex-start", "label": "Start" },
+        { "value": "center", "label": "Center" },
+        { "value": "space-between", "label": "Space between" }
+      ],
+      "default": "flex-start"
+    },
+    { "type": "checkbox", "id": "show_background", "label": "Show background & padding", "default": false },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#f6f6f6" },
+    { "type": "range", "id": "padding", "label": "Padding", "min": 0, "max": 48, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "border_radius", "label": "Corner radius", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 4 },
+    { "type": "checkbox", "id": "show_border", "label": "Show border", "default": false }
+  ],
+  "blocks": [
+    { "type": "@theme" }
+  ],
+  "presets": [{ "name": "Group" }]
+}
+{% endschema %}

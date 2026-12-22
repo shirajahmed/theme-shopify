@@ -1,25 +1,49 @@
 /* Badge component */
 
+.product-badges {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.2em 0.6em;
-  font-size: 0.75rem;
+  padding: 0.28em 0.65em;
+  font-family: var(--font-accent-family, var(--font-body-family));
+  font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1;
   border-radius: var(--radius-full);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+}
+
+.product-badges--square .badge {
+  border-radius: 0;
+}
+
+.product-badges--rounded .badge {
+  border-radius: 4px;
+}
+
+.product-badges--pill .badge {
+  border-radius: var(--radius-full);
 }
 
 .badge-sale {
-  background: rgb(var(--color-error));
-  color: #fff;
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-background));
 }
 
 .badge-new {
-  background: rgb(var(--color-success));
-  color: #fff;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  border: 1px solid rgb(var(--color-border));
 }
 
 .badge-sold-out {

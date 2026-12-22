@@ -1,0 +1,107 @@
+{%- comment -%}
+  Section: custom-blocks
+  Horizon-style flexible Theme Blocks section with color overrides and layout options.
+{%- endcomment -%}
+
+{%- liquid
+  assign scheme_class = 'section-scheme--' | append: section.settings.color_scheme
+  assign custom_style = ''
+  if section.settings.override_colors
+    assign custom_style = 'background-color: ' | append: section.settings.custom_bg | append: '; color: ' | append: section.settings.custom_text | append: ';'
+  endif
+-%}
+
+<section
+  class="custom-blocks {{ scheme_class }}"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; {{ custom_style }}"
+>
+  <div class="{% if section.settings.narrow_width %}narrow-width{% else %}page-width{% endif %}">
+    <div class="custom-blocks__layout custom-blocks__layout--{{ section.settings.layout }}">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Flexible blocks",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "stack", "label": "Vertical stack" },
+        { "value": "2-col", "label": "2 columns" },
+        { "value": "3-col", "label": "3 columns" }
+      ],
+      "default": "stack"
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow_width",
+      "label": "Use narrow reading width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "default", "label": "White" },
+        { "value": "surface", "label": "Light gray" },
+        { "value": "dark", "label": "Black (inverted)" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "checkbox",
+      "id": "override_colors",
+      "label": "Override theme colors for this section",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "custom_bg",
+      "label": "Custom background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "custom_text",
+      "label": "Custom text color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Flexible blocks"
+    }
+  ]
+}
+{% endschema %}

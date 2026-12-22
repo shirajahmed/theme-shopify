@@ -1,0 +1,52 @@
+{%- comment -%} Theme Block: button {%- endcomment -%}
+<div class="theme-block-button text-{{ block.settings.alignment | default: 'left' }}" {{ block.shopify_attributes }}>
+  <a
+    href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+    class="btn btn-{{ block.settings.variant | default: 'primary' }}"
+  >
+    {{ block.settings.label | escape }}
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "Button",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "variant",
+      "label": "Button variant",
+      "options": [
+        { "value": "primary", "label": "Solid primary" },
+        { "value": "secondary", "label": "Outline" },
+        { "value": "soft", "label": "Soft surface" },
+        { "value": "ghost", "label": "Minimal / Ghost" }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [{ "name": "Button" }]
+}
+{% endschema %}

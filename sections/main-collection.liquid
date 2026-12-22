@@ -12,7 +12,7 @@
     {%- if collection.description != blank -%}
       <div class="rte">{{ collection.description }}</div>
     {%- endif -%}
-    <p class="collection-header__count">{{ collection.products_count }} {{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
+    <p class="collection-header__count">{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
   </div>
 
   <div class="collection-layout">
@@ -22,7 +22,7 @@
     </aside>
 
     {%- comment -%} Main content {%- endcomment -%}
-    <div>
+    <div id="main-collection-wrapper">
       <div class="collection-toolbar">
         <button type="button" class="btn btn-secondary collection-filters__mobile-btn" @click="toggleMobileFilters()">
           {%- render 'icon-system', icon: 'menu', size: 16 -%}
@@ -83,9 +83,9 @@
   </div>
 
   {%- comment -%} Mobile filter drawer {%- endcomment -%}
-  <div class="collection-filters__drawer" x-show="mobileOpen" @keydown.escape.window="mobileOpen = false">
+  <div class="collection-filters__drawer" x-show="mobileOpen" x-cloak @keydown.escape.window="mobileOpen = false">
     <div class="collection-filters__drawer-overlay" @click="mobileOpen = false" aria-hidden="true"></div>
-    <div class="collection-filters__drawer-panel" x-trap="mobileOpen">
+    <div class="collection-filters__drawer-panel">
       <div class="collection-filters__drawer-header">
         <h2 class="collection-filters__title">{{ 'collections.filters.title' | t }}</h2>
         <button type="button" class="btn-ghost" @click="mobileOpen = false" aria-label="{{ 'accessibility.close' | t }}">

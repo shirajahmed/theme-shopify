@@ -25,22 +25,23 @@ See [docs/DEVELOPMENT_WORKFLOW.md](docs/DEVELOPMENT_WORKFLOW.md) for full setup.
 
 ## Documentation
 
-| Document                                                                        | Description              |
-| ------------------------------------------------------------------------------- | ------------------------ |
-| [THEME_ARCHITECTURE.md](docs/THEME_ARCHITECTURE.md)                             | Architecture overview    |
-| [CORE_WEB_VITALS_STRATEGY.md](docs/CORE_WEB_VITALS_STRATEGY.md)                 | Performance strategy     |
-| [SEO_STRATEGY.md](docs/SEO_STRATEGY.md)                                         | SEO implementation       |
-| [ACCESSIBILITY_GUIDE.md](docs/ACCESSIBILITY_GUIDE.md)                           | WCAG compliance guide    |
-| [PERFORMANCE_GUIDE.md](docs/PERFORMANCE_GUIDE.md)                               | Performance optimization |
-| [COMPONENT_GUIDELINES.md](docs/COMPONENT_GUIDELINES.md)                         | Component patterns       |
-| [SECTION_GUIDELINES.md](docs/SECTION_GUIDELINES.md)                             | Section architecture     |
-| [CODING_STANDARDS.md](docs/CODING_STANDARDS.md)                                 | Code style guide         |
-| [SHOPIFY_THEME_STORE_REQUIREMENTS.md](docs/SHOPIFY_THEME_STORE_REQUIREMENTS.md) | Store submission guide   |
-| [DEVELOPMENT_WORKFLOW.md](docs/DEVELOPMENT_WORKFLOW.md)                         | Dev setup & workflow     |
-| [DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md)                                 | Deployment process       |
-| [RESPONSIVE_DESIGN_GUIDE.md](docs/RESPONSIVE_DESIGN_GUIDE.md)                   | Responsive patterns      |
-| [IMAGE_OPTIMIZATION_GUIDE.md](docs/IMAGE_OPTIMIZATION_GUIDE.md)                 | Image best practices     |
-| [ASSET_LOADING_STRATEGY.md](docs/ASSET_LOADING_STRATEGY.md)                     | JS/CSS loading strategy  |
+| Document                                                                        | Description                        |
+| ------------------------------------------------------------------------------- | ---------------------------------- |
+| [MASTER_PRODUCTION_ROADMAP.md](docs/MASTER_PRODUCTION_ROADMAP.md)               | Full market release & feature plan |
+| [THEME_ARCHITECTURE.md](docs/THEME_ARCHITECTURE.md)                             | Architecture overview              |
+| [CORE_WEB_VITALS_STRATEGY.md](docs/CORE_WEB_VITALS_STRATEGY.md)                 | Performance strategy               |
+| [SEO_STRATEGY.md](docs/SEO_STRATEGY.md)                                         | SEO implementation                 |
+| [ACCESSIBILITY_GUIDE.md](docs/ACCESSIBILITY_GUIDE.md)                           | WCAG compliance guide              |
+| [PERFORMANCE_GUIDE.md](docs/PERFORMANCE_GUIDE.md)                               | Performance optimization           |
+| [COMPONENT_GUIDELINES.md](docs/COMPONENT_GUIDELINES.md)                         | Component patterns                 |
+| [SECTION_GUIDELINES.md](docs/SECTION_GUIDELINES.md)                             | Section architecture               |
+| [CODING_STANDARDS.md](docs/CODING_STANDARDS.md)                                 | Code style guide                   |
+| [SHOPIFY_THEME_STORE_REQUIREMENTS.md](docs/SHOPIFY_THEME_STORE_REQUIREMENTS.md) | Store submission guide             |
+| [DEVELOPMENT_WORKFLOW.md](docs/DEVELOPMENT_WORKFLOW.md)                         | Dev setup & workflow               |
+| [DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md)                                 | Deployment process                 |
+| [RESPONSIVE_DESIGN_GUIDE.md](docs/RESPONSIVE_DESIGN_GUIDE.md)                   | Responsive patterns                |
+| [IMAGE_OPTIMIZATION_GUIDE.md](docs/IMAGE_OPTIMIZATION_GUIDE.md)                 | Image best practices               |
+| [ASSET_LOADING_STRATEGY.md](docs/ASSET_LOADING_STRATEGY.md)                     | JS/CSS loading strategy            |
 
 ## Tech Stack
 

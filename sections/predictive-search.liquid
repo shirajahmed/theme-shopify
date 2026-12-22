@@ -8,6 +8,7 @@
   aria-label="{{ 'general.search.search' | t }}"
   x-data="predictiveSearch"
   x-show="open"
+  x-cloak
   @search-open.window="open = true; $nextTick(() => $refs.searchInput.focus())"
   @keydown.escape.window="close()"
 >

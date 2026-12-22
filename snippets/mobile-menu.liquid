@@ -10,13 +10,24 @@
   role="dialog"
   aria-modal="true"
   aria-label="{{ 'accessibility.main_menu' | t }}"
-  x-data="{ open: false }"
+  x-data="{
+    open: false,
+    openMenu() {
+      this.open = true;
+      document.body.style.overflow = 'hidden';
+      this.$nextTick(() => this.$refs.closeBtn?.focus());
+    },
+    closeMenu() {
+      this.open = false;
+      document.body.style.overflow = '';
+    }
+  }"
   x-show="open"
-  @mobile-menu-open.window="open = true"
-  @keydown.escape.window="open = false"
-  x-trap.noscroll="open"
+  x-cloak
+  @mobile-menu-open.window="openMenu()"
+  @keydown.escape.window="closeMenu()"
 >
-  <div class="mobile-menu__overlay" @click="open = false" aria-hidden="true"></div>
+  <div class="mobile-menu__overlay" @click="closeMenu()" aria-hidden="true"></div>
 
   <div class="mobile-menu__panel">
     <div class="mobile-menu__header">
@@ -24,7 +35,8 @@
       <button
         type="button"
         class="mobile-menu__close btn-ghost"
-        @click="open = false"
+        x-ref="closeBtn"
+        @click="closeMenu()"
         aria-label="{{ 'accessibility.close' | t }}"
       >
         {%- render 'icon-system', icon: 'close' -%}

@@ -1,0 +1,74 @@
+{%- comment -%} Section: marquee — Infinite scrolling announcement / brand ticker {%- endcomment -%}
+{%- liquid
+  assign scheme_class = 'section-scheme--' | append: section.settings.color_scheme
+  assign custom_style = ''
+  if section.settings.override_colors
+    assign custom_style = 'background-color: ' | append: section.settings.custom_bg | append: '; color: ' | append: section.settings.custom_text | append: ';'
+  endif
+-%}
+
+<section
+  class="marquee-section {{ scheme_class }} {% if section.settings.pause_on_hover %}marquee-section--pause{% endif %}"
+  style="--marquee-speed: {{ section.settings.speed }}s; padding-block: {{ section.settings.padding_y }}px; {{ custom_style }}"
+  aria-label="Scrolling announcement"
+>
+  <div class="marquee-section__track">
+    {%- for loop_copy in (1..2) -%}
+      <div class="marquee-section__group" {% if loop_copy == 2 %}aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}
+          <span class="marquee-section__item" {{ block.shopify_attributes }}>
+            {{ block.settings.text | escape }}
+          </span>
+          <span class="marquee-section__sep" aria-hidden="true">{{ section.settings.separator | escape }}</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "tag": "section",
+  "settings": [
+    { "type": "range", "id": "speed", "label": "Scroll duration (seconds)", "min": 10, "max": 60, "step": 5, "unit": "s", "default": 25 },
+    { "type": "checkbox", "id": "pause_on_hover", "label": "Pause on hover", "default": true },
+    { "type": "text", "id": "separator", "label": "Item separator", "default": "•" },
+    { "type": "range", "id": "padding_y", "label": "Vertical padding", "min": 8, "max": 40, "step": 4, "unit": "px", "default": 16 },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "dark", "label": "Black (inverted)" },
+        { "value": "surface", "label": "Light gray" },
+        { "value": "default", "label": "White" }
+      ],
+      "default": "dark"
+    },
+    { "type": "checkbox", "id": "override_colors", "label": "Override theme colors", "default": false },
+    { "type": "color", "id": "custom_bg", "label": "Custom background", "default": "#111111" },
+    { "type": "color", "id": "custom_text", "label": "Custom text color", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Ticker item",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Free Express Shipping Over $75" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Free Express Shipping" } },
+        { "type": "item", "settings": { "text": "30-Day Easy Returns" } },
+        { "type": "item", "settings": { "text": "New Collection Available" } },
+        { "type": "item", "settings": { "text": "Crafted With Care" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

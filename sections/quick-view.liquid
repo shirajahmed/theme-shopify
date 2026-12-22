@@ -8,6 +8,7 @@
   aria-label="{{ 'products.product.quick_view' | t }}"
   x-data="quickView"
   x-show="open"
+  x-cloak
   @quick-view-open.window="openQuickView($event.detail.url, $event.detail.trigger)"
   @keydown.escape.window="closeQuickView()"
 >
@@ -24,7 +25,7 @@
     <div class="quick-view-modal__loading" x-show="loading">
       {%- render 'loading-spinner' -%}
     </div>
-    <div x-show="!loading" x-html="html"></div>
+    <div class="quick-view-modal__body" x-show="!loading" x-html="html"></div>
   </div>
 </div>
 
