@@ -36,8 +36,19 @@
           alt: shop.name,
           loading: 'eager',
           widths: '200, 400',
-          sizes: '200px'
+          sizes: '200px',
+          class: 'header__logo-img header__logo-img--light'
         -%}
+        {%- if section.settings.logo_dark -%}
+          {%- render 'responsive-image',
+            image: section.settings.logo_dark,
+            alt: shop.name,
+            loading: 'eager',
+            widths: '200, 400',
+            sizes: '200px',
+            class: 'header__logo-img header__logo-img--dark'
+          -%}
+        {%- endif -%}
       {%- else -%}
         <span class="header__logo-text">{{ shop.name }}</span>
       {%- endif -%}
@@ -52,6 +63,10 @@
 
     {%- comment -%} Header actions {%- endcomment -%}
     <div class="header__actions">
+      {%- if settings.show_theme_toggle -%}
+        {%- render 'theme-toggle' -%}
+      {%- endif -%}
+
       {%- if show_search -%}
         <button
           type="button"
@@ -100,7 +115,12 @@
     {
       "type": "image_picker",
       "id": "logo",
-      "label": "Logo image"
+      "label": "Logo image (Light mode)"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_dark",
+      "label": "Logo image (Dark mode)"
     },
     {
       "type": "range",

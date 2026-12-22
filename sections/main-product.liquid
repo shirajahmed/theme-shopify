@@ -70,7 +70,7 @@
               <div class="product__quantity" {{ block.shopify_attributes }}>
                 <label class="field__label sr-only" for="quantity-{{ section.id }}">Quantity</label>
                 <div class="quantity-selector">
-                  <button type="button" class="quantity-selector__btn" aria-label="Decrease quantity" onclick="this.nextElementSibling.stepDown()">
+                  <button type="button" class="quantity-selector__btn" data-qty-minus aria-label="Decrease quantity">
                     {%- render 'icon-system', icon: 'minus', size: 16 -%}
                   </button>
                   <input
@@ -83,7 +83,7 @@
                     class="quantity-selector__input"
                     aria-label="Quantity"
                   >
-                  <button type="button" class="quantity-selector__btn" aria-label="Increase quantity" onclick="this.previousElementSibling.stepUp()">
+                  <button type="button" class="quantity-selector__btn" data-qty-plus aria-label="Increase quantity">
                     {%- render 'icon-system', icon: 'plus', size: 16 -%}
                   </button>
                 </div>
@@ -178,6 +178,14 @@
   const btn = document.getElementById('product-atc-btn');
   if (!form || !btn) return;
 
+  const qtyInputEl = document.getElementById('quantity-{{ section.id }}');
+  document.querySelector('[data-qty-minus]')?.addEventListener('click', function() {
+    if (qtyInputEl) qtyInputEl.stepDown();
+  });
+  document.querySelector('[data-qty-plus]')?.addEventListener('click', function() {
+    if (qtyInputEl) qtyInputEl.stepUp();
+  });
+
   document.querySelectorAll('.product__option-btn').forEach(function(optBtn) {
     optBtn.addEventListener('click', function() {
       const pos = this.dataset.optionPosition;
@@ -223,6 +231,8 @@
         })
       });
       if (!res.ok) throw new Error('Add to cart failed');
+      const itemData = await res.json();
+      window.__theme?.emit('cart:added', itemData);
       window.dispatchEvent(new CustomEvent('cart-open'));
     } catch (err) {
       btn.textContent = 'Error — try again';

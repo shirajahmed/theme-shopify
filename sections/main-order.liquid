@@ -1,0 +1,56 @@
+{%- comment -%} Section: main-order — Individual customer order detail {%- endcomment -%}
+<div class="page-width section-spacing">
+  <div class="cart-page__header">
+    <h1>{{ 'customer.order.title' | t: name: order.name }}</h1>
+    <a href="{{ routes.account_url }}" class="btn btn-secondary btn-sm">{{ 'customer.account.return' | t }}</a>
+  </div>
+
+  <p>{{ order.created_at | date: format: 'abbreviated_date' }}</p>
+
+  <div class="account-grid">
+    <div class="ui-table-wrap">
+      <table class="ui-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for line_item in order.line_items -%}
+            <tr>
+              <td>{{ line_item.title | escape }}</td>
+              <td>{{ line_item.quantity }}</td>
+              <td>{{ line_item.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2"><strong>{{ 'sections.cart.subtotal' | t }}</strong></td>
+            <td>{{ order.line_items_subtotal_price | money }}</td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>{{ 'customer.orders.total' | t }}</strong></td>
+            <td><strong>{{ order.total_net_amount | money }}</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <aside class="ui-paper">
+      <h3>{{ 'customer.order.shipping_address' | t }}</h3>
+      {{ order.shipping_address | format_address }}
+      <h3>{{ 'customer.order.billing_address' | t }}</h3>
+      {{ order.billing_address | format_address }}
+    </aside>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer order",
+  "settings": []
+}
+{% endschema %}

@@ -34,7 +34,7 @@
                         value="{{ value.value }}"
                         {% if value.active %}checked{% endif %}
                         {% if value.count == 0 and value.active == false %}disabled{% endif %}
-                        onchange="this.closest('form').dispatchEvent(new Event('filter-change', {bubbles:true}))"
+                        @change="applyFilters($el.closest('form'))"
                       >
                       <span>{{ value.label }}</span>
                       <span class="ml-auto text-xs text-muted">({{ value.count }})</span>
@@ -56,7 +56,7 @@
                     max="{{ filter.range_max | divided_by: 100 | ceil }}"
                     placeholder="0"
                     class="field__input"
-                    onchange="this.closest('form').dispatchEvent(new Event('filter-change', {bubbles:true}))"
+                    @change="applyFilters($el.closest('form'))"
                   >
                 </div>
                 <span>–</span>
@@ -71,7 +71,7 @@
                     max="{{ filter.range_max | divided_by: 100 | ceil }}"
                     placeholder="{{ filter.range_max | divided_by: 100 | ceil }}"
                     class="field__input"
-                    onchange="this.closest('form').dispatchEvent(new Event('filter-change', {bubbles:true}))"
+                    @change="applyFilters($el.closest('form'))"
                   >
                 </div>
               </div>

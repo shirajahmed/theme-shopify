@@ -48,3 +48,18 @@
   --z-modal: 400;
   --z-toast: 500;
 }
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-primary: 255 255 255;
+  --color-secondary: 163 163 163;
+  --color-accent: 255 255 255;
+  --color-background: 11 11 12;
+  --color-surface: 22 22 24;
+  --color-foreground: 245 245 245;
+  --color-muted: 163 163 163;
+  --color-border: 38 38 41;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 35%);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 45%);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 55%);
+}

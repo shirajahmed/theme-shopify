@@ -20,6 +20,12 @@
       "next": "Suivant",
       "page": "Page {{ number }}",
       "current_page": "Page {{ number }}, page actuelle"
+    },
+    "password_page": {
+      "opening_soon": "Ouverture prochaine",
+      "login_password_button": "Entrer avec un mot de passe",
+      "login_form_password_label": "Mot de passe",
+      "login_form_submit": "Entrer"
     }
   },
   "accessibility": {
@@ -92,8 +98,70 @@
     }
   },
   "customer": {
-    "login": { "title": "Connexion" },
-    "account": { "title": "Compte" }
+    "login": {
+      "title": "Connexion",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "sign_in": "Se connecter",
+      "forgot_password": "Mot de passe oublié ?",
+      "create_account": "Créer un compte"
+    },
+    "recover_password": {
+      "title": "Réinitialiser votre mot de passe",
+      "subtext": "Nous vous enverrons un e-mail pour réinitialiser votre mot de passe.",
+      "submit": "Envoyer",
+      "cancel": "Annuler"
+    },
+    "register": {
+      "title": "Créer un compte",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Créer"
+    },
+    "account": {
+      "title": "Compte",
+      "details": "Détails du compte",
+      "view_addresses": "Voir les adresses",
+      "return": "Retour aux détails du compte",
+      "log_out": "Déconnexion"
+    },
+    "orders": {
+      "title": "Historique des commandes",
+      "order_number": "Commande",
+      "date": "Date",
+      "payment_status": "Statut du paiement",
+      "fulfillment_status": "Statut de traitement",
+      "total": "Total",
+      "none": "Vous n'avez encore passé aucune commande."
+    },
+    "order": {
+      "title": "Commande {{ name }}",
+      "shipping_address": "Adresse de livraison",
+      "billing_address": "Adresse de facturation"
+    },
+    "addresses": {
+      "title": "Adresses",
+      "add_new": "Ajouter une nouvelle adresse",
+      "add": "Ajouter l'adresse",
+      "default": "Par défaut",
+      "delete": "Supprimer",
+      "address1": "Adresse",
+      "city": "Ville",
+      "country": "Pays",
+      "zip": "Code postal"
+    },
+    "reset_password": {
+      "title": "Réinitialiser le mot de passe",
+      "password_confirm": "Confirmer le mot de passe",
+      "submit": "Réinitialiser"
+    },
+    "activate_account": {
+      "title": "Activer le compte",
+      "submit": "Activer le compte",
+      "cancel": "Refuser l'invitation"
+    }
   },
   "404": {
     "title": "Page non trouvée",

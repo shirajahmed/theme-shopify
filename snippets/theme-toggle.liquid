@@ -1,0 +1,21 @@
+{%- comment -%}
+  Snippet: theme-toggle
+  Accessible Dark / Light mode toggle button & switch.
+{%- endcomment -%}
+
+<button
+  type="button"
+  class="header__action-btn btn-ghost theme-toggle"
+  x-data
+  @click="$store.theme.toggle()"
+  :aria-label="$store.theme.resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+  :aria-pressed="($store.theme.resolved === 'dark').toString()"
+  title="Toggle color theme"
+>
+  <span x-show="$store.theme.resolved === 'dark'" x-cloak>
+    {%- render 'icon-system', icon: 'sun', size: 20 -%}
+  </span>
+  <span x-show="$store.theme.resolved !== 'dark'">
+    {%- render 'icon-system', icon: 'moon', size: 20 -%}
+  </span>
+</button>

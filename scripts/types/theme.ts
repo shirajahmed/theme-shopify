@@ -48,6 +48,9 @@ declare global {
     __theme: {
       announceToScreenReader: (msg: string, priority?: 'polite' | 'assertive') => void;
       initFocusTrap: (el: HTMLElement) => () => void;
+      on: (event: string, handler: (detail?: unknown) => void) => () => void;
+      emit: (event: string, detail?: unknown) => void;
+      mq: (query: string) => boolean;
     };
     Shopify: {
       shop: string;

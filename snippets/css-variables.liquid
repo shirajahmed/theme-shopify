@@ -6,7 +6,9 @@
 -%}
 
 {%- style -%}
-  :root {
+  :root,
+  [data-theme='light'] {
+    color-scheme: light;
     --color-primary: {{ settings.color_primary.red | default: 17 }} {{ settings.color_primary.green | default: 17 }} {{ settings.color_primary.blue | default: 17 }};
     --color-secondary: {{ settings.color_secondary.red | default: 82 }} {{ settings.color_secondary.green | default: 82 }} {{ settings.color_secondary.blue | default: 82 }};
     --color-accent: {{ settings.color_accent.red | default: 17 }} {{ settings.color_accent.green | default: 17 }} {{ settings.color_accent.blue | default: 17 }};
@@ -36,6 +38,17 @@
     --font-accent-weight: {{ font_accent.weight }};
     {%- endif -%}
     --font-body-size: {{ settings.font_body_size | default: 16 }}px;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --color-primary: {{ settings.dark_color_primary.red | default: 255 }} {{ settings.dark_color_primary.green | default: 255 }} {{ settings.dark_color_primary.blue | default: 255 }};
+    --color-secondary: {{ settings.dark_color_secondary.red | default: 163 }} {{ settings.dark_color_secondary.green | default: 163 }} {{ settings.dark_color_secondary.blue | default: 163 }};
+    --color-accent: {{ settings.dark_color_accent.red | default: 255 }} {{ settings.dark_color_accent.green | default: 255 }} {{ settings.dark_color_accent.blue | default: 255 }};
+    --color-background: {{ settings.dark_color_background.red | default: 11 }} {{ settings.dark_color_background.green | default: 11 }} {{ settings.dark_color_background.blue | default: 12 }};
+    --color-surface: {{ settings.dark_color_surface.red | default: 22 }} {{ settings.dark_color_surface.green | default: 22 }} {{ settings.dark_color_surface.blue | default: 24 }};
+    --color-foreground: {{ settings.dark_color_foreground.red | default: 245 }} {{ settings.dark_color_foreground.green | default: 245 }} {{ settings.dark_color_foreground.blue | default: 245 }};
+    --color-border: {{ settings.dark_color_border.red | default: 38 }} {{ settings.dark_color_border.green | default: 38 }} {{ settings.dark_color_border.blue | default: 41 }};
   }
 {%- endstyle -%}
 

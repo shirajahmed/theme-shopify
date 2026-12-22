@@ -1,0 +1,29 @@
+{%- comment -%}
+  Snippet: ui-alert
+  Reusable Alert banner (info, success, warning, error).
+  Usage: {%- render 'ui-alert', variant: 'success', title: 'Saved', message: 'Updated.' -%}
+{%- endcomment -%}
+
+{%- assign variant = variant | default: 'info' -%}
+<div class="ui-alert ui-alert--{{ variant }}" role="alert">
+  <div class="ui-alert__icon">
+    {%- case variant -%}
+      {%- when 'success' -%}
+        {%- render 'icon-system', icon: 'check', size: 18 -%}
+      {%- when 'warning' -%}
+        {%- render 'icon-system', icon: 'alert-triangle', size: 18 -%}
+      {%- when 'error' -%}
+        {%- render 'icon-system', icon: 'alert-circle', size: 18 -%}
+      {%- else -%}
+        {%- render 'icon-system', icon: 'info', size: 18 -%}
+    {%- endcase -%}
+  </div>
+  <div class="ui-alert__content">
+    {%- if title != blank -%}
+      <strong class="ui-alert__title">{{ title | escape }}</strong>
+    {%- endif -%}
+    {%- if message != blank -%}
+      <div class="ui-alert__message">{{ message }}</div>
+    {%- endif -%}
+  </div>
+</div>

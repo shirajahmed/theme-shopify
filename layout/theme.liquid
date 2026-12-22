@@ -25,6 +25,25 @@
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endif -%}
 
+    {%- comment -%} Zero-FOUC Color Scheme Initialization (Light / Dark / System) {%- endcomment -%}
+    <script>
+      (function () {
+        var d = document.documentElement;
+        var defMode = {{ settings.default_color_mode | default: 'light' | json }};
+        var saved = null;
+        try { saved = localStorage.getItem('apex-theme'); } catch (e) {}
+        var mode = saved || defMode;
+        var resolved =
+          mode === 'system'
+            ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : mode;
+        d.dataset.themeMode = mode;
+        d.dataset.theme = resolved;
+      })();
+    </script>
+
     {{ 'theme.css' | asset_url | stylesheet_tag }}
 
     {%- comment -%} Design tokens injected from theme settings {%- endcomment -%}
@@ -65,7 +84,9 @@
     {%- comment -%} Predictive search overlay {%- endcomment -%}
     {%- section 'predictive-search' -%}
 
-    {%- comment -%} Quick view modal portal {%- endcomment -%}
+    {%- comment -%} Quick view modal & global portals {%- endcomment -%}
     {%- section 'quick-view' -%}
+    <div id="modal-portal" aria-live="polite"></div>
+    {%- render 'ui-toast' -%}
   </body>
 </html>

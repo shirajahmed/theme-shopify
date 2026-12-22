@@ -31,7 +31,7 @@
 
         <div class="collection-sort">
           <label for="sort-by" class="sr-only">Sort by</label>
-          <select id="sort-by" name="sort_by" onchange="window.location.search = '?sort_by=' + this.value">
+          <select id="sort-by" name="sort_by" @change="onSortChange($event.target.value)">
             {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
             {%- for option in collection.sort_options -%}
               <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>

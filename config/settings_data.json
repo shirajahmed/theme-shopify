@@ -1,5 +1,7 @@
 {
   "current": {
+    "default_color_mode": "light",
+    "show_theme_toggle": true,
     "color_primary": "#111111",
     "color_secondary": "#525252",
     "color_accent": "#111111",
@@ -7,6 +9,13 @@
     "color_surface": "#f6f6f6",
     "color_foreground": "#111111",
     "color_border": "#e5e5e5",
+    "dark_color_primary": "#ffffff",
+    "dark_color_secondary": "#a3a3a3",
+    "dark_color_accent": "#ffffff",
+    "dark_color_background": "#0b0b0c",
+    "dark_color_surface": "#161618",
+    "dark_color_foreground": "#f5f5f5",
+    "dark_color_border": "#262629",
     "font_heading": "assistant_n6",
     "font_body": "assistant_n4",
     "font_accent": "assistant_n5",

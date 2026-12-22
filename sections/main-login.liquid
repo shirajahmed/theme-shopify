@@ -1,0 +1,63 @@
+{%- comment -%} Section: main-login — Customer sign in + password recovery {%- endcomment -%}
+<div class="auth-container" x-data="{ recover: window.location.hash === '#recover' }">
+  <div class="ui-paper auth-card" x-show="!recover">
+    <h1 class="auth-card__title">{{ 'customer.login.title' | t }}</h1>
+
+    {%- form 'customer_login', class: 'auth-card__form' -%}
+      {%- if form.errors -%}
+        {%- render 'ui-alert', variant: 'error', message: form.errors | default_errors -%}
+      {%- endif -%}
+
+      <div class="field">
+        <label for="CustomerEmail" class="field__label">{{ 'customer.login.email' | t }}</label>
+        <input type="email" name="customer[email]" id="CustomerEmail" class="field__input" autocomplete="email" required>
+      </div>
+
+      {%- if form.password_needed -%}
+        <div class="field">
+          <label for="CustomerPassword" class="field__label">{{ 'customer.login.password' | t }}</label>
+          <input type="password" name="customer[password]" id="CustomerPassword" class="field__input" autocomplete="current-password" required>
+        </div>
+      {%- endif -%}
+
+      <button type="submit" class="btn btn-primary btn-full">{{ 'customer.login.sign_in' | t }}</button>
+
+      <div class="auth-card__links">
+        <button type="button" @click="recover = true">{{ 'customer.login.forgot_password' | t }}</button>
+        <a href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a>
+      </div>
+    {%- endform -%}
+  </div>
+
+  <div class="ui-paper auth-card" x-show="recover" x-cloak>
+    <h2 class="auth-card__title">{{ 'customer.recover_password.title' | t }}</h2>
+    <p>{{ 'customer.recover_password.subtext' | t }}</p>
+
+    {%- form 'recover_customer_password', class: 'auth-card__form' -%}
+      {%- if form.posted_successfully? -%}
+        {%- render 'ui-alert', variant: 'success', message: 'We sent a password reset link to your email.' -%}
+      {%- endif -%}
+      {%- if form.errors -%}
+        {%- render 'ui-alert', variant: 'error', message: form.errors | default_errors -%}
+      {%- endif -%}
+
+      <div class="field">
+        <label for="RecoverEmail" class="field__label">{{ 'customer.login.email' | t }}</label>
+        <input type="email" name="email" id="RecoverEmail" class="field__input" autocomplete="email" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">{{ 'customer.recover_password.submit' | t }}</button>
+
+      <div class="auth-card__links">
+        <button type="button" @click="recover = false">{{ 'customer.recover_password.cancel' | t }}</button>
+      </div>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer login",
+  "settings": []
+}
+{% endschema %}

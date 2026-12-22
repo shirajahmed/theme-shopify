@@ -1,0 +1,27 @@
+{%- comment -%}
+  Snippet: ui-toast
+  Global Snackbar / Toast notification queue powered by Alpine $store.toast.
+{%- endcomment -%}
+
+<div
+  class="ui-toast-stack"
+  aria-live="polite"
+  aria-atomic="true"
+  x-data
+  x-show="$store.toast.items.length > 0"
+  x-cloak
+>
+  <template x-for="toast in $store.toast.items" :key="toast.id">
+    <div class="ui-toast" :class="'ui-toast--' + toast.variant" role="status">
+      <span class="ui-toast__msg" x-text="toast.message"></span>
+      <button
+        type="button"
+        class="ui-toast__close btn-ghost"
+        @click="$store.toast.dismiss(toast.id)"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {%- render 'icon-system', icon: 'close', size: 14 -%}
+      </button>
+    </div>
+  </template>
+</div>

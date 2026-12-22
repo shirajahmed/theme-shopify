@@ -11,6 +11,27 @@
     "name": "Colors",
     "settings": [
       {
+        "type": "select",
+        "id": "default_color_mode",
+        "label": "Default color mode",
+        "options": [
+          { "value": "light", "label": "Light" },
+          { "value": "dark", "label": "Dark" },
+          { "value": "system", "label": "Auto (match visitor system)" }
+        ],
+        "default": "light"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_theme_toggle",
+        "label": "Show Light / Dark switch in header",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Light mode colors"
+      },
+      {
         "type": "color",
         "id": "color_primary",
         "label": "Primary color",
@@ -51,6 +72,52 @@
         "id": "color_border",
         "label": "Border color",
         "default": "#e5e5e5"
+      },
+      {
+        "type": "header",
+        "content": "Dark mode colors"
+      },
+      {
+        "type": "color",
+        "id": "dark_color_primary",
+        "label": "Dark primary color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "dark_color_secondary",
+        "label": "Dark secondary color",
+        "default": "#a3a3a3"
+      },
+      {
+        "type": "color",
+        "id": "dark_color_accent",
+        "label": "Dark accent color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "dark_color_background",
+        "label": "Dark background",
+        "default": "#0b0b0c"
+      },
+      {
+        "type": "color",
+        "id": "dark_color_surface",
+        "label": "Dark surface background",
+        "default": "#161618"
+      },
+      {
+        "type": "color",
+        "id": "dark_color_foreground",
+        "label": "Dark text color",
+        "default": "#f5f5f5"
+      },
+      {
+        "type": "color",
+        "id": "dark_color_border",
+        "label": "Dark border color",
+        "default": "#262629"
       }
     ]
   },

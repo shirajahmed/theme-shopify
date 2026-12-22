@@ -13,6 +13,14 @@ function registerCollectionFilters() {
       this.mobileOpen = !this.mobileOpen;
     },
 
+    async onSortChange(sortValue: string): Promise<void> {
+      const url = new URL(window.location.href);
+      url.searchParams.set('sort_by', sortValue);
+      history.pushState({}, '', url.toString());
+      this.loading = true;
+      await this.fetchCollection(url.toString());
+    },
+
     async applyFilters(form: HTMLFormElement): Promise<void> {
       this.loading = true;
       this.mobileOpen = false;

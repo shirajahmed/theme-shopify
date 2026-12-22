@@ -1,0 +1,28 @@
+{%- comment -%} Section: main-activate-account {%- endcomment -%}
+<div class="auth-container">
+  <div class="ui-paper auth-card">
+    <h1 class="auth-card__title">{{ 'customer.activate_account.title' | t }}</h1>
+    {%- form 'activate_customer_password', class: 'auth-card__form' -%}
+      {%- if form.errors -%}
+        {%- render 'ui-alert', variant: 'error', message: form.errors | default_errors -%}
+      {%- endif -%}
+      <div class="field">
+        <label for="ActivatePassword" class="field__label">{{ 'customer.login.password' | t }}</label>
+        <input type="password" name="customer[password]" id="ActivatePassword" class="field__input" autocomplete="new-password" required>
+      </div>
+      <div class="field">
+        <label for="ActivatePasswordConfirm" class="field__label">{{ 'customer.reset_password.password_confirm' | t }}</label>
+        <input type="password" name="customer[password_confirmation]" id="ActivatePasswordConfirm" class="field__input" autocomplete="new-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">{{ 'customer.activate_account.submit' | t }}</button>
+      <button type="submit" name="decline" class="btn btn-secondary btn-full">{{ 'customer.activate_account.cancel' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Activate account",
+  "settings": []
+}
+{% endschema %}
