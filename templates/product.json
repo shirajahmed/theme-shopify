@@ -16,13 +16,17 @@
         "title": { "type": "title" },
         "rating": { "type": "rating" },
         "price": { "type": "price" },
+        "inventory": { "type": "inventory" },
         "variant_picker": { "type": "variant_picker" },
+        "selling_plans": { "type": "selling_plans" },
         "quantity_selector": { "type": "quantity_selector" },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": { "show_dynamic_checkout": true }
         },
+        "pickup_availability": { "type": "pickup_availability" },
         "description": { "type": "description" },
+        "rating_breakdown": { "type": "rating_breakdown" },
         "shipping_tab": {
           "type": "collapsible_tab",
           "settings": {
@@ -38,11 +42,15 @@
         "title",
         "rating",
         "price",
+        "inventory",
         "variant_picker",
+        "selling_plans",
         "quantity_selector",
         "buy_buttons",
+        "pickup_availability",
         "wishlist",
         "description",
+        "rating_breakdown",
         "shipping_tab",
         "share"
       ],

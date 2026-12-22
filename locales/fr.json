@@ -46,9 +46,25 @@
   "products": {
     "product": {
       "add_to_cart": "Ajouter au panier",
+      "pre_order": "Précommander",
       "add_short": "Ajouter",
       "sold_out": "Épuisé",
       "choose_options": "Choisir les options",
+      "inventory_in_stock": "En stock, prêt à être expédié",
+      "inventory_low": "Plus que {{ count }} en stock",
+      "one_time_purchase": "Achat unique",
+      "subscribe_save": "S'abonner et économiser",
+      "delivery_frequency": "Fréquence de livraison",
+      "notify_when_available": "Me prévenir lors du réassort",
+      "notify_btn": "M'alerter",
+      "pickup_check_stores": "Vérifier la disponibilité en magasin",
+      "recipient": {
+        "checkbox": "Je souhaite l'envoyer en cadeau",
+        "email_label": "E-mail du destinataire",
+        "name_label": "Nom du destinataire (optionnel)",
+        "message_label": "Message (optionnel)",
+        "send_on_label": "Envoyer le (optionnel)"
+      },
       "quick_view": "Aperçu rapide",
       "wishlist_add": "Ajouter aux favoris",
       "wishlist_saved": "Enregistré dans les favoris",

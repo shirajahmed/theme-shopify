@@ -237,3 +237,222 @@
     grid-column: span 2;
   }
 }
+/* Chunk 5: Swatches, Scarcity, Selling Plans, Recipient, Size Guide, Rating Breakdown & Pickup */
+.product__option-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.product__swatch-btn {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgb(var(--color-foreground) / 25%);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  cursor: pointer;
+  transition:
+    outline-color var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.product__swatch-btn:hover {
+  transform: scale(1.06);
+}
+
+.product__swatch-btn.is-active {
+  outline-color: rgb(var(--color-foreground));
+}
+
+.size-guide__trigger {
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: rgb(var(--color-secondary));
+}
+
+.size-guide__trigger:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.inventory-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.inventory-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background: rgb(var(--color-success));
+}
+
+.inventory-status--low .inventory-dot {
+  background: #d97706;
+}
+
+.inventory-status--out .inventory-dot {
+  background: rgb(var(--color-error));
+}
+
+.product__selling-plans {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.selling-plan-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-input, var(--radius-sm));
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.selling-plan-option:not(.selling-plan-option--sub),
+.selling-plan-option__head {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.selling-plan-option.is-selected {
+  border-color: rgb(var(--color-foreground));
+  background: rgb(var(--color-surface));
+}
+
+.recipient-form {
+  margin-bottom: 1rem;
+}
+
+.recipient-form__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.recipient-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.product__payment-terms {
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  color: rgb(var(--color-secondary));
+}
+
+.product__back-in-stock {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-card, var(--radius-sm));
+  background: rgb(var(--color-surface));
+}
+
+.pickup-availability__summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.pickup-location {
+  padding-block: 1rem;
+  border-bottom: 1px solid rgb(var(--color-border));
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rating-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rating-breakdown__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.rating-breakdown__score {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.rating-breakdown__max,
+.rating-breakdown__count {
+  font-size: 0.875rem;
+  color: rgb(var(--color-muted));
+}
+
+.rating-breakdown__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rating-breakdown__row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.8125rem;
+}
+
+.rating-breakdown__pct {
+  text-align: right;
+  color: rgb(var(--color-muted));
+}
+
+.fit-scale {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(var(--color-border));
+}
+
+.fit-scale__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.fit-scale__track {
+  position: relative;
+  height: 0.375rem;
+  border-radius: var(--radius-full);
+  background: rgb(var(--color-border));
+}
+
+.fit-scale__marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: var(--radius-full);
+  background: rgb(var(--color-primary));
+  border: 2px solid rgb(var(--color-background));
+}
+
+.fit-scale__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  color: rgb(var(--color-muted));
+}

@@ -1,9 +1,20 @@
-{%- comment -%} Section: main-product — Block-based PDP with @app block support {%- endcomment -%}
+{%- comment -%} Section: main-product — Block-based PDP with @app, Swatches, Selling Plans, Shop Pay, Gift Card Recipient, Stock Scarcity, Store Pickup, Size Guide & Pre-Order {%- endcomment -%}
 
 {%- render 'schema-markup' -%}
 {%- render 'breadcrumbs' -%}
 
-{%- assign product_form_id = 'product-form-' | append: section.id -%}
+{%- liquid
+  assign product_form_id = 'product-form-' | append: section.id
+  assign current_variant = product.selected_or_first_available_variant
+  assign is_preorder = false
+  if product.tags contains 'pre-order' or product.metafields.custom.pre_order == true
+    assign is_preorder = true
+  endif
+  assign atc_label = 'products.product.add_to_cart' | t
+  if is_preorder
+    assign atc_label = 'products.product.pre_order' | t
+  endif
+-%}
 
 <div class="product page-width section-spacing">
   <div class="product__grid">
@@ -40,31 +51,144 @@
                 {%- render 'price', product: product -%}
               </div>
 
+            {%- when 'inventory' -%}
+              {%- assign threshold = block.settings.inventory_threshold | default: 10 -%}
+              <div
+                class="product__inventory"
+                data-inventory-block
+                data-threshold="{{ threshold }}"
+                {{ block.shopify_attributes }}
+              >
+                {%- if current_variant.available -%}
+                  {%- if current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= threshold -%}
+                    <span class="inventory-status inventory-status--low">
+                      <span class="inventory-dot"></span>
+                      {{ 'products.product.inventory_low' | t: count: current_variant.inventory_quantity }}
+                    </span>
+                  {%- else -%}
+                    <span class="inventory-status inventory-status--in">
+                      <span class="inventory-dot"></span>
+                      {{ 'products.product.inventory_in_stock' | t }}
+                    </span>
+                  {%- endif -%}
+                {%- else -%}
+                  <span class="inventory-status inventory-status--out">
+                    <span class="inventory-dot"></span>
+                    {{ 'products.product.sold_out' | t }}
+                  </span>
+                {%- endif -%}
+              </div>
+
             {%- when 'variant_picker' -%}
               {%- unless product.has_only_default_variant -%}
                 <div class="product__variants" {{ block.shopify_attributes }}>
                   {%- for option in product.options_with_values -%}
+                    {%- assign opt_lower = option.name | downcase -%}
+                    {%- assign is_color = false -%}
+                    {%- if block.settings.enable_swatches and opt_lower == 'color' or block.settings.enable_swatches and opt_lower == 'colour' -%}
+                      {%- assign is_color = true -%}
+                    {%- endif -%}
+                    {%- assign is_size = false -%}
+                    {%- if opt_lower == 'size' -%}
+                      {%- assign is_size = true -%}
+                    {%- endif -%}
+
                     <div class="product__option">
-                      <label class="field__label">
-                        {{ option.name }}: <strong>{{ option.selected_value }}</strong>
-                      </label>
-                      <div class="product__option-values" role="group" aria-label="{{ option.name }}">
-                        {%- for value in option.values -%}
-                          {%- assign is_active = false -%}
-                          {%- if option.selected_value == value -%}{%- assign is_active = true -%}{%- endif -%}
-                          <button
-                            type="button"
-                            class="product__option-btn {% if is_active %}product__option-btn--active{% endif %}"
-                            data-option-position="{{ option.position }}"
-                            data-value="{{ value | escape }}"
-                            aria-pressed="{{ is_active }}"
-                          >{{ value | escape }}</button>
-                        {%- endfor -%}
+                      <div class="product__option-header">
+                        <label class="field__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
+                          {{ option.name }}: <strong data-option-selected="{{ option.position }}">{{ option.selected_value }}</strong>
+                        </label>
+                        {%- if is_size and block.settings.show_size_guide -%}
+                          {%- render 'size-guide-modal', guide_page: block.settings.size_guide_page, label: block.settings.size_guide_label -%}
+                        {%- endif -%}
                       </div>
+
+                      {%- if block.settings.picker_type == 'dropdown' and is_color == false -%}
+                        <select
+                          id="Option-{{ section.id }}-{{ forloop.index0 }}"
+                          class="field__input product__option-select"
+                          data-option-select="{{ option.position }}"
+                        >
+                          {%- for value in option.values -%}
+                            <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>
+                              {{ value | escape }}
+                            </option>
+                          {%- endfor -%}
+                        </select>
+                      {%- else -%}
+                        <div class="product__option-values" role="group" aria-label="{{ option.name }}">
+                          {%- for value in option.values -%}
+                            {%- assign is_active = false -%}
+                            {%- if option.selected_value == value -%}{%- assign is_active = true -%}{%- endif -%}
+                            {%- if is_color -%}
+                              <button
+                                type="button"
+                                class="product__swatch-btn {% if is_active %}is-active{% endif %}"
+                                data-option-position="{{ option.position }}"
+                                data-value="{{ value | escape }}"
+                                aria-label="{{ option.name }}: {{ value | escape }}"
+                                aria-pressed="{{ is_active }}"
+                                title="{{ value | escape }}"
+                                style="{%- render 'swatch-style', value: value -%}"
+                              ></button>
+                            {%- else -%}
+                              <button
+                                type="button"
+                                class="product__option-btn {% if is_active %}product__option-btn--active{% endif %}"
+                                data-option-position="{{ option.position }}"
+                                data-value="{{ value | escape }}"
+                                aria-pressed="{{ is_active }}"
+                              >{{ value | escape }}</button>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+                      {%- endif -%}
                     </div>
                   {%- endfor -%}
                 </div>
               {%- endunless -%}
+
+            {%- when 'selling_plans' -%}
+              {%- if product.selling_plan_groups.size > 0 -%}
+                <div
+                  class="product__selling-plans"
+                  x-data="{
+                    mode: '{% if product.requires_selling_plan %}subscribe{% else %}one-time{% endif %}',
+                    planId: '{{ product.selling_plan_groups.first.selling_plans.first.id }}'
+                  }"
+                  x-effect="
+                    const input = document.getElementById('product-selling-plan-id');
+                    if (input) input.value = mode === 'subscribe' ? planId : '';
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  {%- unless product.requires_selling_plan -%}
+                    <label class="selling-plan-option" :class="{ 'is-selected': mode === 'one-time' }">
+                      <input type="radio" name="purchase_option_{{ section.id }}" value="one-time" x-model="mode">
+                      <span>{{ 'products.product.one_time_purchase' | t }}</span>
+                    </label>
+                  {%- endunless -%}
+
+                  <div class="selling-plan-option selling-plan-option--sub" :class="{ 'is-selected': mode === 'subscribe' }">
+                    <label class="selling-plan-option__head">
+                      <input type="radio" name="purchase_option_{{ section.id }}" value="subscribe" x-model="mode">
+                      <span>{{ 'products.product.subscribe_save' | t }}</span>
+                    </label>
+                    <select
+                      class="field__input mt-2"
+                      x-show="mode === 'subscribe'"
+                      x-model="planId"
+                      aria-label="{{ 'products.product.delivery_frequency' | t }}"
+                    >
+                      {%- for group in product.selling_plan_groups -%}
+                        {%- for plan in group.selling_plans -%}
+                          <option value="{{ plan.id }}">{{ plan.name | escape }}</option>
+                        {%- endfor -%}
+                      {%- endfor -%}
+                    </select>
+                  </div>
+                </div>
+              {%- endif -%}
 
             {%- when 'quantity_selector' -%}
               <div class="product__quantity" {{ block.shopify_attributes }}>
@@ -92,26 +216,106 @@
             {%- when 'buy_buttons' -%}
               <div class="product__buy-buttons" {{ block.shopify_attributes }}>
                 {%- form 'product', product, id: product_form_id, novalidate: 'novalidate' -%}
-                  <input type="hidden" name="id" id="product-variant-id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <input type="hidden" name="id" id="product-variant-id" value="{{ current_variant.id }}">
+                  <input type="hidden" name="selling_plan" id="product-selling-plan-id" value="">
+
+                  {%- if block.settings.show_gift_card_recipient -%}
+                    {%- render 'gift-card-recipient-form', product: product -%}
+                  {%- endif -%}
+
+                  <div class="product__payment-terms">
+                    {{ form | payment_terms }}
+                  </div>
+
                   <button
                     type="submit"
                     id="product-atc-btn"
                     class="btn btn-primary btn-full product__atc-btn"
-                    {% unless product.selected_or_first_available_variant.available %}disabled aria-disabled="true"{% endunless %}
+                    {% unless current_variant.available %}disabled aria-disabled="true"{% endunless %}
                   >
-                    {%- if product.selected_or_first_available_variant.available -%}
-                      {{ 'products.product.add_to_cart' | t }}
+                    {%- if current_variant.available -%}
+                      {{ atc_label }}
                     {%- else -%}
                       {{ 'products.product.sold_out' | t }}
                     {%- endif -%}
                   </button>
+
                   {%- if block.settings.show_dynamic_checkout -%}
                     <div class="product__dynamic-checkout">
                       {{ form | payment_button }}
                     </div>
                   {%- endif -%}
                 {%- endform -%}
+
+                {%- if block.settings.show_back_in_stock -%}
+                  <div
+                    class="product__back-in-stock"
+                    data-back-in-stock
+                    {% if current_variant.available %}hidden{% endif %}
+                  >
+                    <p class="text-sm font-semibold mb-2">{{ 'products.product.notify_when_available' | t }}</p>
+                    {%- form 'contact', id: 'back-in-stock-form', class: 'newsletter__form' -%}
+                      <input type="hidden" name="contact[body]" value="Back in stock alert requested for {{ product.title | escape }} (Variant ID: {{ current_variant.id }})">
+                      <div class="field">
+                        <label for="BackInStockEmail" class="sr-only">{{ 'newsletter.label' | t }}</label>
+                        <input id="BackInStockEmail" type="email" name="contact[email]" class="field__input" placeholder="{{ 'newsletter.placeholder' | t }}" required>
+                      </div>
+                      <button type="submit" class="btn btn-secondary btn-sm">{{ 'products.product.notify_btn' | t }}</button>
+                    {%- endform -%}
+                  </div>
+                {%- endif -%}
               </div>
+
+            {%- when 'pickup_availability' -%}
+              {%- assign pick_up_availabilities = current_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+              {%- if pick_up_availabilities.size > 0 -%}
+                {%- assign closest_location = pick_up_availabilities.first -%}
+                <div class="pickup-availability ui-paper" x-data="{ open: false }" {{ block.shopify_attributes }}>
+                  <div class="pickup-availability__summary">
+                    {%- render 'icon-system', icon: 'map-pin', size: 18 -%}
+                    <div>
+                      {%- if closest_location.available -%}
+                        <p class="m-0 text-sm">
+                          Pickup available at <strong>{{ closest_location.location.name }}</strong>
+                        </p>
+                        <p class="m-0 text-xs text-muted">{{ closest_location.pick_up_time }}</p>
+                      {%- else -%}
+                        <p class="m-0 text-sm">Pickup currently unavailable at {{ closest_location.location.name }}</p>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                  <button type="button" class="size-guide__trigger mt-2" @click="open = true">
+                    {{ 'products.product.pickup_check_stores' | t }}
+                  </button>
+
+                  <div class="cart-drawer" role="dialog" aria-modal="true" x-show="open" x-cloak @keydown.escape.window="open = false">
+                    <div class="cart-drawer__overlay" @click="open = false" aria-hidden="true"></div>
+                    <div class="cart-drawer__panel">
+                      <div class="cart-drawer__header">
+                        <h3 class="cart-drawer__title">{{ product.title | escape }}</h3>
+                        <button type="button" class="btn-ghost" @click="open = false" aria-label="{{ 'accessibility.close' | t }}">
+                          {%- render 'icon-system', icon: 'close' -%}
+                        </button>
+                      </div>
+                      <div class="cart-drawer__body">
+                        {%- for availability in pick_up_availabilities -%}
+                          <div class="pickup-location">
+                            <strong>{{ availability.location.name }}</strong>
+                            <p class="text-sm m-0">
+                              {%- if availability.available -%}
+                                Available &mdash; {{ availability.pick_up_time }}
+                              {%- else -%}
+                                Unavailable
+                              {%- endif -%}
+                            </p>
+                            <p class="text-xs text-muted m-0">{{ availability.location.address | format_address }}</p>
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
 
             {%- when 'description' -%}
               {%- if product.description != blank -%}
@@ -119,6 +323,9 @@
                   {{ product.description }}
                 </div>
               {%- endif -%}
+
+            {%- when 'rating_breakdown' -%}
+              {%- render 'rating-breakdown', block: block, product: product -%}
 
             {%- when 'collapsible_tab' -%}
               <details class="faq__item" {{ block.shopify_attributes }}>
@@ -175,9 +382,9 @@
         {%- render 'rating', product: product -%}
         {%- render 'price', product: product -%}
         {%- form 'product', product, id: product_form_id, novalidate: 'novalidate' -%}
-          <input type="hidden" name="id" id="product-variant-id" value="{{ product.selected_or_first_available_variant.id }}">
+          <input type="hidden" name="id" id="product-variant-id" value="{{ current_variant.id }}">
           <button type="submit" id="product-atc-btn" class="btn btn-primary btn-full product__atc-btn">
-            {{ 'products.product.add_to_cart' | t }}
+            {{ atc_label }}
           </button>
         {%- endform -%}
         {%- render 'social-sharing' -%}
@@ -202,32 +409,67 @@
     if (qtyInputEl) qtyInputEl.stepUp();
   });
 
-  document.querySelectorAll('.product__option-btn').forEach(function(optBtn) {
+  const variants = {{ product.variants | json }};
+  const selected = {};
+  document.querySelectorAll('.product__option-btn--active, .product__swatch-btn.is-active').forEach(function(b) {
+    selected[b.dataset.optionPosition] = b.dataset.value;
+  });
+  document.querySelectorAll('[data-option-select]').forEach(function(sel) {
+    selected[sel.dataset.optionSelect] = sel.value;
+  });
+
+  function updateVariant(pos, val) {
+    selected[pos] = val;
+    const labelEl = document.querySelector('[data-option-selected="' + pos + '"]');
+    if (labelEl) labelEl.textContent = val;
+
+    const match = variants.find(function(v) {
+      return v.options.every(function(opt, i) {
+        return !selected[i + 1] || selected[i + 1] === opt;
+      });
+    });
+    if (!match) return;
+
+    document.getElementById('product-variant-id').value = match.id;
+    btn.disabled = !match.available;
+    btn.textContent = match.available ? {{ atc_label | json }} : {{ 'products.product.sold_out' | t | json }};
+
+    const bis = document.querySelector('[data-back-in-stock]');
+    if (bis) bis.hidden = match.available;
+
+    const invBlock = document.querySelector('[data-inventory-block]');
+    if (invBlock) {
+      if (!match.available) {
+        invBlock.innerHTML = '<span class="inventory-status inventory-status--out"><span class="inventory-dot"></span>' + {{ 'products.product.sold_out' | t | json }} + '</span>';
+      } else {
+        invBlock.innerHTML = '<span class="inventory-status inventory-status--in"><span class="inventory-dot"></span>' + {{ 'products.product.inventory_in_stock' | t | json }} + '</span>';
+      }
+    }
+
+    const detail = {
+      variant: match,
+      imageIndex: match.featured_image ? {{ product.images | map: 'id' | json }}.indexOf(match.featured_image.id) : 0
+    };
+    window.dispatchEvent(new CustomEvent('variant-changed', { detail }));
+    window.__theme?.emit('variant:change', detail);
+  }
+
+  document.querySelectorAll('.product__option-btn, .product__swatch-btn').forEach(function(optBtn) {
     optBtn.addEventListener('click', function() {
       const pos = this.dataset.optionPosition;
       document.querySelectorAll('[data-option-position="' + pos + '"]').forEach(function(b) {
-        b.classList.remove('product__option-btn--active');
+        b.classList.remove('product__option-btn--active', 'is-active');
         b.setAttribute('aria-pressed', 'false');
       });
-      this.classList.add('product__option-btn--active');
+      this.classList.add(this.classList.contains('product__swatch-btn') ? 'is-active' : 'product__option-btn--active');
       this.setAttribute('aria-pressed', 'true');
+      updateVariant(pos, this.dataset.value);
+    });
+  });
 
-      const variants = {{ product.variants | json }};
-      const selected = {};
-      document.querySelectorAll('.product__option-btn--active').forEach(function(b) {
-        selected[b.dataset.optionPosition] = b.dataset.value;
-      });
-      const match = variants.find(function(v) {
-        return v.options.every(function(opt, i) {
-          return !selected[i + 1] || selected[i + 1] === opt;
-        });
-      });
-      if (match) {
-        document.getElementById('product-variant-id').value = match.id;
-        btn.disabled = !match.available;
-        btn.textContent = match.available ? {{ 'products.product.add_to_cart' | t | json }} : {{ 'products.product.sold_out' | t | json }};
-        window.dispatchEvent(new CustomEvent('variant-changed', { detail: { variant: match, imageIndex: match.featured_image ? {{ product.images | map: 'id' | json }}.indexOf(match.featured_image.id) : 0 } }));
-      }
+  document.querySelectorAll('[data-option-select]').forEach(function(sel) {
+    sel.addEventListener('change', function() {
+      updateVariant(this.dataset.optionSelect, this.value);
     });
   });
 
@@ -237,14 +479,20 @@
     const originalText = btn.textContent;
     btn.textContent = 'Adding...';
     const qtyInput = document.getElementById('quantity-{{ section.id }}');
+    const sellingPlanInput = document.getElementById('product-selling-plan-id');
+    const payload = {
+      id: document.getElementById('product-variant-id').value,
+      quantity: parseInt(qtyInput ? qtyInput.value : '1', 10)
+    };
+    if (sellingPlanInput && sellingPlanInput.value) {
+      payload.selling_plan = sellingPlanInput.value;
+    }
+
     try {
       const res = await fetch('/cart/add.json', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: document.getElementById('product-variant-id').value,
-          quantity: parseInt(qtyInput ? qtyInput.value : '1')
-        })
+        body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error('Add to cart failed');
       const itemData = await res.json();
@@ -285,17 +533,63 @@
     { "type": "title", "name": "Title", "limit": 1 },
     { "type": "rating", "name": "Rating", "limit": 1 },
     { "type": "price", "name": "Price", "limit": 1 },
-    { "type": "variant_picker", "name": "Variant picker", "limit": 1 },
+    {
+      "type": "inventory",
+      "name": "Inventory scarcity",
+      "limit": 1,
+      "settings": [
+        { "type": "range", "id": "inventory_threshold", "label": "Low stock threshold", "min": 1, "max": 30, "step": 1, "default": 10 }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "picker_type",
+          "label": "Option style",
+          "options": [
+            { "value": "buttons", "label": "Pills / buttons" },
+            { "value": "dropdown", "label": "Dropdown select" }
+          ],
+          "default": "buttons"
+        },
+        { "type": "checkbox", "id": "enable_swatches", "label": "Show color swatches for Color option", "default": true },
+        { "type": "checkbox", "id": "show_size_guide", "label": "Show size guide link on Size option", "default": true },
+        { "type": "text", "id": "size_guide_label", "label": "Size guide label", "default": "Size guide" },
+        { "type": "page", "id": "size_guide_page", "label": "Size guide page (optional)" }
+      ]
+    },
+    { "type": "selling_plans", "name": "Subscriptions / selling plans", "limit": 1 },
     { "type": "quantity_selector", "name": "Quantity selector", "limit": 1 },
     {
       "type": "buy_buttons",
       "name": "Buy buttons",
       "limit": 1,
       "settings": [
-        { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true }
+        { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true },
+        { "type": "checkbox", "id": "show_gift_card_recipient", "label": "Show recipient form for gift cards", "default": true },
+        { "type": "checkbox", "id": "show_back_in_stock", "label": "Show back-in-stock notify when sold out", "default": true }
       ]
     },
+    { "type": "pickup_availability", "name": "Store pickup availability", "limit": 1 },
     { "type": "description", "name": "Description", "limit": 1 },
+    {
+      "type": "rating_breakdown",
+      "name": "Rating & fit breakdown chart",
+      "limit": 1,
+      "settings": [
+        { "type": "range", "id": "pct_5", "label": "5-star %", "min": 0, "max": 100, "step": 1, "default": 78 },
+        { "type": "range", "id": "pct_4", "label": "4-star %", "min": 0, "max": 100, "step": 1, "default": 14 },
+        { "type": "range", "id": "pct_3", "label": "3-star %", "min": 0, "max": 100, "step": 1, "default": 5 },
+        { "type": "range", "id": "pct_2", "label": "2-star %", "min": 0, "max": 100, "step": 1, "default": 2 },
+        { "type": "range", "id": "pct_1", "label": "1-star %", "min": 0, "max": 100, "step": 1, "default": 1 },
+        { "type": "checkbox", "id": "show_fit_scale", "label": "Show True-to-Size fit scale", "default": true },
+        { "type": "range", "id": "fit_position", "label": "Fit marker position (0=Small, 50=True, 100=Large)", "min": 0, "max": 100, "step": 5, "default": 50 }
+      ]
+    },
     {
       "type": "collapsible_tab",
       "name": "Collapsible row",
@@ -318,8 +612,8 @@
         { "type": "page", "id": "page", "label": "Row content from page" }
       ]
     },
-    { "type": "share", "name": "Share", "limit": 1 },
     { "type": "wishlist", "name": "Wishlist button", "limit": 1 },
+    { "type": "share", "name": "Share", "limit": 1 },
     {
       "type": "custom_liquid",
       "name": "Custom Liquid",

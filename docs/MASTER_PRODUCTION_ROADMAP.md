@@ -13,8 +13,8 @@
 | **Chunk 2**  | 3 Header Variants, Full-Width Mega Menu, Mobile Bottom Nav, 3 Footer Variants, Localization, Follow on Shop, 3 Collection Card Variants, Mini Cart Popover, Spotlight Search, 3 Product Gallery Layouts, RTL Drawer                                                                                                   | **Done**    | 113 files, 0 errors        |
 | **Chunk 3**  | **Cart Conversion Pack:** Free Shipping Bar, Cart Upsells, Gift Wrap & Autosize Order Note, Delivery Date/Time Picker, Bundles & Line Discounts, `@app` in Cart                                                                                                                                                       | **Done**    | Verified                   |
 | **Chunk 4**  | **Wishlist System:** `$store.wishlist`, Card & PDP Heart Toggle, Header Counter, Wishlist Drawer & `page.wishlist.json`                                                                                                                                                                                               | **Done**    | Verified                   |
-| **Chunk 5**  | **PDP Merchandising & Native Shopify Commerce:** Native Swatches (`value.swatch`), Selling Plans / Subscriptions, Shop Pay (`payment_terms`), Gift Card Recipient Form, Stock Scarcity, Store Pickup Drawer, Size Guide Modal (`ui-table`), Rating Breakdown Chart, Pre-Order / Back-in-Stock                         | **Next**    | —                          |
-| **Chunk 6**  | **Collection & Search Power Features:** Dual-Thumb Price Range Slider, Load-More / Infinite Scroll Pagination, Grid/List Switcher (`Button Group`), Tree View Category Explorer, Tabbed Predictive Search, Empty State Illustrations                                                                                  | **Pending** | —                          |
+| **Chunk 5**  | **PDP Merchandising & Native Shopify Commerce:** Native Swatches (`value.swatch`), Selling Plans / Subscriptions, Shop Pay (`payment_terms`), Gift Card Recipient Form, Stock Scarcity, Store Pickup Drawer, Size Guide Modal (`ui-table`), Rating Breakdown Chart, Pre-Order / Back-in-Stock                         | **Done**    | Verified                   |
+| **Chunk 6**  | **Collection & Search Power Features:** Dual-Thumb Price Range Slider, Load-More / Infinite Scroll Pagination, Grid/List Switcher (`Button Group`), Tree View Category Explorer, Tabbed Predictive Search, Empty State Illustrations                                                                                  | **Next**    | —                          |
 | **Chunk 7**  | **Remaining Horizon `/blocks` & Interactive UI Primitives:** Blocks (`collection-card`, `countdown`, `testimonial`, `social-links`, `stats-counter`, `tabs`, `badge`, `custom-liquid`) + UI (`ui-switch`, `ui-radio-group`, `ui-checkbox`, `ui-tooltip`, `ui-stepper`, `ui-transfer-list`, `ui-fab`, `ui-speed-dial`) | **Pending** | —                          |
 | **Chunk 8**  | **Advanced Sections & Popups:** Sections (`shop-the-look`, `before-after`, `contact-form`, `quick-order-grid`, `product-compare`, `guided-quiz`) + Popups (Promo/Exit-Intent, Cookie/GDPR Consent, Age Gate, Copy-to-Clipboard)                                                                                       | **Pending** | —                          |
 | **Chunk 9**  | **Motion, Image Zoom, 3D/AR & Power Tools:** Scroll-Reveal + Stagger Animations + Motion Toggle, PDP Zoom/Lightbox + `<model-viewer>`, Global & Per-Section Custom CSS + JS Event Bus, Print Stylesheet (`print.css`)                                                                                                 | **Pending** | —                          |
@@ -40,14 +40,14 @@
 - [x] **Heart Toggle Button:** Conditional toggle on Product Cards (`card_show_wishlist`) and PDP (`wishlist` block) + Toast notification feedback.
 - [x] **Header Counter & Wishlist Drawer / Page (`templates/page.wishlist.json`):** View saved items, move directly to cart, or clear list.
 
-### Chunk 5 — PDP Merchandising & Native Shopify Commerce
+### Chunk 5 — PDP Merchandising & Native Shopify Commerce (Done)
 
-- [ ] **Native Shopify Swatches + Hex/Image Map:** Prioritize `value.swatch.color` & `value.swatch.image`, fallback to `settings.swatch_map` hex rules, and add Dropdown `<select>` variant picker option.
-- [ ] **Selling Plans / Subscriptions UI:** Support `product.selling_plan_groups` on PDP and `item.selling_plan_allocation` in Cart.
-- [ ] **Shop Pay Installments & Gift Card Recipient Form:** Add `{{ form | payment_terms }}` in PDP `buy_buttons` and `gift_card_recipient` inputs on gift card products.
-- [ ] **Stock Scarcity & Store Pickup Availability Drawer:** Low-stock counter (`variant.inventory_quantity <= threshold`) + `variant.store_availabilities` drawer.
-- [ ] **Size Guide Modal & Rating Breakdown Chart:** Modal using `.ui-table` + SVG/CSS `5★ → 1★` bar chart + Fit Scale meter.
-- [ ] **Pre-Order & Back-in-Stock Notify:** Automatic `"Pre-order"` label via tag/metafield + sold-out email notify form.
+- [x] **Native Shopify Swatches + Hex/Image Map:** Prioritizes `value.swatch.color` & `value.swatch.image`, falls back to `settings.swatch_map` (`snippets/swatch-style.liquid`), and includes Dropdown `<select>` variant picker option.
+- [x] **Selling Plans / Subscriptions UI:** Supports `product.selling_plan_groups` on PDP and `item.selling_plan_allocation` in Cart.
+- [x] **Shop Pay Installments & Gift Card Recipient Form:** Added `{{ form | payment_terms }}` in PDP `buy_buttons` and `snippets/gift-card-recipient-form.liquid` on gift card products.
+- [x] **Stock Scarcity & Store Pickup Availability Drawer:** Low-stock counter (`variant.inventory_quantity <= threshold`) + `variant.store_availabilities` drawer.
+- [x] **Size Guide Modal & Rating Breakdown Chart:** Modal (`snippets/size-guide-modal.liquid`) using `.ui-table` + `snippets/rating-breakdown.liquid` `5★ → 1★` bar chart + Fit Scale meter.
+- [x] **Pre-Order & Back-in-Stock Notify:** Automatic `"Pre-order"` label via tag/metafield + sold-out email notify form.
 
 ### Chunk 6 — Collection & Search Power Features
 
@@ -110,7 +110,7 @@
 | **Cart Experience**   | Slide-Over Drawer             | Mini Cart Popover                      | Full Cart Page (`/cart`)                | **Done** (Chunk 2)             |
 | **Search**            | Top Drawer (`top-drawer`)     | Spotlight Modal (`spotlight`)          | Inline Expandable Bar                   | **2/3 Done** (Chunk 2 / 6)     |
 | **Product Gallery**   | Thumbnails Bottom             | Thumbnails Left                        | Stacked Editorial Grid                  | **Done** (Chunk 2)             |
-| **Variant Picker**    | Pill/Square Buttons           | Dropdown `<select>`                    | Native Swatches + Size Pills            | **1/3 Done** (Chunk 5)         |
+| **Variant Picker**    | Pill/Square Buttons           | Dropdown `<select>`                    | Native Swatches + Size Pills            | **Done** (Chunk 5)             |
 | **Popups & Overlays** | Quick View + Toast            | Promo / Cookie / Age Gate              | Size Guide + Info Popovers              | **1/3 Done** (Chunk 1 / 5 / 8) |
 
 ---
@@ -169,14 +169,14 @@
 
 ### C. Feedback (6 Components)
 
-| Component            | Implementation                                         | Status   | Target Chunk |
-| :------------------- | :----------------------------------------------------- | :------- | :----------- |
-| **Alert**            | `snippets/ui-alert.liquid` + `.ui-alert`               | **Done** | Chunk 1      |
-| **Backdrop**         | Modal/Drawer/Search overlays                           | **Done** | Chunk 0–1    |
-| **Dialog**           | `quick-view`, Size Guide, Promo/Age modals             | Partial  | Chunk 5 / 8  |
-| **Progress**         | `.ui-progress` + `loading-spinner` + Free Shipping Bar | **Done** | Chunk 3      |
-| **Skeleton**         | `snippets/skeleton-loader.liquid`                      | **Done** | Chunk 0      |
-| **Snackbar / Toast** | `snippets/ui-toast.liquid` + `$store.toast`            | **Done** | Chunk 1      |
+| Component            | Implementation                                         | Status                                | Target Chunk |
+| :------------------- | :----------------------------------------------------- | :------------------------------------ | :----------- |
+| **Alert**            | `snippets/ui-alert.liquid` + `.ui-alert`               | **Done**                              | Chunk 1      |
+| **Backdrop**         | Modal/Drawer/Search overlays                           | **Done**                              | Chunk 0–1    |
+| **Dialog**           | `quick-view`, Size Guide, Promo/Age modals             | **Partial (Quick View & Size Guide)** | Chunk 5 / 8  |
+| **Progress**         | `.ui-progress` + `loading-spinner` + Free Shipping Bar | **Done**                              | Chunk 3      |
+| **Skeleton**         | `snippets/skeleton-loader.liquid`                      | **Done**                              | Chunk 0      |
+| **Snackbar / Toast** | `snippets/ui-toast.liquid` + `$store.toast`            | **Done**                              | Chunk 1      |
 
 ### D. Surfaces (4 Components)
 
@@ -231,7 +231,7 @@
 | :---------------------- | :--------------------------------------------------------------- | :---------------------- | :----------- |
 | **Data Grid**           | `sections/quick-order-grid.liquid` (B2B bulk order matrix)       | Planned                 | Chunk 8      |
 | **Date & Time Pickers** | Cart Delivery Date & Pickup Slot Picker (+ Countdown in Chunk 7) | **Partial (Cart Done)** | Chunk 3 / 7  |
-| **Charts**              | Rating Breakdown (`5★ → 1★`) + Fit Scale / Eco Meter             | Planned                 | Chunk 5      |
+| **Charts**              | Rating Breakdown (`5★ → 1★`) + Fit Scale / Eco Meter             | **Done**                | Chunk 5      |
 | **Tree View**           | Nested Category & Filter Explorer                                | Planned                 | Chunk 6      |
 
 ---
