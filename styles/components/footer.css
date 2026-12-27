@@ -1,7 +1,7 @@
 .footer {
   background-color: rgb(var(--color-background));
   border-top: 1px solid rgb(var(--color-border));
-  padding-top: var(--section-spacing-sm);
+  padding-top: var(--section-spacing);
   padding-bottom: var(--section-spacing-sm);
 }
 
@@ -53,10 +53,13 @@
   font-size: 0.875rem;
   color: rgb(var(--color-secondary));
   text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-smooth);
 }
 
 .footer__links a:hover {
   color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .footer__bottom {

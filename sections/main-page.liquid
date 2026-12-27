@@ -1,6 +1,19 @@
-{%- comment -%} Section: main-page {%- endcomment -%}
-<div class="page page-width section-spacing">
+{%- comment -%} Section: main-page — Editorial narrow-width page content {%- endcomment -%}
+<article class="page narrow-width section-spacing">
   <h1>{{ page.title | escape }}</h1>
-  <div class="rte">{{ page.content }}</div>
-</div>
-{% schema %}{ "name": "Page", "tag": "section", "settings": [] }{% endschema %}
+  {%- if page.content != blank -%}
+    <div class="rte">{{ page.content }}</div>
+  {%- else -%}
+    <div class="rte">
+      <p>Use the Shopify Admin page editor to add rich editorial copy, tables, or policy notices to this page.</p>
+    </div>
+  {%- endif -%}
+</article>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

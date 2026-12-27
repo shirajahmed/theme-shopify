@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "surface",
+        "text_alignment": "center",
+        "subheading": "Demo Page 3 of 3",
+        "heading": "UI Snippets, Controls & Design Tokens",
+        "text": "<p>Live interactive showcase of every reusable UI snippet: alerts, toasts, checkboxes, switches, radio groups, steppers, tooltips, transfer list, rating breakdown, tree view, and SVG icons.</p>",
+        "button_label": "Back to Demo Page 1: Sections",
+        "button_link": "/pages/demo-sections"
+      }
+    },
+    "ui-kit-snippets": {
+      "type": "demo-showcase",
+      "settings": {
+        "heading": "UI Snippet Library (Interactive)",
+        "subheading": "Test alerts, toasts, switches, checkboxes, radio cards, steppers, transfer lists, and light/dark mode live.",
+        "default_tab": "snippets",
+        "show_page_links": true,
+        "color_scheme": "default"
+      }
+    },
+    "ui-kit-cards": {
+      "type": "demo-showcase",
+      "settings": {
+        "heading": "Card, Button, Badge & Swatch Variants",
+        "subheading": "Compare all built-in product card, collection card, button, and badge styles side-by-side.",
+        "default_tab": "cards",
+        "show_page_links": false,
+        "color_scheme": "surface"
+      }
+    },
+    "trust-badges": {
+      "type": "trust-badges",
+      "blocks": {
+        "tb-1": {
+          "type": "badge",
+          "settings": {
+            "heading": "Zero Dependencies",
+            "subtext": "Pure Liquid + Alpine.js + CSS Tokens"
+          }
+        },
+        "tb-2": {
+          "type": "badge",
+          "settings": { "heading": "WCAG 2.1 AA", "subtext": "Keyboard & ARIA Accessible" }
+        },
+        "tb-3": {
+          "type": "badge",
+          "settings": { "heading": "RTL & Multi-Currency", "subtext": "Shopify Markets Ready" }
+        },
+        "tb-4": {
+          "type": "badge",
+          "settings": {
+            "heading": "Dark & Light Modes",
+            "subtext": "Automatic Color Token Inversion"
+          }
+        }
+      },
+      "block_order": ["tb-1", "tb-2", "tb-3", "tb-4"],
+      "settings": {}
+    }
+  },
+  "order": ["intro", "ui-kit-snippets", "ui-kit-cards", "trust-badges"]
+}

@@ -12,12 +12,20 @@
 <section class="featured-products section-spacing" aria-labelledby="featured-products-{{ section.id }}">
   <div class="page-width">
     {%- if section.settings.heading != blank -%}
-      <div class="section-header">
-        <h2 id="featured-products-{{ section.id }}" class="section-header__title">
-          {{ section.settings.heading | escape }}
-        </h2>
-        {%- if section.settings.subheading != blank -%}
-          <p class="section-header__subtitle">{{ section.settings.subheading | escape }}</p>
+      <div class="section-header section-header--split">
+        <div class="section-header__copy">
+          <h2 id="featured-products-{{ section.id }}" class="section-header__title">
+            {{ section.settings.heading | escape }}
+          </h2>
+          {%- if section.settings.subheading != blank -%}
+            <p class="section-header__subtitle">{{ section.settings.subheading | escape }}</p>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <a href="{{ section.settings.button_link }}" class="section-header__link">
+            {{ section.settings.button_label | escape }}
+            {%- render 'icon-system', icon: 'arrow-right', size: 15 -%}
+          </a>
         {%- endif -%}
       </div>
     {%- endif -%}
@@ -25,7 +33,7 @@
     <div class="grid-products" style="--products-per-row: {{ products_per_row }}">
       {%- for block in section.blocks -%}
         {%- if block.type == 'product' -%}
-          {%- assign product = block.settings.product -%}
+          {%- assign product = block.settings.product | default: collections.all.products[forloop.index0] -%}
           {%- if product != blank -%}
             {%- render 'card-product',
               product: product,

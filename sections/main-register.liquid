@@ -5,7 +5,8 @@
 
     {%- form 'create_customer', class: 'auth-card__form' -%}
       {%- if form.errors -%}
-        {%- render 'ui-alert', variant: 'error', message: form.errors | default_errors -%}
+        {%- assign form_errors_html = form.errors | default_errors -%}
+        {%- render 'ui-alert', variant: 'error', message: form_errors_html -%}
       {%- endif -%}
 
       <div class="field">

@@ -1,0 +1,233 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "dark",
+        "text_alignment": "center",
+        "subheading": "Demo Page 1 of 3",
+        "heading": "All Sections & Layout Variants",
+        "text": "<p>Side-by-side showcase of every Apex storefront section across Default, Surface, and Dark color schemes.</p>",
+        "button_label": "Go to Demo Page 2: Blocks",
+        "button_link": "/pages/demo-blocks"
+      }
+    },
+    "hero-left": {
+      "type": "hero-banner",
+      "blocks": {
+        "btn-1": {
+          "type": "button",
+          "settings": { "label": "Explore Catalog", "link": "/collections/all" }
+        }
+      },
+      "block_order": ["btn-1"],
+      "settings": {
+        "subheading": "Hero Variant — Bottom Left",
+        "heading": "Editorial Banner Framing",
+        "text": "<p>Supports bottom-left, middle-center, and top-left focal alignments.</p>",
+        "overlay_opacity": 40,
+        "min_height": 450,
+        "content_position": "bottom-left",
+        "full_width": false
+      }
+    },
+    "marquee-surface": {
+      "type": "marquee",
+      "blocks": {
+        "m-1": { "type": "item", "settings": { "text": "Surface Scheme Marquee" } },
+        "m-2": { "type": "item", "settings": { "text": "Custom Speed & Hover Pause" } },
+        "m-3": { "type": "item", "settings": { "text": "All Sections Verified" } }
+      },
+      "block_order": ["m-1", "m-2", "m-3"],
+      "settings": {
+        "color_scheme": "surface",
+        "speed": 20
+      }
+    },
+    "slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "s-1": {
+          "type": "slide",
+          "settings": {
+            "subheading": "Slide 1",
+            "heading": "Carousel With Auto-Rotate",
+            "button_label": "Shop Now",
+            "button_link": "/collections/all"
+          }
+        },
+        "s-2": {
+          "type": "slide",
+          "settings": {
+            "subheading": "Slide 2",
+            "heading": "Keyboard & Touch Accessible",
+            "button_label": "See UI Kit",
+            "button_link": "/pages/demo-ui-kit"
+          }
+        }
+      },
+      "block_order": ["s-1", "s-2"],
+      "settings": { "min_height": 420 }
+    },
+    "split-left": {
+      "type": "image-with-text",
+      "settings": {
+        "color_scheme": "default",
+        "image_position": "left",
+        "subheading": "Variant 1",
+        "heading": "Image Left — White Scheme",
+        "text": "<p>Clean 50/50 grid split with responsive image loading.</p>",
+        "button_label": "Shop All",
+        "button_link": "/collections/all"
+      }
+    },
+    "split-right": {
+      "type": "image-with-text",
+      "settings": {
+        "color_scheme": "dark",
+        "image_position": "right",
+        "subheading": "Variant 2",
+        "heading": "Image Right — Dark Scheme",
+        "text": "<p>Full dark-inverted split banner for high-contrast storytelling.</p>",
+        "button_label": "View Blocks",
+        "button_link": "/pages/demo-blocks"
+      }
+    },
+    "before-after-square": {
+      "type": "before-after",
+      "settings": {
+        "heading": "Before / After Slider (4:3 Dark Variant)",
+        "aspect_ratio": "4/3",
+        "color_scheme": "dark",
+        "initial_position": 45
+      }
+    },
+    "shop-the-look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "h-1": { "type": "hotspot", "settings": { "x_pos": 30, "y_pos": 38 } },
+        "h-2": { "type": "hotspot", "settings": { "x_pos": 68, "y_pos": 62 } }
+      },
+      "block_order": ["h-1", "h-2"],
+      "settings": { "heading": "Lookbook Hotspots", "color_scheme": "surface" }
+    },
+    "multicolumn-2col": {
+      "type": "multicolumn",
+      "blocks": {
+        "c-1": {
+          "type": "column",
+          "settings": {
+            "icon": "sparkles",
+            "heading": "2-Column Editorial",
+            "text": "<p>Spacious 2-column layout with card border enabled.</p>"
+          }
+        },
+        "c-2": {
+          "type": "column",
+          "settings": {
+            "icon": "star",
+            "heading": "Custom Icon or Photo",
+            "text": "<p>Mix uploaded photography or crisp inline SVG icons.</p>"
+          }
+        }
+      },
+      "block_order": ["c-1", "c-2"],
+      "settings": {
+        "heading": "Multicolumn (2 Columns)",
+        "columns": "2",
+        "card_background": true,
+        "color_scheme": "default"
+      }
+    },
+    "featured-collections": {
+      "type": "featured-collections",
+      "blocks": {
+        "fc-1": { "type": "collection", "settings": {} },
+        "fc-2": { "type": "collection", "settings": {} },
+        "fc-3": { "type": "collection", "settings": {} }
+      },
+      "block_order": ["fc-1", "fc-2", "fc-3"],
+      "settings": { "heading": "Featured Collections", "show_product_count": true }
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "blocks": {
+        "fp-1": { "type": "product", "settings": {} },
+        "fp-2": { "type": "product", "settings": {} },
+        "fp-3": { "type": "product", "settings": {} },
+        "fp-4": { "type": "product", "settings": {} }
+      },
+      "block_order": ["fp-1", "fp-2", "fp-3", "fp-4"],
+      "settings": {
+        "heading": "Featured Products (4-Col Grid)",
+        "products_per_row": 4,
+        "show_quick_add": true,
+        "show_vendor": true
+      }
+    },
+    "guided-quiz": {
+      "type": "guided-quiz",
+      "settings": { "color_scheme": "surface" }
+    },
+    "product-compare": {
+      "type": "product-compare",
+      "blocks": {
+        "pc-1": { "type": "product_column", "settings": { "highlight": "Organic Cotton" } },
+        "pc-2": { "type": "product_column", "settings": { "highlight": "Recycled Nylon" } }
+      },
+      "block_order": ["pc-1", "pc-2"],
+      "settings": { "color_scheme": "default" }
+    },
+    "quick-order": {
+      "type": "quick-order-grid",
+      "settings": { "color_scheme": "surface" }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t-1": { "type": "testimonial", "settings": { "author": "Elena R.", "rating": 5 } },
+        "t-2": { "type": "testimonial", "settings": { "author": "Marcus T.", "rating": 5 } }
+      },
+      "block_order": ["t-1", "t-2"],
+      "settings": { "color_scheme": "default" }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "f-1": { "type": "faq_item", "settings": {} },
+        "f-2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do sections adapt on mobile?",
+            "answer": "<p>Every section scales seamlessly from 320px phones up to 2000px+ displays.</p>"
+          }
+        }
+      },
+      "block_order": ["f-1", "f-2"],
+      "settings": { "color_scheme": "surface" }
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": { "color_scheme": "default" }
+    }
+  },
+  "order": [
+    "intro",
+    "hero-left",
+    "marquee-surface",
+    "slideshow",
+    "split-left",
+    "split-right",
+    "before-after-square",
+    "shop-the-look",
+    "multicolumn-2col",
+    "featured-collections",
+    "featured-products",
+    "guided-quiz",
+    "product-compare",
+    "quick-order",
+    "testimonials",
+    "faq",
+    "contact"
+  ]
+}

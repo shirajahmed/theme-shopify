@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "surface",
+        "text_alignment": "center",
+        "subheading": "Customer Care",
+        "heading": "Contact Us",
+        "text": "<p>Questions about sizing, orders, shipping, or studio appointments? Reach out below and our team will respond within one business day.</p>"
+      }
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Send Us a Message",
+        "subheading": "We usually reply within 24 hours.",
+        "color_scheme": "default"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q-1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Orders ship within 24 business hours. Standard delivery takes 3–5 business days, and Express arrives in 1–2 business days.</p>"
+          }
+        },
+        "q-2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I start a return or exchange?",
+            "answer": "<p>Returns and size exchanges are accepted within 30 days of delivery for unworn items with original tags.</p>"
+          }
+        }
+      },
+      "block_order": ["q-1", "q-2"],
+      "settings": {
+        "color_scheme": "surface",
+        "heading": "Common Questions Before You Write"
+      }
+    },
+    "trust-badges": {
+      "type": "trust-badges",
+      "blocks": {
+        "b-1": {
+          "type": "badge",
+          "settings": { "heading": "Fast Replies", "subtext": "Within 1 business day" }
+        },
+        "b-2": {
+          "type": "badge",
+          "settings": { "heading": "30-Day Returns", "subtext": "Easy exchanges" }
+        },
+        "b-3": {
+          "type": "badge",
+          "settings": { "heading": "Order Tracking", "subtext": "Live updates via email" }
+        },
+        "b-4": {
+          "type": "badge",
+          "settings": { "heading": "Studio Support", "subtext": "Sizing & care guidance" }
+        }
+      },
+      "block_order": ["b-1", "b-2", "b-3", "b-4"],
+      "settings": {}
+    }
+  },
+  "order": ["intro", "contact-form", "faq", "trust-badges"]
+}

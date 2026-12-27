@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "policy-highlights": {
+      "type": "faq",
+      "blocks": {
+        "p-1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Shipping & Fulfillment Policy",
+            "answer": "<p>In-stock orders are processed within 1 business day. Tracking details are sent automatically once dispatched.</p>"
+          }
+        },
+        "p-2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Returns & Refund Policy",
+            "answer": "<p>Eligible items may be returned within 30 days of delivery. Refunds are issued to your original payment method after inspection.</p>"
+          }
+        },
+        "p-3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Privacy & Data Protection",
+            "answer": "<p>Customer information is encrypted in transit and never sold to third parties. Refer to your Shopify store privacy notice for regional rights.</p>"
+          }
+        }
+      },
+      "block_order": ["p-1", "p-2", "p-3"],
+      "settings": {
+        "color_scheme": "surface",
+        "heading": "Key Policy Summary"
+      }
+    },
+    "legal-contact": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "default",
+        "text_alignment": "center",
+        "heading": "Questions About Store Policies?",
+        "text": "<p>For privacy requests, order inquiries, or terms clarification, contact our customer care team.</p>",
+        "button_label": "Contact Store Support",
+        "button_link": "/pages/contact"
+      }
+    }
+  },
+  "order": ["main", "policy-highlights", "legal-contact"]
+}

@@ -17,7 +17,7 @@
             <tr>
               <th>Feature</th>
               {%- for block in section.blocks -%}
-                {%- assign prod = block.settings.product -%}
+                {%- assign prod = block.settings.product | default: collections.all.products[forloop.index0] -%}
                 <th {{ block.shopify_attributes }}>
                   {%- if prod != blank -%}
                     <a href="{{ prod.url }}" class="product-compare__head">
@@ -37,21 +37,24 @@
             <tr>
               <td><strong>Price</strong></td>
               {%- for block in section.blocks -%}
-                <td>{%- if block.settings.product != blank -%}{{ block.settings.product.price | money }}{%- else -%}—{%- endif -%}</td>
+                {%- assign prod = block.settings.product | default: collections.all.products[forloop.index0] -%}
+                <td>{%- if prod != blank -%}{{ prod.price | money }}{%- else -%}—{%- endif -%}</td>
               {%- endfor -%}
             </tr>
             <tr>
               <td><strong>Vendor</strong></td>
               {%- for block in section.blocks -%}
-                <td>{{ block.settings.product.vendor | default: '—' | escape }}</td>
+                {%- assign prod = block.settings.product | default: collections.all.products[forloop.index0] -%}
+                <td>{{ prod.vendor | default: '—' | escape }}</td>
               {%- endfor -%}
             </tr>
             <tr>
               <td><strong>Availability</strong></td>
               {%- for block in section.blocks -%}
+                {%- assign prod = block.settings.product | default: collections.all.products[forloop.index0] -%}
                 <td>
-                  {%- if block.settings.product != blank -%}
-                    {%- if block.settings.product.available -%}In stock{%- else -%}Sold out{%- endif -%}
+                  {%- if prod != blank -%}
+                    {%- if prod.available -%}In stock{%- else -%}Sold out{%- endif -%}
                   {%- else -%}
                     —
                   {%- endif -%}
@@ -61,9 +64,10 @@
             <tr>
               <td><strong>Options</strong></td>
               {%- for block in section.blocks -%}
+                {%- assign prod = block.settings.product | default: collections.all.products[forloop.index0] -%}
                 <td>
-                  {%- if block.settings.product != blank and block.settings.product.has_only_default_variant == false -%}
-                    {{ block.settings.product.options | join: ', ' }}
+                  {%- if prod != blank and prod.has_only_default_variant == false -%}
+                    {{ prod.options | join: ', ' }}
                   {%- else -%}
                     Standard
                   {%- endif -%}
@@ -79,9 +83,10 @@
             <tr>
               <td><strong>Action</strong></td>
               {%- for block in section.blocks -%}
+                {%- assign prod = block.settings.product | default: collections.all.products[forloop.index0] -%}
                 <td>
-                  {%- if block.settings.product != blank -%}
-                    {%- render 'quick-add', product: block.settings.product -%}
+                  {%- if prod != blank -%}
+                    {%- render 'quick-add', product: prod -%}
                   {%- endif -%}
                 </td>
               {%- endfor -%}

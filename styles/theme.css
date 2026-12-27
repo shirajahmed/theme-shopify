@@ -25,6 +25,7 @@
 @import url('./components/collection.css');
 @import url('./components/quick-view.css');
 @import url('./components/sections.css');
+@import url('./components/demo-showcase.css');
 @import url('./components/ui.css');
 /* Utilities */
 @import url('./utilities/layout.css');

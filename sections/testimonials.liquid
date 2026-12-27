@@ -3,7 +3,10 @@
 <section class="testimonials section-spacing section-scheme--{{ section.settings.color_scheme | default: 'default' }}" aria-labelledby="testimonials-{{ section.id }}">
   <div class="page-width">
     {%- if section.settings.heading != blank -%}
-      <h2 id="testimonials-{{ section.id }}" class="section-header__title">{{ section.settings.heading | escape }}</h2>
+      <div class="section-header">
+        <span class="eyebrow">Verified Reviews</span>
+        <h2 id="testimonials-{{ section.id }}" class="section-header__title">{{ section.settings.heading | escape }}</h2>
+      </div>
     {%- endif -%}
 
     <div class="testimonials__grid">
@@ -11,9 +14,11 @@
         {%- if block.type == 'testimonial' -%}
           <blockquote class="testimonial" {{ block.shopify_attributes }}>
             {%- if block.settings.rating > 0 -%}
-              <div class="testimonial__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+              <div class="testimonial__stars flex items-center gap-1" aria-label="{{ block.settings.rating }} out of 5 stars">
                 {%- for i in (1..5) -%}
-                  <span class="{% if i <= block.settings.rating %}rating__star--full{% else %}rating__star--empty{% endif %}" aria-hidden="true">★</span>
+                  <span class="{% if i <= block.settings.rating %}rating__star--full{% else %}rating__star--empty{% endif %}" aria-hidden="true">
+                    {%- render 'icon-system', icon: 'star', size: 15 -%}
+                  </span>
                 {%- endfor -%}
               </div>
             {%- endif -%}

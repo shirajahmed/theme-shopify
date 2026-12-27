@@ -1,0 +1,109 @@
+{
+  "sections": {
+    "hero": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "dark",
+        "text_alignment": "center",
+        "subheading": "Our Story",
+        "heading": "Built for Modern Everyday Commerce",
+        "text": "<p>We design timeless essentials anchored in clean proportion, enduring materials, and transparent craftsmanship.</p>"
+      }
+    },
+    "story-split": {
+      "type": "image-with-text",
+      "settings": {
+        "color_scheme": "default",
+        "image_position": "left",
+        "subheading": "Founded on Clarity",
+        "heading": "Form Meets Function",
+        "text": "<p>Every product begins with a focus on longevity—pairing refined monochrome palettes with responsibly sourced fabrics and precision tailoring.</p>",
+        "button_label": "Explore Collection",
+        "button_link": "/collections/all"
+      }
+    },
+    "values": {
+      "type": "multicolumn",
+      "blocks": {
+        "v-1": {
+          "type": "column",
+          "settings": {
+            "icon": "sparkles",
+            "heading": "Responsible Craft",
+            "text": "<p>Partnering only with audited workshops committed to fair wages and low-impact dyeing.</p>"
+          }
+        },
+        "v-2": {
+          "type": "column",
+          "settings": {
+            "icon": "shield",
+            "heading": "Enduring Quality",
+            "text": "<p>Tested across wear cycles so seams, hardware, and silhouettes hold their shape.</p>"
+          }
+        },
+        "v-3": {
+          "type": "column",
+          "settings": {
+            "icon": "refresh",
+            "heading": "Circular Design",
+            "text": "<p>Recyclable packaging and straightforward repair or exchange support.</p>"
+          }
+        }
+      },
+      "block_order": ["v-1", "v-2", "v-3"],
+      "settings": {
+        "heading": "What Guides Us",
+        "columns": "3",
+        "card_background": true,
+        "color_scheme": "surface"
+      }
+    },
+    "studio-stats": {
+      "type": "custom-blocks",
+      "blocks": {
+        "s-1": {
+          "type": "stats-counter",
+          "settings": {
+            "number": 50000,
+            "suffix": "+",
+            "label": "Orders Delivered",
+            "alignment": "center"
+          }
+        },
+        "s-2": {
+          "type": "stats-counter",
+          "settings": {
+            "number": 98,
+            "suffix": "%",
+            "label": "Five-Star Reviews",
+            "alignment": "center"
+          }
+        },
+        "s-3": {
+          "type": "stats-counter",
+          "settings": {
+            "number": 30,
+            "suffix": " Days",
+            "label": "Hassle-Free Returns",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": ["s-1", "s-2", "s-3"],
+      "settings": {
+        "layout": "3-col",
+        "color_scheme": "default",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Stay connected",
+        "subheading": "Be first to hear about seasonal releases and studio updates."
+      }
+    }
+  },
+  "order": ["hero", "story-split", "values", "studio-stats", "newsletter"]
+}

@@ -86,11 +86,26 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.section-header--split {
+  flex-flow: row wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.section-header__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
 .section-header__title {
   margin: 0;
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  letter-spacing: -0.025em;
 }
 
 .section-header__subtitle {
@@ -98,6 +113,17 @@
   color: rgb(var(--color-secondary));
   font-size: 1rem;
   max-width: 42rem;
+}
+
+.section-header__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
 }
 
 .section-footer {
@@ -115,7 +141,7 @@
 @media (width >= 768px) {
   .image-with-text__grid {
     grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
   }
 
   .image-with-text__grid--right .image-with-text__media {
@@ -124,26 +150,45 @@
 }
 
 .image-with-text__media {
+  aspect-ratio: 4 / 3;
   background-color: rgb(var(--color-surface));
   border-radius: var(--radius-card, var(--radius-lg));
   overflow: hidden;
-  border: 1px solid rgb(var(--color-border) / 60%);
+  border: 1px solid rgb(var(--color-border) / 70%);
+  box-shadow: var(--shadow-md);
+}
+
+.image-with-text__media img,
+.image-with-text__media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .image-with-text__content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.125rem;
 }
 
 .image-with-text__subheading {
   margin: 0;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgb(var(--color-border));
+  background: rgb(var(--color-surface));
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgb(var(--color-muted));
+  letter-spacing: 0.1em;
+  color: rgb(var(--color-secondary));
+}
+
+.section-scheme--dark .image-with-text__subheading {
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 20%);
+  color: rgb(255 255 255 / 88%);
 }
 
 .image-with-text__heading {
@@ -152,6 +197,7 @@
 
 .image-with-text__text {
   color: rgb(var(--color-secondary));
+  max-width: 34rem;
 }
 /* Trust Badges */
 .trust-badges {
@@ -166,13 +212,13 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 @media (width >= 768px) {
   .trust-badges__list {
     grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
+    gap: 1.75rem;
   }
 }
 
@@ -181,7 +227,32 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
+  border-radius: var(--radius-card, var(--radius-md));
+  border: 1px solid rgb(var(--color-border) / 70%);
+  background: rgb(var(--color-background));
+  transition:
+    transform var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-fast) var(--ease-smooth);
+}
+
+.trust-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.trust-badge__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  background: rgb(var(--color-surface));
+  border: 1px solid rgb(var(--color-border));
+  color: rgb(var(--color-foreground));
+  margin-bottom: 0.25rem;
 }
 
 .trust-badge__heading {
@@ -432,6 +503,7 @@
 
 .section-scheme--dark p,
 .section-scheme--dark .rte,
+.section-scheme--dark .section-header__subtitle,
 .section-scheme--dark .image-with-text__text,
 .section-scheme--dark .rich-text__text {
   color: rgb(255 255 255 / 78%);
@@ -441,6 +513,27 @@
   background-color: rgb(var(--color-background));
   color: rgb(var(--color-primary));
   border-color: rgb(var(--color-background));
+}
+
+.section-scheme--dark .btn-secondary {
+  color: rgb(var(--color-background));
+  border-color: rgb(var(--color-background) / 55%);
+}
+
+.section-scheme--dark .btn-secondary:hover {
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-primary));
+  border-color: rgb(var(--color-background));
+}
+
+.section-scheme--dark .btn-soft {
+  background-color: rgb(255 255 255 / 12%);
+  color: rgb(var(--color-background));
+  border-color: rgb(255 255 255 / 20%);
+}
+
+.section-scheme--dark .btn-ghost {
+  color: rgb(var(--color-background));
 }
 /* Rich Text */
 .rich-text__inner {

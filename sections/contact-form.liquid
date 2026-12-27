@@ -18,7 +18,8 @@
             {%- render 'ui-alert', variant: 'success', message: 'Thanks for reaching out. We will reply shortly.' -%}
           {%- endif -%}
           {%- if form.errors -%}
-            {%- render 'ui-alert', variant: 'error', message: form.errors | default_errors -%}
+            {%- assign form_errors_html = form.errors | default_errors -%}
+            {%- render 'ui-alert', variant: 'error', message: form_errors_html -%}
           {%- endif -%}
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

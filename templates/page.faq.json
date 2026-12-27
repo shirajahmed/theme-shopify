@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "surface",
+        "text_alignment": "center",
+        "subheading": "Help Center",
+        "heading": "Frequently Asked Questions",
+        "text": "<p>Everything you need to know about sizing, shipping timelines, returns, and product care.</p>"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "f-1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I find my size?",
+            "answer": "<p>Each product page includes a detailed Size Guide modal and Fit Feedback indicator so you can compare exact garment measurements.</p>"
+          }
+        },
+        "f-2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you offer free shipping?",
+            "answer": "<p>Yes, qualifying orders automatically unlock free shipping inside the cart drawer once your subtotal meets the threshold.</p>"
+          }
+        },
+        "f-3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return & refund window?",
+            "answer": "<p>Items can be returned or exchanged within 30 days of delivery as long as they remain unworn with tags attached.</p>"
+          }
+        },
+        "f-4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How can I track or change an order?",
+            "answer": "<p>Sign in to your Customer Account to view real-time fulfillment status, or contact our team immediately before dispatch.</p>"
+          }
+        }
+      },
+      "block_order": ["f-1", "f-2", "f-3", "f-4"],
+      "settings": {
+        "color_scheme": "default",
+        "heading": "Orders, Shipping & Care"
+      }
+    },
+    "cta": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "dark",
+        "text_alignment": "center",
+        "heading": "Still Need Assistance?",
+        "text": "<p>Our support specialists are happy to help with order questions or tailored fit advice.</p>",
+        "button_label": "Contact Support",
+        "button_link": "/pages/contact"
+      }
+    }
+  },
+  "order": ["intro", "faq", "cta"]
+}

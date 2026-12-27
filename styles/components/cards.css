@@ -102,17 +102,19 @@
   left: 0.75rem;
   right: 0.75rem;
   bottom: 0.75rem;
-  padding: 0.55rem 0.75rem;
-  background: rgb(var(--color-background) / 94%);
+  padding: 0.6rem 0.75rem;
+  background: rgb(var(--color-background) / 90%);
+  backdrop-filter: blur(10px);
   color: rgb(var(--color-foreground));
-  border: 1px solid rgb(var(--color-border));
+  border: 1px solid rgb(var(--color-foreground) / 14%);
   border-radius: var(--radius-button, var(--radius-sm));
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(8px);
   transition:
     opacity var(--duration-fast) var(--ease-smooth),
     transform var(--duration-fast) var(--ease-smooth),
@@ -163,11 +165,17 @@
 }
 
 .card__swatch {
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
   border-radius: var(--radius-full);
   border: 1px solid rgb(var(--color-foreground) / 25%);
+  box-shadow: 0 0 0 1px rgb(var(--color-background));
   display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-smooth);
+}
+
+.card__swatch:hover {
+  transform: scale(1.15);
 }
 
 .card__swatch-more {
@@ -177,9 +185,19 @@
 
 .card__actions {
   margin-top: auto;
-  padding-top: 0.625rem;
+  padding-top: 0.75rem;
+}
+
+.card__actions .btn {
+  width: 100%;
 }
 /* Collection Card Variants */
+.card--collection .card__meta {
+  font-size: 0.8125rem;
+  color: rgb(var(--color-muted));
+  margin: 0;
+}
+
 .card--collection-overlay .card__media {
   position: relative;
 }
@@ -190,8 +208,9 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.25rem;
-  background: linear-gradient(to top, rgb(0 0 0 / 68%), transparent 55%);
+  gap: 0.25rem;
+  padding: 1.375rem;
+  background: linear-gradient(to top, rgb(0 0 0 / 74%), rgb(0 0 0 / 10%) 55%, transparent);
   color: #fff;
 }
 
@@ -209,6 +228,7 @@
 
 .card--collection-pill .card__media {
   border-radius: var(--radius-full);
+  border: 1px solid rgb(var(--color-border));
 }
 
 .card--collection-pill .card__content {
@@ -220,15 +240,17 @@
   top: 0.75rem;
   right: 0.75rem;
   z-index: 2;
-  width: 2.125rem;
-  height: 2.125rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: var(--radius-full);
-  background: rgb(var(--color-background) / 92%);
+  background: rgb(var(--color-background) / 88%);
+  backdrop-filter: blur(8px);
   color: rgb(var(--color-foreground));
-  border: 1px solid rgb(var(--color-border));
+  border: 1px solid rgb(var(--color-foreground) / 12%);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: var(--shadow-sm);
   transition:
     transform var(--duration-fast) var(--ease-smooth),
     background-color var(--duration-fast) var(--ease-smooth),

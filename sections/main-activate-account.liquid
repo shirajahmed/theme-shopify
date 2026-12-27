@@ -4,7 +4,8 @@
     <h1 class="auth-card__title">{{ 'customer.activate_account.title' | t }}</h1>
     {%- form 'activate_customer_password', class: 'auth-card__form' -%}
       {%- if form.errors -%}
-        {%- render 'ui-alert', variant: 'error', message: form.errors | default_errors -%}
+        {%- assign form_errors_html = form.errors | default_errors -%}
+        {%- render 'ui-alert', variant: 'error', message: form_errors_html -%}
       {%- endif -%}
       <div class="field">
         <label for="ActivatePassword" class="field__label">{{ 'customer.login.password' | t }}</label>

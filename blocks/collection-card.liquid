@@ -1,11 +1,17 @@
 {%- comment -%} Theme Block: collection-card — Embed a collection card anywhere {%- endcomment -%}
 <div class="theme-block-collection-card" {{ block.shopify_attributes }}>
+  {%- assign block_collection = block.settings.collection -%}
+  {%- if block_collection == blank -%}
+    {%- for col in collections limit: 1 -%}
+      {%- assign block_collection = col -%}
+    {%- endfor -%}
+  {%- endif -%}
   {%- assign chosen_style = block.settings.card_style -%}
   {%- if chosen_style == 'inherit' -%}
     {%- assign chosen_style = settings.collection_card_style -%}
   {%- endif -%}
   {%- render 'card-collection',
-    collection: block.settings.collection,
+    collection: block_collection,
     card_style: chosen_style,
     show_product_count: block.settings.show_product_count
   -%}

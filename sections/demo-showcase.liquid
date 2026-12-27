@@ -1,0 +1,526 @@
+{%- comment -%}
+  Section: demo-showcase
+  Interactive 3-page Theme Demo Hub & Showcase for Sections, Cards/Variants, and UI Snippets.
+{%- endcomment -%}
+
+{%- liquid
+  assign scheme_class = 'section-scheme--' | append: section.settings.color_scheme
+  assign initial_view = section.settings.default_tab | default: 'sections'
+  assign sample_product = collections.all.products.first
+  assign sample_collection = blank
+  for col in collections limit: 1
+    assign sample_collection = col
+  endfor
+  assign icon_names = 'cart,search,account,menu,close,chevron-down,chevron-right,chevron-left,arrow-right,arrow-left,heart,star,check,plus,minus,trash,truck,shield,refresh,sparkles,tag,mail,phone,map-pin,play,sun,moon,info,alert-circle,alert-triangle,home,grid,list,globe,arrow-up,message-circle,twitter,facebook,instagram,tiktok,youtube' | split: ','
+  assign swatch_names = 'Black,White,Ivory,Sand,Charcoal,Navy,Olive' | split: ','
+-%}
+
+<section
+  id="demo-showcase-{{ section.id }}"
+  class="demo-showcase section-spacing {{ scheme_class }}"
+  aria-labelledby="demo-showcase-heading-{{ section.id }}"
+  x-data="{
+    activeView: {{ initial_view | json }},
+    demoStep: 2,
+    headerVariant: 'logo-left',
+    footerVariant: 'columns',
+    radioStd: 'express',
+    radioCard: 'standard',
+    switchA: true,
+    switchB: false,
+    init() {
+      const hash = window.location.hash.replace('#', '');
+      if (['sections', 'cards', 'snippets'].includes(hash)) {
+        this.activeView = hash;
+      }
+      window.addEventListener('hashchange', () => {
+        const next = window.location.hash.replace('#', '');
+        if (['sections', 'cards', 'snippets'].includes(next)) {
+          this.activeView = next;
+          this.$el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    },
+    setView(view) {
+      this.activeView = view;
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '#' + view);
+      }
+    }
+  }"
+>
+  <div class="page-width">
+    <div class="demo-showcase__header">
+      <div class="demo-showcase__intro">
+        <span class="badge badge-new mb-3">Apex OS 2.0 Showcase</span>
+        <h2 id="demo-showcase-heading-{{ section.id }}" class="section-header__title">
+          {{ section.settings.heading | escape }}
+        </h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="section-header__subtitle">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="demo-showcase__controls">
+        {%- render 'theme-toggle' -%}
+        {%- if section.settings.show_page_links -%}
+          <nav class="demo-showcase__page-links" aria-label="Standalone demo page templates">
+            <a href="/pages/demo-sections" class="btn btn-soft btn-sm">Demo Page 1: Sections</a>
+            <a href="/pages/demo-blocks" class="btn btn-soft btn-sm">Demo Page 2: Blocks</a>
+            <a href="/pages/demo-ui-kit" class="btn btn-soft btn-sm">Demo Page 3: UI Kit</a>
+          </nav>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="demo-showcase__tabs" role="tablist" aria-label="Demo views">
+      <button
+        type="button"
+        role="tab"
+        id="tab-sections-{{ section.id }}"
+        aria-controls="panel-sections-{{ section.id }}"
+        :aria-selected="(activeView === 'sections').toString()"
+        class="demo-showcase__tab"
+        :class="{ 'is-active': activeView === 'sections' }"
+        @click="setView('sections')"
+      >
+        <span>01. Sections &amp; Layout Variants</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-cards-{{ section.id }}"
+        aria-controls="panel-cards-{{ section.id }}"
+        :aria-selected="(activeView === 'cards').toString()"
+        class="demo-showcase__tab"
+        :class="{ 'is-active': activeView === 'cards' }"
+        @click="setView('cards')"
+      >
+        <span>02. Cards, Buttons &amp; Badges</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-snippets-{{ section.id }}"
+        aria-controls="panel-snippets-{{ section.id }}"
+        :aria-selected="(activeView === 'snippets').toString()"
+        class="demo-showcase__tab"
+        :class="{ 'is-active': activeView === 'snippets' }"
+        @click="setView('snippets')"
+      >
+        <span>03. All UI Snippets &amp; Controls</span>
+      </button>
+    </div>
+
+    {%- comment -%} VIEW 1: SECTIONS, COLOR SCHEMES & HEADER/FOOTER VARIANTS {%- endcomment -%}
+    <div
+      id="panel-sections-{{ section.id }}"
+      role="tabpanel"
+      aria-labelledby="tab-sections-{{ section.id }}"
+      x-show="activeView === 'sections'"
+      class="demo-showcase__panel"
+    >
+      <div class="demo-grid demo-grid--3">
+        <article class="demo-panel section-scheme--default">
+          <div class="demo-panel__meta">Color Scheme Variant</div>
+          <h3 class="demo-panel__title">Default (Light)</h3>
+          <p class="text-muted">Crisp white canvas with high-contrast black foreground and subtle hairline borders.</p>
+          <div class="demo-panel__actions">
+            <span class="badge badge-new">color_scheme: default</span>
+          </div>
+        </article>
+
+        <article class="demo-panel section-scheme--surface">
+          <div class="demo-panel__meta">Color Scheme Variant</div>
+          <h3 class="demo-panel__title">Surface (Soft Gray)</h3>
+          <p class="text-muted">Alternating surface rhythm to separate editorial stories, quizzes, and grids cleanly.</p>
+          <div class="demo-panel__actions">
+            <span class="badge badge-new">color_scheme: surface</span>
+          </div>
+        </article>
+
+        <article class="demo-panel section-scheme--dark">
+          <div class="demo-panel__meta">Color Scheme Variant</div>
+          <h3 class="demo-panel__title">Dark (Inverted)</h3>
+          <p>High-impact inverted palette with full light/dark automatic token support across buttons &amp; cards.</p>
+          <div class="demo-panel__actions">
+            <span class="badge badge-sale">color_scheme: dark</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="demo-grid demo-grid--2 mt-8">
+        <div class="ui-paper">
+          <div class="demo-panel__head">
+            <div>
+              <h3 class="demo-panel__title">Header Variants (3 Layouts)</h3>
+              <p class="text-sm text-muted">Preview header compositions configurable in Theme Editor.</p>
+            </div>
+            <div class="demo-chip-row">
+              <button type="button" class="btn btn-sm" :class="headerVariant === 'logo-left' ? 'btn-primary' : 'btn-soft'" @click="headerVariant = 'logo-left'">Logo Left</button>
+              <button type="button" class="btn btn-sm" :class="headerVariant === 'logo-center' ? 'btn-primary' : 'btn-soft'" @click="headerVariant = 'logo-center'">Logo Center</button>
+              <button type="button" class="btn btn-sm" :class="headerVariant === 'minimal-drawer' ? 'btn-primary' : 'btn-soft'" @click="headerVariant = 'minimal-drawer'">Minimal Drawer</button>
+            </div>
+          </div>
+
+          <div class="demo-wireframe">
+            <div class="demo-wireframe__bar" x-show="headerVariant === 'logo-left'">
+              <strong>{{ shop.name | escape }}</strong>
+              <span class="demo-wireframe__nav">Home &middot; Catalog &middot; Lookbook &middot; About</span>
+              <span class="demo-wireframe__icons">Search &middot; Account &middot; Cart</span>
+            </div>
+            <div class="demo-wireframe__bar" x-show="headerVariant === 'logo-center'" x-cloak>
+              <span class="demo-wireframe__nav">Home &middot; Catalog</span>
+              <strong>{{ shop.name | escape }}</strong>
+              <span class="demo-wireframe__icons">Search &middot; Account &middot; Cart</span>
+            </div>
+            <div class="demo-wireframe__bar" x-show="headerVariant === 'minimal-drawer'" x-cloak>
+              <span>Menu &#9776;</span>
+              <strong>{{ shop.name | escape }}</strong>
+              <span class="demo-wireframe__icons">Search &middot; Cart</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-paper">
+          <div class="demo-panel__head">
+            <div>
+              <h3 class="demo-panel__title">Footer Variants (3 Layouts)</h3>
+              <p class="text-sm text-muted">Switch between multi-column, minimal row, and editorial wordmark.</p>
+            </div>
+            <div class="demo-chip-row">
+              <button type="button" class="btn btn-sm" :class="footerVariant === 'columns' ? 'btn-primary' : 'btn-soft'" @click="footerVariant = 'columns'">Columns</button>
+              <button type="button" class="btn btn-sm" :class="footerVariant === 'minimal' ? 'btn-primary' : 'btn-soft'" @click="footerVariant = 'minimal'">Minimal</button>
+              <button type="button" class="btn btn-sm" :class="footerVariant === 'editorial' ? 'btn-primary' : 'btn-soft'" @click="footerVariant = 'editorial'">Editorial</button>
+            </div>
+          </div>
+
+          <div class="demo-wireframe">
+            <div class="demo-wireframe__cols" x-show="footerVariant === 'columns'">
+              <div><strong>Brand</strong><br><small>About studio</small></div>
+              <div><strong>Shop</strong><br><small>All &middot; New</small></div>
+              <div><strong>Support</strong><br><small>FAQ &middot; Care</small></div>
+              <div><strong>Newsletter</strong><br><small>Email input</small></div>
+            </div>
+            <div class="demo-wireframe__bar" x-show="footerVariant === 'minimal'" x-cloak>
+              <strong>{{ shop.name | escape }}</strong>
+              <span class="demo-wireframe__nav">Privacy &middot; Terms &middot; Contact</span>
+              <span class="demo-wireframe__icons">Currency &middot; Lang</span>
+            </div>
+            <div class="demo-wireframe__editorial" x-show="footerVariant === 'editorial'" x-cloak>
+              <div class="demo-wireframe__wordmark">{{ shop.name | upcase | escape }}</div>
+              <small>Oversized brand signature + compact links bar</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui-paper mt-8">
+        <h3 class="demo-panel__title mb-4">Typography Scale &amp; Editorial Hierarchy</h3>
+        <div class="demo-type-list">
+          <div class="demo-type-row"><span class="demo-type-tag">H1</span><h1>Display Editorial Headline</h1></div>
+          <div class="demo-type-row"><span class="demo-type-tag">H2</span><h2>Section Heading Title</h2></div>
+          <div class="demo-type-row"><span class="demo-type-tag">H3</span><h3>Subsection / Card Group Title</h3></div>
+          <div class="demo-type-row"><span class="demo-type-tag">Body</span><p class="m-0">Balanced body copy optimized with fluid typography scaling from 320px mobile to 2000px+ ultra-wide screens.</p></div>
+          <div class="demo-type-row"><span class="demo-type-tag">Muted</span><span class="text-sm text-muted">Caption metadata, variant descriptors, and helper text.</span></div>
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} VIEW 2: PRODUCT CARDS, COLLECTION CARDS, BUTTONS, BADGES & SWATCHES {%- endcomment -%}
+    <div
+      id="panel-cards-{{ section.id }}"
+      role="tabpanel"
+      aria-labelledby="tab-cards-{{ section.id }}"
+      x-show="activeView === 'cards'"
+      x-cloak
+      class="demo-showcase__panel"
+    >
+      <div class="demo-subblock">
+        <h3 class="demo-panel__title">Product Card Variants (Bordered / Elevated / Minimal)</h3>
+        <p class="text-sm text-muted mb-6">Rendered live with store catalog data, hover secondary image, swatches, rating, wishlist, quick-view &amp; quick-add.</p>
+        <div class="demo-grid demo-grid--3">
+          <div>
+            <div class="demo-variant-label">Variant: Bordered (4:5)</div>
+            {%- if sample_product != blank -%}
+              {%- render 'card-product', product: sample_product, card_style: 'bordered', image_ratio: '4/5', lazy: 'lazy' -%}
+            {%- else -%}
+              {%- render 'skeleton-loader', type: 'product-card' -%}
+            {%- endif -%}
+          </div>
+          <div>
+            <div class="demo-variant-label">Variant: Elevated (1:1)</div>
+            {%- assign prod_two = collections.all.products[1] | default: sample_product -%}
+            {%- if prod_two != blank -%}
+              {%- render 'card-product', product: prod_two, card_style: 'elevated', image_ratio: '1/1', lazy: 'lazy' -%}
+            {%- else -%}
+              {%- render 'skeleton-loader', type: 'product-card' -%}
+            {%- endif -%}
+          </div>
+          <div>
+            <div class="demo-variant-label">Variant: Minimal (Centered)</div>
+            {%- assign prod_three = collections.all.products[2] | default: sample_product -%}
+            {%- if prod_three != blank -%}
+              {%- render 'card-product', product: prod_three, card_style: 'minimal', image_ratio: '4/5', text_align: 'center', lazy: 'lazy' -%}
+            {%- else -%}
+              {%- render 'skeleton-loader', type: 'product-card' -%}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-subblock mt-10">
+        <h3 class="demo-panel__title">Collection Card Variants (Below / Overlay / Pill)</h3>
+        <p class="text-sm text-muted mb-6">Three built-in styles switchable globally or per block.</p>
+        <div class="demo-grid demo-grid--3">
+          <div>
+            <div class="demo-variant-label">Style: Below</div>
+            {%- render 'card-collection', collection: sample_collection, card_style: 'below', show_product_count: true -%}
+          </div>
+          <div>
+            <div class="demo-variant-label">Style: Overlay</div>
+            {%- render 'card-collection', collection: sample_collection, card_style: 'overlay', show_product_count: true -%}
+          </div>
+          <div>
+            <div class="demo-variant-label">Style: Pill</div>
+            {%- render 'card-collection', collection: sample_collection, card_style: 'pill', show_product_count: true -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-grid demo-grid--2 mt-10">
+        <div class="ui-paper">
+          <h3 class="demo-panel__title mb-4">Button Variants &amp; Sizes</h3>
+          <div class="demo-wrap-row">
+            <button type="button" class="btn btn-primary">Primary Solid</button>
+            <button type="button" class="btn btn-secondary">Secondary Outline</button>
+            <button type="button" class="btn btn-soft">Soft Surface</button>
+            <button type="button" class="btn btn-ghost">Ghost Minimal</button>
+          </div>
+          <div class="demo-wrap-row mt-4">
+            <button type="button" class="btn btn-primary btn-sm">Small</button>
+            <button type="button" class="btn btn-primary">Default</button>
+            <button type="button" class="btn btn-primary btn-lg">Large</button>
+            <button type="button" class="btn btn-primary" disabled>Disabled</button>
+          </div>
+        </div>
+
+        <div class="ui-paper">
+          <h3 class="demo-panel__title mb-4">Badges &amp; Swatch Tokens</h3>
+          <div class="demo-wrap-row mb-6">
+            <span class="badge badge-sale">-25% Sale</span>
+            <span class="badge badge-new">New Arrival</span>
+            <span class="badge badge-sold-out">Sold Out</span>
+            <span class="badge badge-custom">Featured</span>
+          </div>
+          <div class="demo-wrap-row">
+            {%- for swatch_name in swatch_names -%}
+              <span class="demo-swatch-item">
+                <span class="swatch-dot" style="{%- render 'swatch-style', value: swatch_name -%}" aria-hidden="true"></span>
+                <span class="text-sm">{{ swatch_name }}</span>
+              </span>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} VIEW 3: ALL UI SNIPPETS & INTERACTIVE CONTROLS {%- endcomment -%}
+    <div
+      id="panel-snippets-{{ section.id }}"
+      role="tabpanel"
+      aria-labelledby="tab-snippets-{{ section.id }}"
+      x-show="activeView === 'snippets'"
+      x-cloak
+      class="demo-showcase__panel"
+    >
+      <div class="demo-grid demo-grid--2">
+        <div class="ui-paper">
+          <h3 class="demo-panel__title mb-4">Alerts (`ui-alert`) &amp; Toasts (`ui-toast`)</h3>
+          <div class="demo-stack-sm">
+            {%- render 'ui-alert', variant: 'info', title: 'Information', message: 'Free express shipping unlocked on orders over $75.' -%}
+            {%- render 'ui-alert', variant: 'success', title: 'Success', message: 'Item added to your wishlist and synced across devices.' -%}
+            {%- render 'ui-alert', variant: 'warning', title: 'Low Stock', message: 'Only 3 items remaining in Medium.' -%}
+            {%- render 'ui-alert', variant: 'error', title: 'Validation Error', message: 'Please enter a valid postal code to estimate delivery.' -%}
+          </div>
+          <div class="demo-wrap-row mt-4">
+            <button type="button" class="btn btn-primary btn-sm" @click="$store.toast.show('Added item to bag', 'default')">Trigger Default Toast</button>
+            <button type="button" class="btn btn-secondary btn-sm" @click="$store.toast.show('Saved preferences!', 'success')">Trigger Success Toast</button>
+            <button type="button" class="btn btn-soft btn-sm" @click="$store.toast.show('Action could not be completed', 'error')">Trigger Error Toast</button>
+          </div>
+        </div>
+
+        <div class="ui-paper">
+          <h3 class="demo-panel__title mb-4">Form Controls (`ui-checkbox`, `ui-switch`, `ui-radio-group`, `ui-tooltip`)</h3>
+          <div class="demo-stack-sm">
+            <div class="demo-wrap-row">
+              {%- assign cb1 = 'demo-cb-1-' | append: section.id -%}
+              {%- assign cb2 = 'demo-cb-2-' | append: section.id -%}
+              {%- assign cb3 = 'demo-cb-3-' | append: section.id -%}
+              {%- assign cb4 = 'demo-cb-4-' | append: section.id -%}
+              {%- render 'ui-checkbox', id: cb1, label: 'Checked', checked: true -%}
+              {%- render 'ui-checkbox', id: cb2, label: 'Unchecked' -%}
+              {%- render 'ui-checkbox', id: cb3, label: 'Indeterminate', indeterminate: true -%}
+              {%- render 'ui-checkbox', id: cb4, label: 'Disabled', disabled: true -%}
+            </div>
+
+            <div class="demo-wrap-row mt-2">
+              {%- assign sw1 = 'demo-sw-1-' | append: section.id -%}
+              {%- assign sw2 = 'demo-sw-2-' | append: section.id -%}
+              {%- render 'ui-switch', id: sw1, label: 'Express checkout', model: 'switchA', checked: true -%}
+              {%- render 'ui-switch', id: sw2, label: 'Gift wrapping', model: 'switchB' -%}
+              {%- assign tt1 = 'demo-tt-' | append: section.id -%}
+              {%- render 'ui-tooltip', id: tt1, trigger_label: 'Tooltip ?', text: 'Accessible hover & keyboard focus tooltip.' -%}
+            </div>
+
+            <div>
+              <div class="demo-variant-label">Radio Group (Standard)</div>
+              {%- assign rg1 = 'demo-radio-std-' | append: section.id -%}
+              {%- render 'ui-radio-group', name: rg1, options: 'Standard|Express|Same Day', model: 'radioStd', variant: 'standard', checked_first: true -%}
+            </div>
+
+            <div>
+              <div class="demo-variant-label">Radio Group (Card Variant)</div>
+              {%- assign rg2 = 'demo-radio-card-' | append: section.id -%}
+              {%- render 'ui-radio-group', name: rg2, options: 'Pick Up in Store|Courier Delivery', model: 'radioCard', variant: 'card', checked_first: true -%}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-grid demo-grid--2 mt-8">
+        <div class="ui-paper">
+          <div class="demo-panel__head mb-4">
+            <h3 class="demo-panel__title">Stepper (`ui-stepper` Horizontal &amp; Vertical)</h3>
+            <div class="demo-chip-row">
+              <button type="button" class="btn btn-soft btn-sm" @click="demoStep = Math.max(1, demoStep - 1)">Prev</button>
+              <button type="button" class="btn btn-primary btn-sm" @click="demoStep = Math.min(4, demoStep + 1)">Next</button>
+            </div>
+          </div>
+          {%- render 'ui-stepper', steps: 'Select Style|Pick Size|Review Bundle', active_var: 'demoStep', orientation: 'horizontal' -%}
+          <div class="mt-6">
+            {%- render 'ui-stepper', steps: 'Order Placed|Quality Check|Dispatched', active_var: 'demoStep', orientation: 'vertical' -%}
+          </div>
+        </div>
+
+        <div class="ui-paper">
+          <h3 class="demo-panel__title mb-4">Shipping Bar, Rating Breakdown &amp; Actions</h3>
+          {%- render 'free-shipping-bar', id: 'demo-shipping-bar' -%}
+          <div class="mt-4">
+            {%- render 'rating-breakdown' -%}
+          </div>
+          <div class="demo-wrap-row mt-4">
+            {%- render 'social-sharing' -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-grid demo-grid--3 mt-8">
+        <div class="ui-paper">
+          <h3 class="demo-panel__title mb-4">Skeleton Loaders &amp; Spinner</h3>
+          <div class="demo-stack-sm">
+            {%- render 'loading-spinner' -%}
+            {%- render 'skeleton-loader', type: 'text' -%}
+            {%- render 'skeleton-loader', type: 'button' -%}
+            {%- render 'skeleton-loader', type: 'product-card' -%}
+          </div>
+        </div>
+
+        <div class="ui-paper">
+          <h3 class="demo-panel__title mb-4">Empty State (`empty-state`)</h3>
+          {%- render 'empty-state',
+            title: 'No matching items',
+            message: 'Clear your active filters or explore our full catalog.',
+            button_label: 'Browse all products',
+            button_link: routes.all_products_collection_url
+          -%}
+        </div>
+
+        <div class="ui-paper">
+          <h3 class="demo-panel__title mb-4">Navigation Tree (`tree-view`)</h3>
+          {%- if linklists['main-menu'].links.size > 0 -%}
+            {%- render 'tree-view', menu: linklists['main-menu'], heading: 'Store Categories' -%}
+          {%- else -%}
+            <p class="text-sm text-muted">Assign links to Main Menu in Navigation settings to preview nested categories.</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="ui-paper mt-8">
+        <h3 class="demo-panel__title mb-2">Bundle Transfer List (`ui-transfer-list`)</h3>
+        <p class="text-sm text-muted mb-4">Interactive dual-list bundle builder with live subtotal and multi-item Cart API submission.</p>
+        {%- if collections.all.products.size > 0 -%}
+          {%- render 'ui-transfer-list', source_collection: collections.all -%}
+        {%- else -%}
+          <p class="text-sm text-muted">Add products to your store catalog to interact with the Transfer List bundle builder.</p>
+        {%- endif -%}
+      </div>
+
+      <div class="ui-paper mt-8">
+        <h3 class="demo-panel__title mb-4">Inline SVG Icon System (`icon-system`)</h3>
+        <div class="demo-icon-grid">
+          {%- for icon_name in icon_names -%}
+            <div class="demo-icon-card">
+              {%- render 'icon-system', icon: icon_name, size: 22 -%}
+              <span class="demo-icon-name">{{ icon_name }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Demo showcase hub",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Interactive Theme & Component Showcase"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Preview every layout variant, Horizon theme block, card style, and UI snippet live."
+    },
+    {
+      "type": "select",
+      "id": "default_tab",
+      "label": "Default active demo view",
+      "options": [
+        { "value": "sections", "label": "01. Sections & Layout Variants" },
+        { "value": "cards", "label": "02. Cards, Buttons & Badges" },
+        { "value": "snippets", "label": "03. All UI Snippets & Controls" }
+      ],
+      "default": "sections"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_page_links",
+      "label": "Show standalone demo page links",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "default", "label": "White" },
+        { "value": "surface", "label": "Light gray" },
+        { "value": "dark", "label": "Black (inverted)" }
+      ],
+      "default": "default"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Demo showcase hub"
+    }
+  ]
+}
+{% endschema %}

@@ -42,7 +42,10 @@
         }
       },
       "block_order": ["brand", "shop-links", "info-links", "newsletter"],
-      "settings": {}
+      "settings": {
+        "footer_layout": "editorial",
+        "color_scheme": "surface"
+      }
     }
   },
   "order": ["footer"]

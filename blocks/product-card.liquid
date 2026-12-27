@@ -1,12 +1,13 @@
 {%- comment -%} Theme Block: product-card — Embed any product card inside a blocks section/group {%- endcomment -%}
 <div class="theme-block-product-card" {{ block.shopify_attributes }}>
-  {%- if block.settings.product != blank -%}
+  {%- assign block_product = block.settings.product | default: collections.all.products.first -%}
+  {%- if block_product != blank -%}
     {%- assign chosen_style = block.settings.card_style -%}
     {%- if chosen_style == 'inherit' -%}
       {%- assign chosen_style = settings.card_style -%}
     {%- endif -%}
     {%- render 'card-product',
-      product: block.settings.product,
+      product: block_product,
       card_style: chosen_style,
       show_quick_add: block.settings.show_quick_add,
       show_quick_view: block.settings.show_quick_view,

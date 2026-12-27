@@ -5,7 +5,8 @@
 
     {%- form 'customer_login', class: 'auth-card__form' -%}
       {%- if form.errors -%}
-        {%- render 'ui-alert', variant: 'error', message: form.errors | default_errors -%}
+        {%- assign form_errors_html = form.errors | default_errors -%}
+        {%- render 'ui-alert', variant: 'error', message: form_errors_html -%}
       {%- endif -%}
 
       <div class="field">
@@ -38,7 +39,8 @@
         {%- render 'ui-alert', variant: 'success', message: 'We sent a password reset link to your email.' -%}
       {%- endif -%}
       {%- if form.errors -%}
-        {%- render 'ui-alert', variant: 'error', message: form.errors | default_errors -%}
+        {%- assign form_errors_html = form.errors | default_errors -%}
+        {%- render 'ui-alert', variant: 'error', message: form_errors_html -%}
       {%- endif -%}
 
       <div class="field">

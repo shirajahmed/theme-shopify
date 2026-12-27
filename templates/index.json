@@ -11,46 +11,173 @@
   "sections": {
     "hero-banner": {
       "type": "hero-banner",
+      "blocks": {
+        "cta-primary": {
+          "type": "button",
+          "settings": {
+            "label": "Shop Collection",
+            "link": "/collections/all"
+          }
+        },
+        "cta-story": {
+          "type": "button",
+          "settings": {
+            "label": "Our Story",
+            "link": "/pages/about"
+          }
+        }
+      },
+      "block_order": ["cta-primary", "cta-story"],
       "settings": {
         "subheading": "New Season",
         "heading": "Minimalist Essentials",
-        "text": "<p>Clean silhouettes crafted for everyday wear.</p>",
-        "button_label": "Shop Collection",
-        "button_link": "/collections/all"
+        "text": "<p>Clean silhouettes crafted for everyday wear with timeless proportion and contrast.</p>",
+        "overlay_opacity": 30,
+        "min_height": 600,
+        "content_position": "middle-center",
+        "full_width": true
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "item-1": { "type": "item", "settings": { "text": "Free Express Shipping Over $75" } },
+        "item-2": { "type": "item", "settings": { "text": "30-Day Hassle-Free Returns" } },
+        "item-3": { "type": "item", "settings": { "text": "New Arrivals Now Live" } },
+        "item-4": { "type": "item", "settings": { "text": "Crafted With Intention" } }
+      },
+      "block_order": ["item-1", "item-2", "item-3", "item-4"],
+      "settings": {
+        "color_scheme": "dark",
+        "speed": 25,
+        "pause_on_hover": true
       }
     },
     "featured-collections": {
       "type": "featured-collections",
       "blocks": {
-        "collection-1": { "type": "collection", "settings": {} },
-        "collection-2": { "type": "collection", "settings": {} },
-        "collection-3": { "type": "collection", "settings": {} }
+        "col-1": { "type": "collection", "settings": {} },
+        "col-2": { "type": "collection", "settings": {} },
+        "col-3": { "type": "collection", "settings": {} }
       },
-      "block_order": ["collection-1", "collection-2", "collection-3"],
-      "settings": {}
+      "block_order": ["col-1", "col-2", "col-3"],
+      "settings": {
+        "heading": "Shop by Collection",
+        "show_product_count": true
+      }
     },
     "featured-products": {
       "type": "featured-products",
       "blocks": {
-        "product-1": { "type": "product", "settings": {} },
-        "product-2": { "type": "product", "settings": {} },
-        "product-3": { "type": "product", "settings": {} },
-        "product-4": { "type": "product", "settings": {} }
+        "p-1": { "type": "product", "settings": {} },
+        "p-2": { "type": "product", "settings": {} },
+        "p-3": { "type": "product", "settings": {} },
+        "p-4": { "type": "product", "settings": {} }
       },
-      "block_order": ["product-1", "product-2", "product-3", "product-4"],
+      "block_order": ["p-1", "p-2", "p-3", "p-4"],
       "settings": {
         "heading": "Featured Products",
-        "subheading": "Curated pieces designed with timeless black-and-white balance."
+        "subheading": "Curated pieces designed with balanced monochrome clarity.",
+        "products_per_row": 4,
+        "show_quick_add": true,
+        "show_vendor": false,
+        "button_label": "View All Products",
+        "button_link": "/collections/all"
       }
     },
     "image-with-text": {
       "type": "image-with-text",
       "settings": {
+        "color_scheme": "surface",
+        "image_position": "left",
         "subheading": "Our Philosophy",
-        "heading": "Designed with intention",
-        "text": "<p>Every detail is pared back to what matters: proportion, contrast, and enduring quality.</p>",
-        "button_label": "Explore Story",
-        "button_link": "/collections/all"
+        "heading": "Designed With Intention",
+        "text": "<p>Every detail is pared back to what matters: enduring materials, clean construction, and effortless everyday utility.</p>",
+        "button_label": "Read Our Story",
+        "button_link": "/pages/about"
+      }
+    },
+    "shop-the-look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "spot-1": { "type": "hotspot", "settings": { "x_pos": 34, "y_pos": 42 } },
+        "spot-2": { "type": "hotspot", "settings": { "x_pos": 66, "y_pos": 58 } }
+      },
+      "block_order": ["spot-1", "spot-2"],
+      "settings": {
+        "heading": "Shop the Look",
+        "color_scheme": "default"
+      }
+    },
+    "multicolumn": {
+      "type": "multicolumn",
+      "blocks": {
+        "mc-1": {
+          "type": "column",
+          "settings": {
+            "icon": "sparkles",
+            "heading": "Thoughtful Materials",
+            "text": "<p>Heavyweight organic fabrics and durable hardware built to outlast trends.</p>"
+          }
+        },
+        "mc-2": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "heading": "Fast Global Delivery",
+            "text": "<p>Tracked dispatch within 24 hours and complimentary express shipping over $75.</p>"
+          }
+        },
+        "mc-3": {
+          "type": "column",
+          "settings": {
+            "icon": "shield",
+            "heading": "Lifetime Care",
+            "text": "<p>Easy 30-day exchanges backed by dedicated customer support.</p>"
+          }
+        }
+      },
+      "block_order": ["mc-1", "mc-2", "mc-3"],
+      "settings": {
+        "heading": "Why Choose Us",
+        "columns": "3",
+        "text_align": "left",
+        "card_background": true,
+        "color_scheme": "surface"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t-1": {
+          "type": "testimonial",
+          "settings": {
+            "text": "The fit, weight, and finish exceeded every expectation.",
+            "author": "Maya Lin",
+            "rating": 5
+          }
+        },
+        "t-2": {
+          "type": "testimonial",
+          "settings": {
+            "text": "Fast shipping and effortless checkout from mobile.",
+            "author": "Devon Brooks",
+            "rating": 5
+          }
+        },
+        "t-3": {
+          "type": "testimonial",
+          "settings": {
+            "text": "Clean everyday staples I wear every single week.",
+            "author": "Sora Takahashi",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": ["t-1", "t-2", "t-3"],
+      "settings": {
+        "color_scheme": "dark",
+        "heading": "Loved by Customers"
       }
     },
     "trust-badges": {
@@ -86,9 +213,13 @@
   },
   "order": [
     "hero-banner",
+    "marquee",
     "featured-collections",
     "featured-products",
     "image-with-text",
+    "shop-the-look",
+    "multicolumn",
+    "testimonials",
     "trust-badges",
     "newsletter"
   ]

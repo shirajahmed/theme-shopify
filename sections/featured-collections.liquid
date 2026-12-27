@@ -3,14 +3,28 @@
 <section class="featured-collections section-spacing" aria-labelledby="featured-collections-{{ section.id }}">
   <div class="page-width">
     {%- if section.settings.heading != blank -%}
-      <h2 id="featured-collections-{{ section.id }}" class="section-header__title">
-        {{ section.settings.heading | escape }}
-      </h2>
+      <div class="section-header section-header--split">
+        <div class="section-header__copy">
+          <h2 id="featured-collections-{{ section.id }}" class="section-header__title">
+            {{ section.settings.heading | escape }}
+          </h2>
+        </div>
+        <a href="{{ routes.collections_url }}" class="section-header__link">
+          View all collections
+          {%- render 'icon-system', icon: 'arrow-right', size: 15 -%}
+        </a>
+      </div>
     {%- endif -%}
 
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {%- for block in section.blocks -%}
+        {%- assign col_idx = forloop.index0 -%}
         {%- assign collection = block.settings.collection -%}
+        {%- if collection == blank -%}
+          {%- for col in collections offset: col_idx limit: 1 -%}
+            {%- assign collection = col -%}
+          {%- endfor -%}
+        {%- endif -%}
         {%- render 'card-collection',
           collection: collection,
           show_product_count: section.settings.show_product_count

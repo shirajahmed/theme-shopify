@@ -28,13 +28,14 @@
 
         {%- for block in section.blocks -%}
           {%- assign idx = forloop.index0 -%}
+          {%- assign spot_product = block.settings.product | default: collections.all.products[idx] -%}
           <button
             type="button"
             class="shop-the-look__pin"
             :class="{ 'is-active': activeSpot === {{ idx }} }"
             style="left: {{ block.settings.x_pos }}%; top: {{ block.settings.y_pos }}%;"
             @click="activeSpot = {{ idx }}"
-            aria-label="View product {{ forloop.index }}: {{ block.settings.product.title | default: 'Featured item' | escape }}"
+            aria-label="View product {{ forloop.index }}: {{ spot_product.title | default: 'Featured item' | escape }}"
             {{ block.shopify_attributes }}
           >
             {{ forloop.index }}
@@ -45,9 +46,10 @@
       <div class="shop-the-look__sidebar">
         {%- for block in section.blocks -%}
           {%- assign idx = forloop.index0 -%}
+          {%- assign spot_product = block.settings.product | default: collections.all.products[idx] -%}
           <div x-show="activeSpot === {{ idx }}" {% unless forloop.first %}x-cloak{% endunless %}>
-            {%- if block.settings.product != blank -%}
-              {%- render 'card-product', product: block.settings.product, lazy: 'lazy' -%}
+            {%- if spot_product != blank -%}
+              {%- render 'card-product', product: spot_product, lazy: 'lazy' -%}
             {%- else -%}
               {%- render 'skeleton-loader', type: 'product-card' -%}
             {%- endif -%}
@@ -100,8 +102,8 @@
       "limit": 5,
       "settings": [
         { "type": "product", "id": "product", "label": "Product" },
-        { "type": "range", "id": "x_pos", "label": "Horizontal position (%)", "min": 10, "max": 90, "step": 2, "unit": "%", "default": 35 },
-        { "type": "range", "id": "y_pos", "label": "Vertical position (%)", "min": 10, "max": 90, "step": 2, "unit": "%", "default": 45 }
+        { "type": "range", "id": "x_pos", "label": "Horizontal position (%)", "min": 10, "max": 90, "step": 2, "unit": "%", "default": 34 },
+        { "type": "range", "id": "y_pos", "label": "Vertical position (%)", "min": 10, "max": 90, "step": 2, "unit": "%", "default": 44 }
       ]
     }
   ],
