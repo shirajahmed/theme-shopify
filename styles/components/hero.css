@@ -28,6 +28,24 @@
   object-fit: cover;
 }
 
+.hero-banner__image--desktop {
+  display: none;
+}
+
+.hero-banner__image--mobile {
+  display: block;
+}
+
+@media (width >= 768px) {
+  .hero-banner__image--desktop {
+    display: block;
+  }
+
+  .hero-banner__image--mobile {
+    display: none;
+  }
+}
+
 .hero-banner__overlay {
   position: absolute;
   inset: 0;
