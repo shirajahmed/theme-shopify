@@ -48,10 +48,10 @@
 
 .badge-sold-out {
   background: rgb(var(--color-muted));
-  color: #fff;
+  color: rgb(var(--color-background));
 }
 
 .badge-custom {
   background: rgb(var(--color-accent));
-  color: #fff;
+  color: rgb(var(--color-background));
 }

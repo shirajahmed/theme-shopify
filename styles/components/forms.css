@@ -22,7 +22,7 @@
   color: rgb(var(--color-foreground));
   background-color: rgb(var(--color-background));
   border: 1px solid rgb(var(--color-border));
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-input, var(--radius-md));
   transition: border-color var(--duration-fast) var(--ease-smooth);
   appearance: none;
 }
