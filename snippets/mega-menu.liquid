@@ -46,6 +46,35 @@
                 </li>
               {%- endfor -%}
             </ul>
+
+            {%- if blocks != blank -%}
+              {%- assign parent_lower = link.title | downcase | strip -%}
+              <div class="mega-menu__promos">
+                {%- for block in blocks -%}
+                  {%- if block.type == 'mega_promo' -%}
+                    {%- assign target_label = block.settings.menu_label | downcase | strip -%}
+                    {%- if target_label == parent_lower -%}
+                      <a href="{{ block.settings.link | default: link.url }}" class="mega-menu__promo" {{ block.shopify_attributes }}>
+                        {%- if block.settings.image != blank -%}
+                          <div class="mega-menu__promo-media">
+                            {%- render 'responsive-image',
+                              image: block.settings.image,
+                              alt: block.settings.title,
+                              loading: 'lazy',
+                              widths: '320, 480',
+                              sizes: '240px'
+                            -%}
+                          </div>
+                        {%- endif -%}
+                        {%- if block.settings.title != blank -%}
+                          <span class="mega-menu__promo-title">{{ block.settings.title | escape }}</span>
+                        {%- endif -%}
+                      </a>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
           </div>
         </div>
       {%- endif -%}

@@ -13,10 +13,10 @@
 -%}
 
 <header
-  class="header header--{{ header_layout }} {% if sticky_mode == 'always' %}header--sticky{% elsif sticky_mode == 'scroll-up' %}header--sticky header--scroll-up{% endif %}"
+  class="header header--{{ header_layout }} {% if sticky_mode == 'always' %}header--sticky{% elsif sticky_mode == 'scroll-up' %}header--sticky header--scroll-up{% endif %}{% if section.settings.transparent_on_home and template.name == 'index' %} header--transparent{% endif %}"
   role="banner"
   x-data="siteHeader({{ sticky_mode | json | escape }})"
-  :class="{ 'header--hidden': hidden }"
+  :class="{ 'header--hidden': hidden, 'header--scrolled': scrolled }"
 >
   <div class="page-width header__inner">
     <button
@@ -60,7 +60,8 @@
           {%- render 'mega-menu',
             menu: section.settings.menu,
             mega_menu_style: section.settings.mega_menu_style,
-            show_demo_menu: section.settings.show_demo_menu
+            show_demo_menu: section.settings.show_demo_menu,
+            blocks: section.blocks
           -%}
         </nav>
       {%- endif -%}
@@ -180,9 +181,21 @@
       "default": "always"
     },
     {
+      "type": "checkbox",
+      "id": "transparent_on_home",
+      "label": "Transparent header on homepage",
+      "default": false
+    },
+    {
       "type": "image_picker",
       "id": "logo",
       "label": "Logo image (Light mode)"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_on_home",
+      "label": "Transparent header on homepage",
+      "default": false
     },
     {
       "type": "image_picker",
@@ -228,6 +241,23 @@
       "id": "cart_icon_bubble",
       "label": "Show cart count bubble",
       "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_promo",
+      "name": "Mega menu promo tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_label",
+          "label": "Parent menu item title",
+          "info": "Matches the exact menu item name (e.g., Shop)."
+        },
+        { "type": "image_picker", "id": "image", "label": "Promo image" },
+        { "type": "text", "id": "title", "label": "Promo heading", "default": "New Arrivals" },
+        { "type": "url", "id": "link", "label": "Promo link" }
+      ]
     }
   ]
 }

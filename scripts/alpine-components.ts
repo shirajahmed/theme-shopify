@@ -52,14 +52,18 @@ function formatMoney(cents: number, fallbackCurrency = 'USD'): string {
 export function registerAlpineComponents(): void {
   Alpine.data('siteHeader', (stickyMode = 'always') => ({
     hidden: false,
+    scrolled: false,
     lastY: 0,
     init() {
-      if (stickyMode !== 'scroll-up') return;
+      this.scrolled = window.scrollY > 40;
       window.addEventListener(
         'scroll',
         () => {
           const y = window.scrollY;
-          this.hidden = y > 120 && y > this.lastY;
+          this.scrolled = y > 40;
+          if (stickyMode === 'scroll-up') {
+            this.hidden = y > 120 && y > this.lastY;
+          }
           this.lastY = y;
         },
         { passive: true }

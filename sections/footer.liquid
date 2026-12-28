@@ -79,9 +79,44 @@
             {{ shop | login_button: action: 'follow' }}
           </div>
         {%- endif -%}
+        {%- if section.settings.show_policies and shop.policies.size > 0 -%}
+          <ul class="footer__policies">
+            {%- for policy in shop.policies -%}
+              {%- if policy != blank -%}
+                <li><a href="{{ policy.url }}" class="footer__policy-link">{{ policy.title | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
       </div>
 
       <div class="footer__bottom-right">
+        {%- if section.settings.show_social_links -%}
+          {%- assign has_social = false -%}
+          {%- if settings.social_instagram_link != blank or settings.social_facebook_link != blank or settings.social_twitter_link != blank or settings.social_tiktok_link != blank or settings.social_youtube_link != blank -%}
+            {%- assign has_social = true -%}
+          {%- endif -%}
+          {%- if has_social -%}
+            <ul class="footer__social" aria-label="Social media">
+              {%- if settings.social_instagram_link != blank -%}
+                <li><a href="{{ settings.social_instagram_link }}" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">{%- render 'icon-system', icon: 'instagram', size: 18 -%}</a></li>
+              {%- endif -%}
+              {%- if settings.social_facebook_link != blank -%}
+                <li><a href="{{ settings.social_facebook_link }}" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{%- render 'icon-system', icon: 'facebook', size: 18 -%}</a></li>
+              {%- endif -%}
+              {%- if settings.social_twitter_link != blank -%}
+                <li><a href="{{ settings.social_twitter_link }}" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">{%- render 'icon-system', icon: 'twitter', size: 18 -%}</a></li>
+              {%- endif -%}
+              {%- if settings.social_tiktok_link != blank -%}
+                <li><a href="{{ settings.social_tiktok_link }}" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="TikTok">{%- render 'icon-system', icon: 'tiktok', size: 18 -%}</a></li>
+              {%- endif -%}
+              {%- if settings.social_youtube_link != blank -%}
+                <li><a href="{{ settings.social_youtube_link }}" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">{%- render 'icon-system', icon: 'youtube', size: 18 -%}</a></li>
+              {%- endif -%}
+            </ul>
+          {%- endif -%}
+        {%- endif -%}
+
         {%- render 'localization-selector',
           show_country: section.settings.enable_country_selector,
           show_language: section.settings.enable_language_selector
@@ -129,7 +164,9 @@
     { "type": "image_picker", "id": "logo", "label": "Logo" },
     { "type": "checkbox", "id": "enable_country_selector", "label": "Show country/currency selector", "default": true },
     { "type": "checkbox", "id": "enable_language_selector", "label": "Show language selector", "default": true },
-    { "type": "checkbox", "id": "show_follow_on_shop", "label": "Show Follow on Shop button", "default": true }
+    { "type": "checkbox", "id": "show_follow_on_shop", "label": "Show Follow on Shop button", "default": true },
+    { "type": "checkbox", "id": "show_social_links", "label": "Show social media links", "default": true },
+    { "type": "checkbox", "id": "show_policies", "label": "Show store policy links", "default": true }
   ],
   "blocks": [
     { "type": "@app" },
