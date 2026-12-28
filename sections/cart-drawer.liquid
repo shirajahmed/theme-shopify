@@ -213,13 +213,16 @@
         <a href="{{ routes.cart_url }}" class="btn btn-secondary btn-full">
           {{ 'sections.cart.view_cart' | t }}
         </a>
-        <a
-          href="{{ routes.checkout_url }}"
-          class="btn btn-primary btn-full"
-          @click="$el.classList.add('is-loading'); $el.setAttribute('aria-busy', 'true')"
-        >
-          {{ 'sections.cart.checkout' | t }}
-        </a>
+        <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__checkout-form">
+          <button
+            type="submit"
+            name="checkout"
+            class="btn btn-primary btn-full"
+            {% if cart.item_count == 0 %}disabled aria-disabled="true"{% endif %}
+          >
+            {{ 'sections.cart.checkout' | t }}
+          </button>
+        </form>
       </div>
     </div>
   </div>

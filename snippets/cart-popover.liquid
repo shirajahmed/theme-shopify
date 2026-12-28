@@ -61,7 +61,9 @@
       </div>
       <div class="cart-popover__actions">
         <a href="{{ routes.cart_url }}" class="btn btn-secondary btn-sm btn-full">{{ 'sections.cart.view_cart' | t }}</a>
-        <a href="{{ routes.checkout_url }}" class="btn btn-primary btn-sm btn-full">{{ 'sections.cart.checkout' | t }}</a>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="btn btn-primary btn-sm btn-full">{{ 'sections.cart.checkout' | t }}</button>
+        </form>
       </div>
     </div>
   </div>
