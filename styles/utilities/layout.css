@@ -9,14 +9,14 @@ body {
   width: 100%;
   max-width: var(--page-width);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  padding-inline: clamp(1rem, 3vw, var(--container-padding-x, 2.5rem));
 }
 
 .narrow-width {
   width: 100%;
   max-width: var(--narrow-width);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  padding-inline: clamp(1rem, 3vw, var(--container-padding-x, 2.5rem));
 }
 
 .section-spacing {
@@ -26,23 +26,76 @@ body {
 .section-spacing-sm {
   padding-block: clamp(1.25rem, 2.5vw, var(--section-spacing-sm));
 }
-/* Responsive grid */
-.grid-products {
+/* Responsive CSS Grid (driven by Theme Settings -> Layout tokens) */
+.grid-products,
+.u-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.875rem, 2vw, 1.75rem);
+  grid-template-columns: repeat(var(--grid-cols-mobile, 2), minmax(0, 1fr));
+  gap: var(--grid-gutter-y, 1.75rem) var(--grid-gutter-x, 1.5rem);
 }
 
 @media (width >= 768px) {
-  .grid-products {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .grid-products,
+  .u-grid {
+    grid-template-columns: repeat(var(--grid-cols-tablet, 3), minmax(0, 1fr));
   }
 }
 
 @media (width >= 1024px) {
-  .grid-products {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .grid-products,
+  .u-grid {
+    grid-template-columns: repeat(var(--grid-cols-desktop, 4), minmax(0, 1fr));
   }
+}
+
+.u-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--grid-min-col, 15rem), 1fr));
+  gap: var(--grid-gutter-y, 1.75rem) var(--grid-gutter-x, 1.5rem);
+}
+
+.u-container {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, var(--container-padding-x, 2.5rem));
+}
+
+.u-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gutter-y, 1.5rem);
+}
+
+.u-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--grid-gutter-x, 1.5rem);
+}
+
+.u-z-dropdown {
+  z-index: var(--z-dropdown);
+}
+
+.u-z-sticky {
+  z-index: var(--z-sticky);
+}
+
+.u-z-overlay {
+  z-index: var(--z-overlay);
+}
+
+.u-z-drawer {
+  z-index: var(--z-drawer);
+}
+
+.u-z-modal {
+  z-index: var(--z-modal);
+}
+
+.u-z-toast {
+  z-index: var(--z-toast);
 }
 /* Responsive visibility utilities */
 @media (width < 768px) {

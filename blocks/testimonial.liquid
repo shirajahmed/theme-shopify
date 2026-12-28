@@ -1,5 +1,5 @@
 {%- comment -%} Theme Block: testimonial — Standalone customer quote + rating + avatar {%- endcomment -%}
-<blockquote class="testimonial theme-block-testimonial" {{ block.shopify_attributes }}>
+<blockquote class="testimonial theme-block-testimonial testimonial--{{ block.settings.style_variant | default: 'bordered' }}" {{ block.shopify_attributes }}>
   {%- if block.settings.rating > 0 -%}
     <div class="testimonial__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
       {%- for i in (1..5) -%}
@@ -25,6 +25,17 @@
 {
   "name": "Testimonial",
   "settings": [
+    {
+      "type": "select",
+      "id": "style_variant",
+      "label": "Style variant",
+      "options": [
+        { "value": "bordered", "label": "Bordered card" },
+        { "value": "minimal", "label": "Minimal unboxed" },
+        { "value": "elevated", "label": "Elevated shadow" }
+      ],
+      "default": "bordered"
+    },
     { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 1, "default": 5 },
     { "type": "textarea", "id": "quote", "label": "Quote", "default": "Cleanest design and fastest store experience we have ever used." },
     { "type": "text", "id": "author", "label": "Author", "default": "Alex Morgan" },

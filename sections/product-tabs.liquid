@@ -1,6 +1,6 @@
 {%- comment -%} Section: product-tabs — Product description, details, shipping tabs {%- endcomment -%}
 
-<div class="product-tabs" x-data="{ activeTab: 0 }">
+<div class="product-tabs product-tabs--{{ section.settings.style_variant | default: 'underline' }}" x-data="{ activeTab: 0 }">
   <div class="product-tabs__nav" role="tablist">
     {%- for block in section.blocks -%}
       <button
@@ -42,7 +42,19 @@
 {% schema %}
 {
   "name": "Product tabs",
-  "settings": [],
+  "settings": [
+    {
+      "type": "select",
+      "id": "style_variant",
+      "label": "Tab style variant",
+      "options": [
+        { "value": "underline", "label": "Underline" },
+        { "value": "pills", "label": "Pills" },
+        { "value": "boxed", "label": "Boxed cards" }
+      ],
+      "default": "underline"
+    }
+  ],
   "blocks": [
     {
       "type": "tab",

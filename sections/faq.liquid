@@ -4,10 +4,12 @@
   Why details/summary: native browser behavior, accessible, no JS needed.
 {%- endcomment -%}
 
-<section class="faq section-spacing section-scheme--{{ section.settings.color_scheme | default: 'default' }}" aria-labelledby="faq-{{ section.id }}">
-  <div class="narrow-width">
+<section class="faq faq--{{ section.settings.style_variant | default: 'classic' }} section-spacing section-scheme--{{ section.settings.color_scheme | default: 'default' }}" aria-labelledby="faq-{{ section.id }}">
+  <div class="{% if section.settings.style_variant == 'split' %}page-width faq__split{% else %}narrow-width{% endif %}">
     {%- if section.settings.heading != blank -%}
-      <h2 id="faq-{{ section.id }}" class="section-header__title">{{ section.settings.heading | escape }}</h2>
+      <div class="faq__header">
+        <h2 id="faq-{{ section.id }}" class="section-header__title">{{ section.settings.heading | escape }}</h2>
+      </div>
     {%- endif -%}
 
     <div class="faq__list">
@@ -41,6 +43,17 @@
         { "value": "dark", "label": "Black (inverted)" }
       ],
       "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "style_variant",
+      "label": "Style variant",
+      "options": [
+        { "value": "classic", "label": "Classic hairline list" },
+        { "value": "cards", "label": "Boxed cards" },
+        { "value": "split", "label": "Split 2-column" }
+      ],
+      "default": "classic"
     },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" }
   ],

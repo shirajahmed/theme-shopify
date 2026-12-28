@@ -8,7 +8,7 @@
 
 <div class="theme-block-badge-wrap" {{ block.shopify_attributes }}>
   <span
-    class="badge theme-block-badge theme-block-badge--{{ block.settings.shape | default: 'pill' }}"
+    class="badge theme-block-badge theme-block-badge--{{ block.settings.shape | default: 'pill' }} theme-block-badge--{{ block.settings.style_variant | default: 'solid' }}"
     style="{{ custom_style }}"
   >
     {%- if block.settings.icon != 'none' -%}
@@ -35,6 +35,17 @@
         { "value": "truck", "label": "Truck" }
       ],
       "default": "sparkles"
+    },
+    {
+      "type": "select",
+      "id": "style_variant",
+      "label": "Style variant",
+      "options": [
+        { "value": "solid", "label": "Solid" },
+        { "value": "outline", "label": "Outline" },
+        { "value": "soft", "label": "Soft surface" }
+      ],
+      "default": "solid"
     },
     {
       "type": "select",

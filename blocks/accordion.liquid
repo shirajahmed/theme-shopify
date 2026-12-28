@@ -1,5 +1,5 @@
 {%- comment -%} Theme Block: accordion — Reusable collapsible row {%- endcomment -%}
-<details class="faq__item theme-block-accordion" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+<details class="faq__item theme-block-accordion theme-block-accordion--{{ block.settings.style_variant | default: 'minimal' }}" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
   <summary class="faq__question">
     <span class="theme-block-accordion__title">
       {%- if block.settings.icon != 'none' -%}
@@ -22,6 +22,17 @@
 {
   "name": "Accordion row",
   "settings": [
+    {
+      "type": "select",
+      "id": "style_variant",
+      "label": "Style variant",
+      "options": [
+        { "value": "minimal", "label": "Minimal (bottom line)" },
+        { "value": "bordered", "label": "Bordered card" },
+        { "value": "filled", "label": "Filled surface" }
+      ],
+      "default": "minimal"
+    },
     {
       "type": "select",
       "id": "icon",

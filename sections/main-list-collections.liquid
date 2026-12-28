@@ -1,11 +1,20 @@
-{%- comment -%} Section: main-list-collections {%- endcomment -%}
+{%- comment -%} Section: main-list-collections — All collections with layout & card style variants {%- endcomment -%}
 
-<div class="list-collections page-width section-spacing">
-  <h1>{{ 'collections.general.title' | t }}</h1>
+{%- liquid
+  assign list_variant = section.settings.style_variant | default: 'grid'
+  assign card_variant = section.settings.card_style | default: settings.collection_card_style | default: 'below'
+-%}
 
-  <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+<div class="list-collections list-collections--{{ list_variant }} page-width section-spacing">
+  <h1 class="mb-6">{{ 'collections.general.title' | t }}</h1>
+
+  <div class="list-collections__items list-collections__items--{{ list_variant }}">
     {%- for collection in collections -%}
-      {%- render 'card-collection', collection: collection, show_product_count: true -%}
+      {%- render 'card-collection',
+        collection: collection,
+        card_style: card_variant,
+        show_product_count: section.settings.show_product_count
+      -%}
     {%- endfor -%}
   </div>
 </div>
@@ -14,6 +23,30 @@
 {
   "name": "All collections",
   "tag": "section",
-  "settings": []
+  "settings": [
+    {
+      "type": "select",
+      "id": "style_variant",
+      "label": "Layout variant",
+      "options": [
+        { "value": "grid", "label": "Classic grid (3-column)" },
+        { "value": "compact", "label": "Compact grid (4-column)" },
+        { "value": "list", "label": "Horizontal list" }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card variant",
+      "options": [
+        { "value": "below", "label": "Text below image" },
+        { "value": "overlay", "label": "Text overlay" },
+        { "value": "pill", "label": "Circular pill" }
+      ],
+      "default": "below"
+    },
+    { "type": "checkbox", "id": "show_product_count", "label": "Show product count", "default": true }
+  ]
 }
 {% endschema %}

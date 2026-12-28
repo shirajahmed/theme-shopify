@@ -1,14 +1,17 @@
 {%- comment -%} Section: newsletter {%- endcomment -%}
 
-<section class="newsletter section-spacing" aria-labelledby="newsletter-{{ section.id }}">
-  <div class="narrow-width text-center">
-    {%- if section.settings.heading != blank -%}
-      <h2 id="newsletter-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-    {%- endif -%}
-    {%- if section.settings.subheading != blank -%}
-      <p>{{ section.settings.subheading | escape }}</p>
-    {%- endif -%}
+<section class="newsletter newsletter--{{ section.settings.style_variant | default: 'centered' }} section-spacing section-scheme--{{ section.settings.color_scheme | default: 'default' }}" aria-labelledby="newsletter-{{ section.id }}">
+  <div class="{% if section.settings.style_variant == 'split' %}page-width newsletter__split{% else %}narrow-width text-center{% endif %}{% if section.settings.style_variant == 'boxed' %} newsletter__boxed{% endif %}">
+    <div class="newsletter__copy">
+      {%- if section.settings.heading != blank -%}
+        <h2 id="newsletter-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p>{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
 
+    <div class="newsletter__form-wrap">
     {%- form 'customer', id: 'newsletter-form' -%}
       <input type="hidden" name="contact[tags]" value="newsletter">
       {%- if form.posted_successfully? -%}
@@ -35,6 +38,7 @@
         {%- endif -%}
       {%- endif -%}
     {%- endform -%}
+    </div>
   </div>
 </section>
 
@@ -43,6 +47,28 @@
   "name": "Newsletter",
   "tag": "section",
   "settings": [
+    {
+      "type": "select",
+      "id": "style_variant",
+      "label": "Style variant",
+      "options": [
+        { "value": "centered", "label": "Centered" },
+        { "value": "split", "label": "Split (text left, form right)" },
+        { "value": "boxed", "label": "Boxed card" }
+      ],
+      "default": "centered"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "default", "label": "White" },
+        { "value": "surface", "label": "Light gray" },
+        { "value": "dark", "label": "Black (inverted)" }
+      ],
+      "default": "default"
+    },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Subscribe to our newsletter" },
     { "type": "text", "id": "subheading", "label": "Subheading" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" }

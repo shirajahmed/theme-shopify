@@ -326,9 +326,13 @@
     "name": "Layout",
     "settings": [
       {
+        "type": "header",
+        "content": "Containers & Spacing"
+      },
+      {
         "type": "range",
         "id": "page_width",
-        "label": "Page width",
+        "label": "Container max-width",
         "min": 1000,
         "max": 1920,
         "step": 20,
@@ -336,20 +340,89 @@
         "default": 1280
       },
       {
-        "type": "checkbox",
-        "id": "enable_animations",
-        "label": "Enable subtle scroll & reveal animations",
-        "default": true
+        "type": "range",
+        "id": "narrow_width",
+        "label": "Narrow container max-width",
+        "min": 560,
+        "max": 960,
+        "step": 20,
+        "unit": "px",
+        "default": 740
+      },
+      {
+        "type": "range",
+        "id": "container_padding_x",
+        "label": "Container horizontal padding",
+        "min": 12,
+        "max": 48,
+        "step": 4,
+        "unit": "px",
+        "default": 24
       },
       {
         "type": "range",
         "id": "section_spacing",
-        "label": "Section spacing",
+        "label": "Section vertical spacing",
         "min": 20,
         "max": 100,
         "step": 4,
         "unit": "px",
         "default": 64
+      },
+      {
+        "type": "header",
+        "content": "Grid, Columns & Gutters"
+      },
+      {
+        "type": "range",
+        "id": "grid_columns_desktop",
+        "label": "Default desktop grid columns",
+        "min": 2,
+        "max": 6,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "grid_columns_tablet",
+        "label": "Default tablet grid columns",
+        "min": 2,
+        "max": 4,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "range",
+        "id": "grid_columns_mobile",
+        "label": "Default mobile grid columns",
+        "min": 1,
+        "max": 2,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "grid_gutter_x",
+        "label": "Horizontal gutter (column gap)",
+        "min": 8,
+        "max": 48,
+        "step": 4,
+        "unit": "px",
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "grid_gutter_y",
+        "label": "Vertical gutter (row gap)",
+        "min": 8,
+        "max": 48,
+        "step": 4,
+        "unit": "px",
+        "default": 28
+      },
+      {
+        "type": "header",
+        "content": "Borders, Z-index & Motion"
       },
       {
         "type": "range",
@@ -370,6 +443,22 @@
         "step": 2,
         "unit": "px",
         "default": 2
+      },
+      {
+        "type": "range",
+        "id": "z_index_base",
+        "label": "Z-index base offset",
+        "min": 0,
+        "max": 1000,
+        "step": 50,
+        "default": 0,
+        "info": "Shifts all theme layers (dropdowns, sticky header, drawers, modals, toasts) together to prevent app overlap."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable subtle scroll & reveal animations",
+        "default": true
       }
     ]
   },
