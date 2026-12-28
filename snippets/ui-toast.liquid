@@ -8,7 +8,7 @@
   aria-live="polite"
   aria-atomic="true"
   x-data
-  x-show="$store.toast.items.length > 0"
+  x-show="Boolean($store.toast.items.length)"
   x-cloak
 >
   <template x-for="toast in $store.toast.items" :key="toast.id">

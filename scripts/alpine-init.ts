@@ -1,8 +1,22 @@
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import { readWishlistHandles, writeWishlistHandles, toggleWishlistHandle } from './utils/wishlist';
+import { registerAlpineComponents } from './alpine-components';
+import { registerCartDrawer } from './cart-drawer';
+import { registerPredictiveSearch } from './predictive-search';
+import { registerQuickView } from './quick-view';
+import { registerCollectionFilters } from './collection-filters';
+import { registerProductGallery } from './product-gallery';
 
 Alpine.plugin(focus);
+Alpine.magic('gt', () => (a: number, b: number) => a > b);
+Alpine.magic('lte', () => (a: number, b: number) => a <= b);
+registerAlpineComponents();
+registerCartDrawer(Alpine);
+registerPredictiveSearch(Alpine);
+registerQuickView(Alpine);
+registerCollectionFilters(Alpine);
+registerProductGallery(Alpine);
 
 // Reusable autosize directive for textareas (cart notes, contact forms)
 Alpine.directive('autosize', el => {
@@ -51,8 +65,15 @@ Alpine.store('theme', {
 
   apply(mode: ThemeMode, persist: boolean) {
     const resolved = resolveMode(mode);
+    const changed = this.resolved !== resolved;
     this.mode = mode;
     this.resolved = resolved;
+    if (changed && persist && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('theme-transitioning');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('theme-transitioning');
+      }, 420);
+    }
     document.documentElement.dataset.theme = resolved;
     document.documentElement.dataset.themeMode = mode;
     if (persist) {
@@ -100,16 +121,43 @@ Alpine.store('wishlist', {
     this.handles = next;
     writeWishlistHandles(next);
     window.__theme?.emit('wishlist:updated', { handles: next, handle, added });
-    const toast = Alpine.store('toast') as { show: (msg: string, variant?: string) => void };
-    if (toast) {
-      toast.show(
-        added
-          ? `${title ? title + ' saved' : 'Saved'} to wishlist`
-          : `${title ? title + ' removed' : 'Removed'} from wishlist`,
-        added ? 'success' : 'info'
-      );
-    }
+    const toast = Alpine.store('toast') as { show?: (msg: string, variant?: string) => void };
+    toast?.show?.(
+      added
+        ? `${title ? title + ' saved' : 'Saved'} to wishlist`
+        : `${title ? title + ' removed' : 'Removed'} from wishlist`,
+      added ? 'success' : 'info'
+    );
     return added;
+  },
+
+  add(handle: string, title?: string): boolean {
+    if (!handle) return false;
+    if (this.has(handle)) {
+      const toast = Alpine.store('toast') as { show?: (msg: string, variant?: string) => void };
+      toast?.show?.(`${title ? title + ' is already' : 'Already'} in wishlist`, 'info');
+      return false;
+    }
+    return this.toggle(handle, title);
+  },
+
+  addMany(incoming: string[]): void {
+    const clean = incoming.map(h => h.trim()).filter(Boolean);
+    if (!clean.length) return;
+    const merged = Array.from(new Set([...this.handles, ...clean])).slice(0, 50);
+    if (merged.length === this.handles.length) return;
+    this.handles = merged;
+    writeWishlistHandles(merged);
+    window.__theme?.emit('wishlist:updated', { handles: merged, added: true });
+  },
+
+  prune(deadHandles: string[]): void {
+    if (!deadHandles.length) return;
+    const dead = new Set(deadHandles);
+    const next = this.handles.filter((h: string) => !dead.has(h));
+    if (next.length === this.handles.length) return;
+    this.handles = next;
+    writeWishlistHandles(next);
   },
 
   remove(handle: string): void {
@@ -128,9 +176,13 @@ Alpine.store('wishlist', {
 // Make Alpine available globally for feature bundles before DOMContentLoaded
 (window as Window & { Alpine: typeof Alpine }).Alpine = Alpine;
 
-document.addEventListener('DOMContentLoaded', () => {
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    Alpine.start();
+  });
+} else {
   Alpine.start();
-});
+}
 
 // Shopify Theme Editor: re-initialize newly loaded section trees
 document.addEventListener('shopify:section:load', (e: Event) => {

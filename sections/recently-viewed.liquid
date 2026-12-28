@@ -3,34 +3,8 @@
 <section
   class="recently-viewed section-spacing"
   aria-labelledby="recently-viewed-{{ section.id }}"
-  x-data="{
-    items: [],
-    async init() {
-      const KEY = 'apex_recently_viewed';
-      let handles = [];
-      try { handles = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { handles = []; }
-      {% if product %}
-        const current = {{ product.handle | json }};
-        handles = [current, ...handles.filter(h => h !== current)].slice(0, 8);
-        try { localStorage.setItem(KEY, JSON.stringify(handles)); } catch {}
-        handles = handles.filter(h => h !== current);
-      {% endif %}
-      const limit = {{ section.settings.products_to_show | default: 4 }};
-      const target = handles.slice(0, limit);
-      if (!target.length) return;
-      const results = await Promise.all(
-        target.map(h => fetch('/products/' + h + '.js').then(r => r.ok ? r.json() : null).catch(() => null))
-      );
-      this.items = results.filter(Boolean);
-    },
-    formatMoney(cents) {
-      return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: window.Shopify?.currency?.active || 'USD'
-      }).format(cents / 100);
-    }
-  }"
-  x-show="items.length > 0"
+  x-data="recentlyViewed({{ product.handle | default: null | json | escape }}, {{ section.settings.products_to_show | default: 4 }}, {{ cart.currency.iso_code | json | escape }})"
+  x-show="loading || items.length !== 0"
   x-cloak
 >
   <div class="page-width">
@@ -40,7 +14,13 @@
       </h2>
     </div>
 
-    <div class="grid-products">
+    <div class="grid-products" x-show="loading" aria-busy="true">
+      {%- for i in (1..4) -%}
+        {%- render 'skeleton-loader', type: 'product-card' -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="grid-products" x-show="!loading">
       <template x-for="item in items" :key="item.id">
         <article class="card card--product card--{{ settings.card_style | default: 'bordered' }}">
           <a :href="item.url" class="card__media-link">
@@ -53,7 +33,7 @@
               <a :href="item.url" x-text="item.title"></a>
             </h3>
             <div class="price">
-              <span class="price__regular" x-text="formatMoney(item.price)"></span>
+              <span class="price__current" x-text="formatMoney(item.price)"></span>
             </div>
           </div>
         </article>

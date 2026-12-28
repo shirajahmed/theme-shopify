@@ -1,18 +1,7 @@
 {%- comment -%} Section: floating-actions — Floating Action Button (FAB) & Speed Dial {%- endcomment -%}
 <div
   class="ui-fab-group"
-  x-data="{
-    open: false,
-    showTop: false,
-    init() {
-      window.addEventListener('scroll', () => {
-        this.showTop = window.scrollY > 360;
-      }, { passive: true });
-    },
-    scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }"
+  x-data="floatingActions"
 >
   {%- if section.settings.enable_speed_dial -%}
     <div class="ui-speed-dial" @click.outside="open = false">

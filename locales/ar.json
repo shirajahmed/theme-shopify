@@ -115,13 +115,22 @@
       "free_shipping_progress_html": "أضف <strong>{{ amount }}</strong> للحصول على شحن مجاني",
       "free_shipping_unlocked": "تم تفعيل الشحن المجاني!",
       "upsells_title": "أكمل طلبك",
+      "gift_options_title": "ملاحظة الطلب وخيارات الهدية",
       "gift_wrap_label": "إضافة تغليف هدية",
       "order_note": "ملاحظة الطلب / رسالة هدية",
       "order_note_placeholder": "تعليمات التوصيل أو رسالة هدية...",
       "delivery_options": "تاريخ ووقت التوصيل",
       "delivery_date": "تاريخ التوصيل المفضل",
       "delivery_slot": "الفترة الزمنية المفضلة",
-      "delivery_slot_any": "أي وقت"
+      "delivery_slot_any": "أي وقت",
+      "discount_title": "كود الخصم",
+      "discount_placeholder": "أدخل كود الخصم",
+      "discount_apply": "تطبيق",
+      "discount_remove": "إزالة الخصم {{ code }}",
+      "discount_invalid": "تعذر تطبيق كود الخصم على سلتك.",
+      "discount_applied": "تم تطبيق الخصم",
+      "discounts_label": "الخصومات",
+      "save_for_later": "حفظ لوقت لاحق"
     },
     "announcement_bar": {
       "label": "إعلان"
@@ -133,6 +142,8 @@
       "title": "المفضلة",
       "empty": "قائمة المفضلة فارغة حالياً.",
       "move_to_cart": "نقل إلى السلة",
+      "move_all_to_cart": "نقل الكل إلى السلة",
+      "share": "مشاركة المفضلة",
       "clear_all": "مسح الكل",
       "view_page": "عرض المفضلة"
     }

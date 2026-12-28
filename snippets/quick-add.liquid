@@ -9,7 +9,7 @@
     <button
       type="button"
       class="btn btn-secondary btn-sm btn-full"
-      @click="$dispatch('quick-view-open', { url: '{{ product.url }}', trigger: $el })"
+      @click="$dispatch('quick-view-open', { url: {{ product.url | json | escape }}, trigger: $el })"
       aria-label="{{ 'products.product.choose_options' | t }}: {{ product.title | escape }}"
     >
       {{ 'products.product.choose_options' | t }}
@@ -18,23 +18,13 @@
     <button
       type="button"
       class="btn btn-primary btn-sm btn-full"
+      x-data="quickAddBtn({{ product.first_available_variant.id | default: 0 }}, {{ 'products.product.add_to_cart' | t | json | escape }})"
+      :class="{ 'is-loading': busy }"
+      :aria-busy="busy.toString()"
+      :disabled="busy"
+      @click="add()"
+      x-text="label"
       aria-label="{{ 'products.product.add_to_cart' | t }}: {{ product.title | escape }}"
-      @click="
-        $el.disabled = true;
-        $el.textContent = 'Adding...';
-        fetch('/cart/add.json', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({ id: {{ product.first_available_variant.id }}, quantity: 1 })
-        }).then(() => {
-          $dispatch('cart-open');
-          $el.textContent = 'Added!';
-          setTimeout(() => { $el.disabled = false; $el.textContent = '{{ 'products.product.add_to_cart' | t }}'; }, 1500);
-        }).catch(() => {
-          $el.disabled = false;
-          $el.textContent = '{{ 'products.product.add_to_cart' | t }}';
-        })
-      "
     >
       {{ 'products.product.add_to_cart' | t }}
     </button>

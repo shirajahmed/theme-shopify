@@ -14,11 +14,32 @@
     aria-modal="true"
     aria-label="{{ label | default: 'Size guide' | escape }}"
     x-show="open"
+    x-transition.opacity.duration.340ms
     x-cloak
     @keydown.escape.window="open = false"
   >
-    <div class="quick-view-modal__overlay" @click="open = false" aria-hidden="true"></div>
-    <div class="quick-view-modal__panel size-guide__panel">
+    <div
+      class="quick-view-modal__overlay"
+      x-show="open"
+      x-transition:enter="motion-fade-enter"
+      x-transition:enter-start="motion-fade-enter-start"
+      x-transition:enter-end="motion-fade-enter-end"
+      x-transition:leave="motion-fade-leave"
+      x-transition:leave-start="motion-fade-leave-start"
+      x-transition:leave-end="motion-fade-leave-end"
+      @click="open = false"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="quick-view-modal__panel size-guide__panel"
+      x-show="open"
+      x-transition:enter="motion-modal-enter"
+      x-transition:enter-start="motion-modal-enter-start"
+      x-transition:enter-end="motion-modal-enter-end"
+      x-transition:leave="motion-modal-leave"
+      x-transition:leave-start="motion-modal-leave-start"
+      x-transition:leave-end="motion-modal-leave-end"
+    >
       <button type="button" class="quick-view-modal__close btn-ghost" @click="open = false" aria-label="{{ 'accessibility.close' | t }}">
         {%- render 'icon-system', icon: 'close' -%}
       </button>

@@ -25,7 +25,11 @@
         {%- endfor -%}
       </div>
     {%- else -%}
-      <div class="grid-products" id="related-products-grid-{{ section.id }}"></div>
+      <div class="grid-products" id="related-products-grid-{{ section.id }}" aria-busy="true">
+        {%- for i in (1..section.settings.products_to_show) -%}
+          {%- render 'skeleton-loader', type: 'product-card' -%}
+        {%- endfor -%}
+      </div>
     {%- endif -%}
   </div>
 </section>
@@ -42,11 +46,15 @@
       .then((html) => {
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const next = doc.querySelector('.related-products');
-        if (next && next.querySelector('.card')) {
+        if (next && next.querySelector('.card:not(.card--skeleton)')) {
           section.innerHTML = next.innerHTML;
+        } else {
+          section.style.display = 'none';
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        section.style.display = 'none';
+      });
   }, { rootMargin: '200px' });
   observer.observe(section);
 })();

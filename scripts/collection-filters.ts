@@ -1,8 +1,9 @@
-function registerCollectionFilters() {
-  window.Alpine.data('collectionFilters', () => ({
+export function registerCollectionFilters(AlpineInstance = window.Alpine) {
+  AlpineInstance.data('collectionFilters', () => ({
     loading: false,
     loadingMore: false,
     mobileOpen: false,
+    fetchToken: 0,
     viewMode: ((): 'grid' | 'list' => {
       try {
         return localStorage.getItem('apex-collection-view') === 'list' ? 'list' : 'grid';
@@ -28,38 +29,85 @@ function registerCollectionFilters() {
 
     toggleMobileFilters(): void {
       this.mobileOpen = !this.mobileOpen;
+      document.body.style.overflow = this.mobileOpen ? 'hidden' : '';
+    },
+
+    closeMobileFilters(): void {
+      this.mobileOpen = false;
+      document.body.style.overflow = '';
     },
 
     async onSortChange(sortValue: string): Promise<void> {
       const url = new URL(window.location.href);
       url.searchParams.set('sort_by', sortValue);
+      url.searchParams.delete('page');
       history.pushState({}, '', url.toString());
       this.loading = true;
       await this.fetchCollection(url.toString());
     },
 
-    async applyFilters(form: HTMLFormElement): Promise<void> {
+    async applyFilters(form: HTMLFormElement | null): Promise<void> {
+      if (!form) return;
       this.loading = true;
-      this.mobileOpen = false;
-      const params = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
-      const url = `${window.location.pathname}?${params.toString()}`;
+      this.closeMobileFilters();
+      const params = new URLSearchParams();
+      const current = new URL(window.location.href);
+      const sortBy = current.searchParams.get('sort_by');
+      if (sortBy) params.set('sort_by', sortBy);
+
+      new FormData(form).forEach((val, key) => {
+        const str = String(val).trim();
+        if (str !== '') params.append(key, str);
+      });
+
+      const query = params.toString();
+      const url = query ? `${window.location.pathname}?${query}` : window.location.pathname;
       history.pushState({}, '', url);
       await this.fetchCollection(url);
     },
 
-    async clearFilters(): Promise<void> {
+    async removeFilterUrl(targetUrl: string): Promise<void> {
+      if (!targetUrl) return;
+      const cleaned = new URL(targetUrl, window.location.origin);
+      cleaned.searchParams.delete('page');
+      const finalUrl = `${cleaned.pathname}${cleaned.search}`;
       this.loading = true;
-      history.pushState({}, '', window.location.pathname);
-      await this.fetchCollection(window.location.pathname);
+      this.closeMobileFilters();
+      history.pushState({}, '', finalUrl);
+      await this.fetchCollection(finalUrl);
+    },
+
+    async goToPage(targetUrl: string): Promise<void> {
+      if (!targetUrl) return;
+      this.loading = true;
+      history.pushState({}, '', targetUrl);
+      await this.fetchCollection(targetUrl);
+      document
+        .getElementById('main-collection-wrapper')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+
+    async clearFilters(): Promise<void> {
+      const current = new URL(window.location.href);
+      const sortBy = current.searchParams.get('sort_by');
+      const nextUrl = sortBy
+        ? `${window.location.pathname}?sort_by=${encodeURIComponent(sortBy)}`
+        : window.location.pathname;
+      this.loading = true;
+      this.closeMobileFilters();
+      history.pushState({}, '', nextUrl);
+      await this.fetchCollection(nextUrl);
     },
 
     async loadMore(nextUrl: string): Promise<void> {
-      if (!nextUrl || this.loadingMore) return;
+      if (!nextUrl || this.loadingMore || this.loading) return;
+      const token = this.fetchToken;
       this.loadingMore = true;
       try {
         const res = await fetch(nextUrl);
+        if (!res.ok || token !== this.fetchToken) return;
         const html = await res.text();
-        if (!html) return;
+        if (!html || token !== this.fetchToken) return;
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const nextCards = doc.querySelectorAll('#main-collection-content > *');
         const currentGrid = document.getElementById('main-collection-content');
@@ -73,35 +121,40 @@ function registerCollectionFilters() {
           else curPag.remove();
         }
       } finally {
-        this.loadingMore = false;
+        if (token === this.fetchToken) {
+          this.loadingMore = false;
+        }
       }
     },
 
     async fetchCollection(url: string): Promise<void> {
+      const token = ++this.fetchToken;
+      this.loadingMore = false;
       try {
         const res = await fetch(url);
+        if (!res.ok || token !== this.fetchToken) return;
         const html = await res.text();
-        if (!html) return;
+        if (!html || token !== this.fetchToken) return;
         const doc = new DOMParser().parseFromString(html, 'text/html');
-        const newWrapper = doc.getElementById('main-collection-wrapper');
-        const currentWrapper = document.getElementById('main-collection-wrapper');
-        if (newWrapper && currentWrapper) {
-          currentWrapper.innerHTML = newWrapper.innerHTML;
-        }
+        [
+          'main-collection-wrapper',
+          'collection-sidebar-filters',
+          'collection-mobile-filters',
+        ].forEach(id => {
+          const nextEl = doc.getElementById(id);
+          const curEl = document.getElementById(id);
+          if (nextEl && curEl) curEl.innerHTML = nextEl.innerHTML;
+        });
         const newCount = doc.querySelector('.collection-header__count');
         const currentCount = document.querySelector('.collection-header__count');
         if (newCount && currentCount) {
           currentCount.textContent = newCount.textContent;
         }
       } finally {
-        this.loading = false;
+        if (token === this.fetchToken) {
+          this.loading = false;
+        }
       }
     },
   }));
-}
-
-if (window.Alpine) {
-  registerCollectionFilters();
-} else {
-  document.addEventListener('alpine:init', registerCollectionFilters);
 }

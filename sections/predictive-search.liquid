@@ -8,13 +8,33 @@
   aria-label="{{ 'general.search.search' | t }}"
   x-data="predictiveSearch"
   x-show="open"
+  x-transition.opacity.duration.340ms
   x-cloak
-  @search-open.window="open = true; $nextTick(() => $refs.searchInput.focus())"
   @keydown.escape.window="close()"
 >
-  <div class="predictive-search__overlay" @click="close()" aria-hidden="true"></div>
+  <div
+    class="predictive-search__overlay"
+    x-show="open"
+    x-transition:enter="motion-fade-enter"
+    x-transition:enter-start="motion-fade-enter-start"
+    x-transition:enter-end="motion-fade-enter-end"
+    x-transition:leave="motion-fade-leave"
+    x-transition:leave-start="motion-fade-leave-start"
+    x-transition:leave-end="motion-fade-leave-end"
+    @click="close()"
+    aria-hidden="true"
+  ></div>
 
-  <div class="predictive-search__panel">
+  <div
+    class="predictive-search__panel"
+    x-show="open"
+    x-transition:enter="motion-top-panel-enter"
+    x-transition:enter-start="motion-top-panel-enter-start"
+    x-transition:enter-end="motion-top-panel-enter-end"
+    x-transition:leave="motion-top-panel-leave"
+    x-transition:leave-start="motion-top-panel-leave-start"
+    x-transition:leave-end="motion-top-panel-leave-end"
+  >
     <form action="{{ routes.search_url }}" method="get" role="search" class="predictive-search__form">
       <input type="hidden" name="type" value="product,collection,article,page">
       <label for="predictive-search-input" class="sr-only">{{ 'general.search.search' | t }}</label>
@@ -32,7 +52,7 @@
         x-model="query"
         aria-autocomplete="list"
         aria-controls="predictive-search-results"
-        :aria-expanded="query.length > 1 ? 'true' : 'false'"
+        :aria-expanded="hasQuery.toString()"
       >
       <button type="submit" class="btn-ghost" aria-label="{{ 'general.search.search' | t }}">
         {%- render 'icon-system', icon: 'search' -%}
@@ -43,14 +63,14 @@
     </form>
 
     {%- if section.settings.popular_searches != blank -%}
-      <div class="predictive-search__popular" x-show="query.length < 2">
+      <div class="predictive-search__popular" x-show="showPopular">
         <span class="predictive-search__popular-label">{{ 'general.search.popular' | t }}:</span>
         <div class="predictive-search__popular-chips">
           {%- assign popular_terms = section.settings.popular_searches | split: ',' -%}
           {%- for term in popular_terms -%}
             {%- assign clean_term = term | strip -%}
             {%- if clean_term != blank -%}
-              <button type="button" class="ui-chip" @click="setPopular({{ clean_term | json }})">
+              <button type="button" class="ui-chip" @click="setPopular({{ clean_term | json | escape }})">
                 {{ clean_term | escape }}
               </button>
             {%- endif -%}
@@ -59,9 +79,15 @@
       </div>
     {%- endif -%}
 
-    <div id="predictive-search-results" role="listbox" aria-label="{{ 'general.search.results' | t }}" x-show="query.length > 1">
-      <div class="predictive-search__loading" x-show="loading" aria-live="polite">
-        {%- render 'loading-spinner' -%}
+    <div id="predictive-search-results" role="listbox" aria-label="{{ 'general.search.results' | t }}" x-show="hasQuery">
+      <div class="predictive-search__loading" x-show="loading" aria-live="polite" aria-busy="true">
+        <div class="flex items-center gap-2 mb-3 text-sm text-muted">
+          {%- render 'loading-spinner' -%}
+          <span>{{ 'accessibility.loading' | t }}...</span>
+        </div>
+        {%- for i in (1..4) -%}
+          {%- render 'skeleton-loader', type: 'search-result' -%}
+        {%- endfor -%}
       </div>
 
       <div x-show="!loading">
@@ -73,7 +99,7 @@
           <button type="button" class="predictive-search__tab" :class="{ 'is-active': activeTab === 'pages' }" x-show="results.pages?.length" @click="activeTab = 'pages'">Pages</button>
         </div>
 
-        <template x-if="(activeTab === 'all' || activeTab === 'products') && results.products?.length > 0">
+        <template x-if="hasProducts">
           <div>
             <p class="predictive-search__section-title">Products</p>
             <template x-for="item in results.products" :key="item.id">
@@ -96,7 +122,7 @@
           </div>
         </template>
 
-        <template x-if="(activeTab === 'all' || activeTab === 'collections') && results.collections?.length > 0">
+        <template x-if="hasCollections">
           <div>
             <p class="predictive-search__section-title">Collections</p>
             <template x-for="item in results.collections" :key="item.id">
@@ -107,7 +133,7 @@
           </div>
         </template>
 
-        <template x-if="(activeTab === 'all' || activeTab === 'articles') && results.articles?.length > 0">
+        <template x-if="hasArticles">
           <div>
             <p class="predictive-search__section-title">Articles</p>
             <template x-for="item in results.articles" :key="item.id">
@@ -118,7 +144,7 @@
           </div>
         </template>
 
-        <template x-if="(activeTab === 'all' || activeTab === 'pages') && results.pages?.length > 0">
+        <template x-if="hasPages">
           <div>
             <p class="predictive-search__section-title">Pages</p>
             <template x-for="item in results.pages" :key="item.id">
@@ -129,7 +155,7 @@
           </div>
         </template>
 
-        <template x-if="query.length > 1 && !loading && !hasAnyResults">
+        <template x-if="showEmpty">
           <div class="p-4">
             {%- render 'empty-state', title: 'No matching results', message: 'Try another keyword or browse our catalog.' -%}
           </div>
@@ -138,8 +164,6 @@
     </div>
   </div>
 </div>
-
-<script src="{{ 'predictive-search.js' | asset_url }}" defer type="module"></script>
 
 {% schema %}
 {

@@ -1,48 +1,180 @@
 {%- comment -%}
   Snippet: social-sharing
-  Social sharing links for products and articles.
+  Social sharing links with SVG icons, Web Share API, and Copy Link button.
+  Supports optional block settings for per-channel toggles & conditional display:
+  share_condition: 'always' | 'available_only' | 'exclude_gift_cards'.
 {%- endcomment -%}
 
 {%- liquid
-  assign share_url = canonical_url | url_encode
-  assign share_title = page_title | url_encode
+  assign share_url_raw = canonical_url | default: shop.url
+  assign share_url = share_url_raw | url_encode
+  assign share_title_raw = product.title | default: article.title | default: page_title | default: shop.name
+  assign share_title = share_title_raw | url_encode
+
+  assign share_condition = block.settings.share_condition | default: 'always'
+  assign should_render = true
+  if product != blank
+    if share_condition == 'available_only' and product.available == false
+      assign should_render = false
+    elsif share_condition == 'exclude_gift_cards' and product.gift_card
+      assign should_render = false
+    endif
+  endif
+
+  assign show_copy = true
+  assign show_native = true
+  assign show_whatsapp = true
+  assign show_twitter = true
+  assign show_facebook = true
+  assign show_pinterest = true
+  assign show_linkedin = true
+  assign show_email = true
+
+  if block != blank and block.settings != blank
+    assign show_copy = block.settings.show_copy_link
+    assign show_native = block.settings.show_native_share
+    assign show_whatsapp = block.settings.show_whatsapp
+    assign show_twitter = block.settings.show_twitter
+    assign show_facebook = block.settings.show_facebook
+    assign show_pinterest = block.settings.show_pinterest
+    assign show_linkedin = block.settings.show_linkedin
+    assign show_email = block.settings.show_email
+  endif
 -%}
 
-<div class="social-sharing">
-  <span class="social-sharing__label">{{ 'general.social.share' | t }}</span>
-  <ul class="social-sharing__list">
-    <li>
-      <a
-        href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="social-sharing__link"
-        aria-label="{{ 'general.social.share_on' | t: network: 'Facebook' }}"
-      >
-        Facebook
-      </a>
-    </li>
-    <li>
-      <a
-        href="https://twitter.com/intent/tweet?url={{ share_url }}&text={{ share_title }}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="social-sharing__link"
-        aria-label="{{ 'general.social.share_on' | t: network: 'Twitter' }}"
-      >
-        Twitter
-      </a>
-    </li>
-    <li>
-      <a
-        href="https://pinterest.com/pin/create/button/?url={{ share_url }}&description={{ share_title }}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="social-sharing__link"
-        aria-label="{{ 'general.social.share_on' | t: network: 'Pinterest' }}"
-      >
-        Pinterest
-      </a>
-    </li>
-  </ul>
-</div>
+{%- if should_render -%}
+  <div
+    class="social-sharing"
+    x-data="{ copied: false, canShare: typeof navigator !== 'undefined' && Boolean(navigator.share) }"
+  >
+    <span class="social-sharing__label">
+      {%- render 'icon-system', icon: 'share', size: 15 -%}
+      <span>{{ 'general.social.share' | t }}</span>
+    </span>
+    <ul class="social-sharing__list">
+      {%- if show_native -%}
+        <li x-show="canShare" x-cloak>
+          <button
+            type="button"
+            class="social-sharing__link social-sharing__btn"
+            @click="navigator.share({ title: {{ share_title_raw | json | escape }}, url: {{ share_url_raw | json | escape }} }).catch(function () {})"
+            aria-label="{{ 'general.social.share' | t }}"
+          >
+            {%- render 'icon-system', icon: 'share', size: 16 -%}
+            <span>{{ 'general.social.share' | t }}</span>
+          </button>
+        </li>
+      {%- endif -%}
+
+      {%- if show_copy -%}
+        <li>
+          <button
+            type="button"
+            class="social-sharing__link social-sharing__btn"
+            :class="{ 'is-copied': copied }"
+            @click="window.__theme?.copyToClipboard({{ share_url_raw | json | escape }}, 'Link copied!'); copied = true; setTimeout(function () { copied = false; }, 1800)"
+            aria-label="Copy link"
+          >
+            <span x-show="!copied">{%- render 'icon-system', icon: 'link', size: 16 -%}</span>
+            <span x-show="copied" x-cloak>{%- render 'icon-system', icon: 'check', size: 16 -%}</span>
+            <span x-text="copied ? 'Copied' : 'Copy link'">Copy link</span>
+          </button>
+        </li>
+      {%- endif -%}
+
+      {%- if show_whatsapp -%}
+        <li>
+          <a
+            href="https://wa.me/?text={{ share_title }}%20{{ share_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-sharing__link"
+            aria-label="{{ 'general.social.share_on' | t: network: 'WhatsApp' }}"
+            title="WhatsApp"
+          >
+            {%- render 'icon-system', icon: 'whatsapp', size: 16 -%}
+            <span>WhatsApp</span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- if show_facebook -%}
+        <li>
+          <a
+            href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-sharing__link"
+            aria-label="{{ 'general.social.share_on' | t: network: 'Facebook' }}"
+            title="Facebook"
+          >
+            {%- render 'icon-system', icon: 'facebook', size: 16 -%}
+            <span>Facebook</span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- if show_twitter -%}
+        <li>
+          <a
+            href="https://twitter.com/intent/tweet?url={{ share_url }}&text={{ share_title }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-sharing__link"
+            aria-label="{{ 'general.social.share_on' | t: network: 'X / Twitter' }}"
+            title="X"
+          >
+            {%- render 'icon-system', icon: 'twitter', size: 16 -%}
+            <span>X</span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- if show_pinterest -%}
+        <li>
+          <a
+            href="https://pinterest.com/pin/create/button/?url={{ share_url }}&description={{ share_title }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-sharing__link"
+            aria-label="{{ 'general.social.share_on' | t: network: 'Pinterest' }}"
+            title="Pinterest"
+          >
+            {%- render 'icon-system', icon: 'pinterest', size: 16 -%}
+            <span>Pinterest</span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- if show_linkedin -%}
+        <li>
+          <a
+            href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-sharing__link"
+            aria-label="{{ 'general.social.share_on' | t: network: 'LinkedIn' }}"
+            title="LinkedIn"
+          >
+            {%- render 'icon-system', icon: 'linkedin', size: 16 -%}
+            <span>LinkedIn</span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- if show_email -%}
+        <li>
+          <a
+            href="mailto:?subject={{ share_title }}&body={{ share_url }}"
+            class="social-sharing__link"
+            aria-label="{{ 'general.social.share_on' | t: network: 'Email' }}"
+            title="Email"
+          >
+            {%- render 'icon-system', icon: 'mail', size: 16 -%}
+            <span>Email</span>
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </div>
+{%- endif -%}

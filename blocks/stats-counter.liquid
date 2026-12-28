@@ -1,29 +1,7 @@
 {%- comment -%} Theme Block: stats-counter — Animated numeric KPI / stat block {%- endcomment -%}
 <div
   class="theme-block-stat text-{{ block.settings.alignment | default: 'center' }}"
-  x-data="{
-    current: 0,
-    target: {{ block.settings.number | default: 50000 }},
-    started: false,
-    init() {
-      if (!('IntersectionObserver' in window)) { this.current = this.target; return; }
-      const obs = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !this.started) {
-          this.started = true;
-          obs.disconnect();
-          const start = performance.now();
-          const dur = 900;
-          const step = (now) => {
-            const p = Math.min(1, (now - start) / dur);
-            this.current = Math.round(this.target * (1 - Math.pow(1 - p, 3)));
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        }
-      }, { threshold: 0.2 });
-      obs.observe($el);
-    }
-  }"
+  x-data="blockCounter({{ block.settings.number | default: 50000 }})"
   {{ block.shopify_attributes }}
 >
   <div class="theme-block-stat__value">

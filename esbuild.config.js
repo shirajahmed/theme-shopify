@@ -25,25 +25,13 @@ const shared = {
   ],
 };
 
-// alpine-init: bundles Alpine fully (~72kb)
+// alpine-init: bundles Alpine + all theme Alpine components atomically (~76kb)
 const alpineBundle = { ...shared, entryPoints: { 'alpine-init': './scripts/alpine-init.ts' } };
 
 // theme: global utilities, no Alpine
 const themeBundle = { ...shared, entryPoints: { theme: './scripts/theme.ts' } };
 
-// Feature bundles: use window.Alpine (set by alpine-init), so alpinejs is not imported
-const featureBundle = {
-  ...shared,
-  entryPoints: {
-    'cart-drawer': './scripts/cart-drawer.ts',
-    'predictive-search': './scripts/predictive-search.ts',
-    'product-gallery': './scripts/product-gallery.ts',
-    'collection-filters': './scripts/collection-filters.ts',
-    'quick-view': './scripts/quick-view.ts',
-  },
-};
-
-const builds = [alpineBundle, themeBundle, featureBundle];
+const builds = [alpineBundle, themeBundle];
 
 if (isWatch) {
   Promise.all(builds.map(opts => esbuild.context(opts).then(ctx => ctx.watch()))).then(() =>

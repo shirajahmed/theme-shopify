@@ -5,41 +5,34 @@
   role="dialog"
   aria-modal="true"
   aria-label="{{ section.settings.heading | escape }}"
-  x-data="{
-    open: false,
-    init() {
-      if (window.Shopify?.designMode) return;
-      const KEY = 'apex_promo_dismissed_at';
-      const cooldownMs = {{ section.settings.cooldown_days | default: 7 }} * 86400000;
-      try {
-        const last = Number(localStorage.getItem(KEY) || 0);
-        if (last && Date.now() - last < cooldownMs) return;
-      } catch {}
-
-      const delayMs = {{ section.settings.delay_seconds | default: 5 }} * 1000;
-      setTimeout(() => { this.open = true; }, delayMs);
-
-      if ({{ section.settings.exit_intent | json }}) {
-        const onLeave = (e) => {
-          if (e.clientY <= 0 && !this.open) {
-            this.open = true;
-            document.removeEventListener('mouseout', onLeave);
-          }
-        };
-        document.addEventListener('mouseout', onLeave);
-      }
-    },
-    dismiss() {
-      this.open = false;
-      try { localStorage.setItem('apex_promo_dismissed_at', String(Date.now())); } catch {}
-    }
-  }"
+  x-data="promoPopup({{ section.settings.delay_seconds | default: 5 }}, {{ section.settings.cooldown_days | default: 7 }}, {{ section.settings.exit_intent | json | escape }})"
   x-show="open"
+  x-transition.opacity.duration.340ms
   x-cloak
   @keydown.escape.window="dismiss()"
 >
-  <div class="quick-view-modal__overlay" @click="dismiss()" aria-hidden="true"></div>
-  <div class="quick-view-modal__panel promo-popup__panel">
+  <div
+    class="quick-view-modal__overlay"
+    x-show="open"
+    x-transition:enter="motion-fade-enter"
+    x-transition:enter-start="motion-fade-enter-start"
+    x-transition:enter-end="motion-fade-enter-end"
+    x-transition:leave="motion-fade-leave"
+    x-transition:leave-start="motion-fade-leave-start"
+    x-transition:leave-end="motion-fade-leave-end"
+    @click="dismiss()"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="quick-view-modal__panel promo-popup__panel"
+    x-show="open"
+    x-transition:enter="motion-modal-enter"
+    x-transition:enter-start="motion-modal-enter-start"
+    x-transition:enter-end="motion-modal-enter-end"
+    x-transition:leave="motion-modal-leave"
+    x-transition:leave-start="motion-modal-leave-start"
+    x-transition:leave-end="motion-modal-leave-end"
+  >
     <button type="button" class="quick-view-modal__close btn-ghost" @click="dismiss()" aria-label="{{ 'accessibility.close' | t }}">
       {%- render 'icon-system', icon: 'close' -%}
     </button>
@@ -64,7 +57,7 @@
             <button
               type="button"
               class="btn btn-secondary btn-sm"
-              @click="window.__theme?.copyToClipboard({{ section.settings.discount_code | json }}, 'Discount code copied!')"
+              @click="window.__theme?.copyToClipboard({{ section.settings.discount_code | json | escape }}, 'Discount code copied!')"
             >
               Copy code
             </button>

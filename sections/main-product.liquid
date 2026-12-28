@@ -34,8 +34,17 @@
               </div>
 
             {%- when 'vendor' -%}
-              {%- if product.vendor != blank -%}
-                <p class="product__vendor" {{ block.shopify_attributes }}>{{ product.vendor | escape }}</p>
+              {%- if product.vendor != blank or current_variant.sku != blank -%}
+                <div class="product__meta-row" {{ block.shopify_attributes }}>
+                  {%- if product.vendor != blank -%}
+                    <p class="product__vendor m-0">{{ product.vendor | escape }}</p>
+                  {%- endif -%}
+                  {%- if current_variant.sku != blank -%}
+                    <span class="product__sku" data-product-sku>SKU: {{ current_variant.sku | escape }}</span>
+                  {%- else -%}
+                    <span class="product__sku" data-product-sku hidden></span>
+                  {%- endif -%}
+                </div>
               {%- endif -%}
 
             {%- when 'title' -%}
@@ -47,8 +56,8 @@
               </div>
 
             {%- when 'price' -%}
-              <div {{ block.shopify_attributes }}>
-                {%- render 'price', product: product -%}
+              <div data-price-block {{ block.shopify_attributes }}>
+                {%- render 'price', product: product, variant: current_variant -%}
               </div>
 
             {%- when 'inventory' -%}
@@ -288,9 +297,37 @@
                     {{ 'products.product.pickup_check_stores' | t }}
                   </button>
 
-                  <div class="cart-drawer" role="dialog" aria-modal="true" x-show="open" x-cloak @keydown.escape.window="open = false">
-                    <div class="cart-drawer__overlay" @click="open = false" aria-hidden="true"></div>
-                    <div class="cart-drawer__panel">
+                  <div
+                    class="cart-drawer"
+                    role="dialog"
+                    aria-modal="true"
+                    x-show="open"
+                    x-transition.opacity.duration.360ms
+                    x-cloak
+                    @keydown.escape.window="open = false"
+                  >
+                    <div
+                      class="cart-drawer__overlay"
+                      x-show="open"
+                      x-transition:enter="motion-fade-enter"
+                      x-transition:enter-start="motion-fade-enter-start"
+                      x-transition:enter-end="motion-fade-enter-end"
+                      x-transition:leave="motion-fade-leave"
+                      x-transition:leave-start="motion-fade-leave-start"
+                      x-transition:leave-end="motion-fade-leave-end"
+                      @click="open = false"
+                      aria-hidden="true"
+                    ></div>
+                    <div
+                      class="cart-drawer__panel"
+                      x-show="open"
+                      x-transition:enter="motion-drawer-right-enter"
+                      x-transition:enter-start="motion-drawer-right-enter-start"
+                      x-transition:enter-end="motion-drawer-right-enter-end"
+                      x-transition:leave="motion-drawer-right-leave"
+                      x-transition:leave-start="motion-drawer-right-leave-start"
+                      x-transition:leave-end="motion-drawer-right-leave-end"
+                    >
                       <div class="cart-drawer__header">
                         <h3 class="cart-drawer__title">{{ product.title | escape }}</h3>
                         <button type="button" class="btn-ghost" @click="open = false" aria-label="{{ 'accessibility.close' | t }}">
@@ -349,7 +386,7 @@
 
             {%- when 'share' -%}
               <div {{ block.shopify_attributes }}>
-                {%- render 'social-sharing' -%}
+                {%- render 'social-sharing', block: block, product: product -%}
               </div>
 
             {%- when 'wishlist' -%}
@@ -358,15 +395,49 @@
                   <button
                     type="button"
                     class="btn btn-secondary btn-full product__wishlist-btn"
-                    :class="{ 'is-active': $store.wishlist.has({{ product.handle | json }}) }"
-                    :aria-pressed="$store.wishlist.has({{ product.handle | json }}).toString()"
-                    @click="$store.wishlist.toggle({{ product.handle | json }}, {{ product.title | json }})"
+                    :class="{ 'is-active': $store.wishlist.has({{ product.handle | json | escape }}) }"
+                    :aria-pressed="$store.wishlist.has({{ product.handle | json | escape }}).toString()"
+                    @click="$store.wishlist.toggle({{ product.handle | json | escape }}, {{ product.title | json | escape }})"
                   >
                     {%- render 'icon-system', icon: 'heart', size: 18 -%}
-                    <span x-text="$store.wishlist.has({{ product.handle | json }}) ? {{ 'products.product.wishlist_saved' | t | json }} : {{ 'products.product.wishlist_add' | t | json }}"></span>
+                    <span x-text="$store.wishlist.has({{ product.handle | json | escape }}) ? {{ 'products.product.wishlist_saved' | t | json | escape }} : {{ 'products.product.wishlist_add' | t | json | escape }}"></span>
                   </button>
                 </div>
               {%- endif -%}
+
+            {%- when 'delivery_eta' -%}
+              <div class="product-delivery-card" {{ block.shopify_attributes }}>
+                <div class="product-delivery-card__row">
+                  {%- render 'icon-system', icon: 'truck', size: 18 -%}
+                  <div>
+                    <strong>{{ block.settings.shipping_heading | default: 'Fast Dispatch' | escape }}</strong>
+                    <p class="m-0 text-xs text-muted">{{ block.settings.shipping_text | default: 'Ships within 24 hours. Free express delivery over $75.' | escape }}</p>
+                  </div>
+                </div>
+                <div class="product-delivery-card__row">
+                  {%- render 'icon-system', icon: 'refresh', size: 18 -%}
+                  <div>
+                    <strong>{{ block.settings.returns_heading | default: 'Easy 30-Day Returns' | escape }}</strong>
+                    <p class="m-0 text-xs text-muted">{{ block.settings.returns_text | default: 'Hassle-free exchanges and instant store credit.' | escape }}</p>
+                  </div>
+                </div>
+              </div>
+
+            {%- when 'trust_strip' -%}
+              <div class="product-trust-strip" {{ block.shopify_attributes }}>
+                <span class="product-trust-pill">
+                  {%- render 'icon-system', icon: 'shield', size: 14 -%}
+                  {{ block.settings.item_1 | default: 'Secure Checkout' | escape }}
+                </span>
+                <span class="product-trust-pill">
+                  {%- render 'icon-system', icon: 'check', size: 14 -%}
+                  {{ block.settings.item_2 | default: 'Quality Tested' | escape }}
+                </span>
+                <span class="product-trust-pill">
+                  {%- render 'icon-system', icon: 'sparkles', size: 14 -%}
+                  {{ block.settings.item_3 | default: '2-Year Warranty' | escape }}
+                </span>
+              </div>
 
             {%- when 'custom_liquid' -%}
               <div {{ block.shopify_attributes }}>
@@ -387,13 +458,11 @@
             {{ atc_label }}
           </button>
         {%- endform -%}
-        {%- render 'social-sharing' -%}
+        {%- render 'social-sharing', product: product -%}
       {%- endif -%}
     </div>
   </div>
 </div>
-
-<script src="{{ 'product-gallery.js' | asset_url }}" defer type="module"></script>
 
 <script>
 (function() {
@@ -437,6 +506,36 @@
     const bis = document.querySelector('[data-back-in-stock]');
     if (bis) bis.hidden = match.available;
 
+    const skuEl = document.querySelector('[data-product-sku]');
+    if (skuEl) {
+      if (match.sku) {
+        skuEl.textContent = 'SKU: ' + match.sku;
+        skuEl.hidden = false;
+      } else {
+        skuEl.hidden = true;
+      }
+    }
+
+    const priceWrap = document.querySelector('[data-price-block]');
+    if (priceWrap) {
+      const fmt = function(cents) {
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: window.Shopify?.currency?.active || {{ cart.currency.iso_code | json }}
+        }).format(cents / 100);
+      };
+      const onSale = match.compare_at_price && match.compare_at_price > match.price;
+      let html = '<div class="price' + (onSale ? ' price--on-sale' : '') + '">';
+      html += '<span class="price__current">' + fmt(match.price) + '</span>';
+      if (onSale) {
+        const pct = Math.round(((match.compare_at_price - match.price) / match.compare_at_price) * 100);
+        html += '<s class="price__compare">' + fmt(match.compare_at_price) + '</s>';
+        html += '<span class="badge badge-sale">-' + pct + '%</span>';
+      }
+      html += '</div>';
+      priceWrap.innerHTML = html;
+    }
+
     const invBlock = document.querySelector('[data-inventory-block]');
     if (invBlock) {
       if (!match.available) {
@@ -446,9 +545,10 @@
       }
     }
 
+    const mediaIds = {{ product.media | map: 'id' | json }};
     const detail = {
       variant: match,
-      imageIndex: match.featured_image ? {{ product.images | map: 'id' | json }}.indexOf(match.featured_image.id) : 0
+      imageIndex: match.featured_media ? mediaIds.indexOf(match.featured_media.id) : 0
     };
     window.dispatchEvent(new CustomEvent('variant-changed', { detail }));
     window.__theme?.emit('variant:change', detail);
@@ -476,6 +576,8 @@
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
     btn.disabled = true;
+    btn.classList.add('is-loading');
+    btn.setAttribute('aria-busy', 'true');
     const originalText = btn.textContent;
     btn.textContent = 'Adding...';
     const qtyInput = document.getElementById('quantity-{{ section.id }}');
@@ -499,10 +601,14 @@
       window.__theme?.emit('cart:added', itemData);
       window.dispatchEvent(new CustomEvent('cart-open'));
     } catch (err) {
+      btn.classList.remove('is-loading');
+      btn.removeAttribute('aria-busy');
       btn.textContent = 'Error — try again';
       setTimeout(function() { btn.textContent = originalText; btn.disabled = false; }, 2000);
       return;
     }
+    btn.classList.remove('is-loading');
+    btn.removeAttribute('aria-busy');
     btn.textContent = 'Added!';
     setTimeout(function() { btn.textContent = originalText; btn.disabled = false; }, 1500);
   });
@@ -613,7 +719,53 @@
       ]
     },
     { "type": "wishlist", "name": "Wishlist button", "limit": 1 },
-    { "type": "share", "name": "Share", "limit": 1 },
+    {
+      "type": "share",
+      "name": "Share",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "share_condition",
+          "label": "Show condition",
+          "options": [
+            { "value": "always", "label": "Always show" },
+            { "value": "available_only", "label": "Only when product is in stock" },
+            { "value": "exclude_gift_cards", "label": "Hide on Gift Card products" }
+          ],
+          "default": "always"
+        },
+        { "type": "checkbox", "id": "show_native_share", "label": "Show device native share button", "default": true },
+        { "type": "checkbox", "id": "show_copy_link", "label": "Show Copy link button", "default": true },
+        { "type": "checkbox", "id": "show_whatsapp", "label": "Show WhatsApp", "default": true },
+        { "type": "checkbox", "id": "show_facebook", "label": "Show Facebook", "default": true },
+        { "type": "checkbox", "id": "show_twitter", "label": "Show X / Twitter", "default": true },
+        { "type": "checkbox", "id": "show_pinterest", "label": "Show Pinterest", "default": true },
+        { "type": "checkbox", "id": "show_linkedin", "label": "Show LinkedIn", "default": true },
+        { "type": "checkbox", "id": "show_email", "label": "Show Email", "default": true }
+      ]
+    },
+    {
+      "type": "delivery_eta",
+      "name": "Delivery & shipping",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "shipping_heading", "label": "Shipping title", "default": "Fast Dispatch" },
+        { "type": "text", "id": "shipping_text", "label": "Shipping details", "default": "Ships within 24 hours. Free express delivery over $75." },
+        { "type": "text", "id": "returns_heading", "label": "Returns title", "default": "Easy 30-Day Returns" },
+        { "type": "text", "id": "returns_text", "label": "Returns details", "default": "Hassle-free exchanges and instant store credit." }
+      ]
+    },
+    {
+      "type": "trust_strip",
+      "name": "Trust highlights",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "item_1", "label": "Highlight 1", "default": "Secure Checkout" },
+        { "type": "text", "id": "item_2", "label": "Highlight 2", "default": "Quality Tested" },
+        { "type": "text", "id": "item_3", "label": "Highlight 3", "default": "2-Year Warranty" }
+      ]
+    },
     {
       "type": "custom_liquid",
       "name": "Custom Liquid",

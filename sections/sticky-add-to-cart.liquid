@@ -1,49 +1,42 @@
 {%- comment -%}
   Section: sticky-add-to-cart
-  Appears when main ATC button scrolls out of view.
-  Uses IntersectionObserver via Alpine for zero-scroll-listener performance.
+  Appears when main ATC button scrolls out of view; syncs live with variant changes.
 {%- endcomment -%}
 
 {%- if product -%}
 <div
   class="sticky-atc"
-  x-data="{
-    visible: false,
-    init() {
-      const target = document.getElementById('product-atc-btn');
-      if (!target || !('IntersectionObserver' in window)) return;
-      const obs = new IntersectionObserver((entries) => {
-        const entry = entries[0];
-        this.visible = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-      }, { threshold: 0 });
-      obs.observe(target);
-    },
-    triggerAtc() {
-      const btn = document.getElementById('product-atc-btn');
-      if (btn && !btn.disabled) btn.click();
-    }
-  }"
+  x-data="stickyAtc({{ product.selected_or_first_available_variant.title | json | escape }}, {{ product.selected_or_first_available_variant.price | json | escape }}, {{ product.selected_or_first_available_variant.available | json | escape }}, {{ product.has_only_default_variant | json | escape }} === false, {{ cart.currency.iso_code | json | escape }})"
   x-show="visible"
   x-cloak
-  x-transition
+  x-transition:enter="motion-top-panel-enter"
+  x-transition:enter-start="motion-fade-enter-start"
+  x-transition:enter-end="motion-fade-enter-end"
+  x-transition:leave="motion-top-panel-leave"
+  x-transition:leave-start="motion-fade-leave-start"
+  x-transition:leave-end="motion-fade-leave-end"
 >
   <div class="page-width sticky-atc__inner">
     <div class="sticky-atc__product">
       {%- if product.featured_image -%}
         {%- render 'responsive-image', image: product.featured_image, alt: product.title, loading: 'lazy', widths: '80', sizes: '40px', class: 'sticky-atc__image' -%}
       {%- endif -%}
-      <span class="sticky-atc__title">{{ product.title | escape }}</span>
+      <div class="min-w-0">
+        <div class="sticky-atc__title">{{ product.title | escape }}</div>
+        <div class="text-xs text-muted" x-show="hasVariants" x-text="variantTitle"></div>
+      </div>
     </div>
     {%- if section.settings.show_price -%}
-      <div class="sticky-atc__price">
-        {%- render 'price', product: product -%}
+      <div class="sticky-atc__price price">
+        <span class="price__current" x-text="formatMoney(variantPrice)">{{ product.selected_or_first_available_variant.price | money }}</span>
       </div>
     {%- endif -%}
     <button
       type="button"
       class="btn btn-primary btn-sm sticky-atc__btn"
       @click="triggerAtc()"
-      {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+      :disabled="!available"
+      x-text="available ? {{ 'products.product.add_to_cart' | t | json | escape }} : {{ 'products.product.sold_out' | t | json | escape }}"
     >
       {%- if product.selected_or_first_available_variant.available -%}
         {{ 'products.product.add_to_cart' | t }}

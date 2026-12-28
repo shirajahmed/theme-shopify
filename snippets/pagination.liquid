@@ -12,25 +12,20 @@
       class="pagination pagination--{{ pag_mode }}"
       id="pagination-load-more"
       {% if pag_mode == 'infinite' and paginate.next %}
-        x-data="{
-          init() {
-            const obs = new IntersectionObserver((entries) => {
-              if (entries[0].isIntersecting) {
-                obs.disconnect();
-                loadMore({{ paginate.next.url | json }});
-              }
-            }, { rootMargin: '250px' });
-            obs.observe($el);
-          }
-        }"
+        x-data="infiniteLoader({{ paginate.next.url | json | escape }})"
       {% endif %}
     >
+      <p class="pagination__status text-sm text-muted">
+        Showing {{ paginate.current_offset | plus: paginate.page_size | at_most: paginate.items }} of {{ paginate.items }}
+      </p>
       {%- if paginate.next -%}
         <button
           type="button"
           class="btn btn-secondary"
+          :class="{ 'is-loading': loadingMore }"
+          :aria-busy="loadingMore.toString()"
           :disabled="loadingMore"
-          @click="loadMore({{ paginate.next.url | json }})"
+          @click="loadMore({{ paginate.next.url | json | escape }})"
         >
           <span x-show="!loadingMore">{{ 'general.pagination.load_more' | t }}</span>
           <span x-show="loadingMore" x-cloak>{{ 'accessibility.loading' | t }}...</span>
@@ -42,7 +37,13 @@
       <ul class="pagination__list">
         {%- if paginate.previous -%}
           <li class="pagination__item pagination__item--prev">
-            <a href="{{ paginate.previous.url }}" class="pagination__link btn btn-secondary btn-sm" rel="prev" aria-label="{{ 'general.pagination.previous' | t }}">
+            <a
+              href="{{ paginate.previous.url }}"
+              class="pagination__link btn btn-secondary btn-sm"
+              rel="prev"
+              aria-label="{{ 'general.pagination.previous' | t }}"
+              @click.prevent="goToPage({{ paginate.previous.url | json | escape }})"
+            >
               {%- render 'icon-system', icon: 'chevron-left', size: 16 -%}
               <span>{{ 'general.pagination.previous' | t }}</span>
             </a>
@@ -52,7 +53,12 @@
         {%- for part in paginate.parts -%}
           {%- if part.is_link -%}
             <li class="pagination__item">
-              <a href="{{ part.url }}" class="pagination__link" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+              <a
+                href="{{ part.url }}"
+                class="pagination__link"
+                aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+                @click.prevent="goToPage({{ part.url | json | escape }})"
+              >
                 {{ part.title }}
               </a>
             </li>
@@ -71,7 +77,13 @@
 
         {%- if paginate.next -%}
           <li class="pagination__item pagination__item--next">
-            <a href="{{ paginate.next.url }}" class="pagination__link btn btn-secondary btn-sm" rel="next" aria-label="{{ 'general.pagination.next' | t }}">
+            <a
+              href="{{ paginate.next.url }}"
+              class="pagination__link btn btn-secondary btn-sm"
+              rel="next"
+              aria-label="{{ 'general.pagination.next' | t }}"
+              @click.prevent="goToPage({{ paginate.next.url | json | escape }})"
+            >
               <span>{{ 'general.pagination.next' | t }}</span>
               {%- render 'icon-system', icon: 'chevron-right', size: 16 -%}
             </a>

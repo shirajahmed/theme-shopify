@@ -16,12 +16,12 @@
       class="ui-stepper__step"
       :class="{
         'is-active': {{ active_binding }} === {{ forloop.index }},
-        'is-done': {{ active_binding }} > {{ forloop.index }}
+        'is-done': $gt({{ active_binding }}, {{ forloop.index }})
       }"
     >
       <span class="ui-stepper__num">
-        <span x-show="{{ active_binding }} <= {{ forloop.index }}">{{ forloop.index }}</span>
-        <span x-show="{{ active_binding }} > {{ forloop.index }}" x-cloak>✓</span>
+        <span x-show="$lte({{ active_binding }}, {{ forloop.index }})">{{ forloop.index }}</span>
+        <span x-show="$gt({{ active_binding }}, {{ forloop.index }})" x-cloak>✓</span>
       </span>
       <span class="ui-stepper__label">{{ label | strip | escape }}</span>
     </li>

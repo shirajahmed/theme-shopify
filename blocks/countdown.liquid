@@ -1,34 +1,8 @@
 {%- comment -%} Theme Block: countdown — Live launch/sale countdown timer {%- endcomment -%}
 <div
   class="theme-block-countdown"
-  x-data="{
-    days: '00',
-    hours: '00',
-    minutes: '00',
-    seconds: '00',
-    expired: false,
-    timer: null,
-    init() {
-      const target = new Date({{ block.settings.end_date | json }}).getTime();
-      if (Number.isNaN(target)) return;
-      const tick = () => {
-        const diff = target - Date.now();
-        if (diff <= 0) {
-          this.expired = true;
-          clearInterval(this.timer);
-          return;
-        }
-        const pad = n => String(Math.floor(n)).padStart(2, '0');
-        this.days = pad(diff / 86400000);
-        this.hours = pad((diff / 3600000) % 24);
-        this.minutes = pad((diff / 60000) % 60);
-        this.seconds = pad((diff / 1000) % 60);
-      };
-      tick();
-      this.timer = setInterval(tick, 1000);
-    }
-  }"
-  x-show="!expired || !{{ block.settings.hide_when_expired | json }}"
+  x-data="blockCountdown({{ block.settings.end_date | json | escape }})"
+  x-show="!expired || !{{ block.settings.hide_when_expired | json | escape }}"
   {{ block.shopify_attributes }}
 >
   {%- if block.settings.label != blank -%}

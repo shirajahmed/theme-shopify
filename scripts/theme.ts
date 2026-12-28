@@ -14,6 +14,37 @@ document.documentElement.classList.replace('no-js', 'js');
 initLazyImages();
 initScrollReveal();
 
+document.addEventListener('submit', (e: Event) => {
+  const form = e.target as HTMLFormElement | null;
+  if (
+    !form ||
+    e.defaultPrevented ||
+    form.target === '_blank' ||
+    form.dataset.noLoading === 'true'
+  ) {
+    return;
+  }
+  const submitBtn = form.querySelector<HTMLButtonElement>(
+    'button[type="submit"], button:not([type])'
+  );
+  if (submitBtn && !submitBtn.disabled) {
+    submitBtn.classList.add('is-loading');
+    submitBtn.setAttribute('aria-busy', 'true');
+  }
+});
+
+window.addEventListener('pageshow', () => {
+  document.body.style.overflow = '';
+  document.querySelectorAll<HTMLElement>('.btn.is-loading').forEach(btn => {
+    btn.classList.remove('is-loading');
+    btn.removeAttribute('aria-busy');
+  });
+});
+
+window.addEventListener('pagehide', () => {
+  document.body.style.overflow = '';
+});
+
 document.addEventListener('shopify:section:load', (e: Event) => {
   const target = e.target as ParentNode | null;
   if (target) initScrollReveal(target);

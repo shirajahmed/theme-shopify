@@ -115,13 +115,22 @@
       "free_shipping_progress_html": "Agrega <strong>{{ amount }}</strong> más para envío gratis",
       "free_shipping_unlocked": "¡Envío gratis desbloqueado!",
       "upsells_title": "Completa tu pedido",
+      "gift_options_title": "Nota del pedido y opciones de regalo",
       "gift_wrap_label": "Agregar envoltorio de regalo",
       "order_note": "Nota del pedido / mensaje",
       "order_note_placeholder": "Instrucciones de entrega o nota de regalo...",
       "delivery_options": "Fecha y horario de entrega",
       "delivery_date": "Fecha de entrega preferida",
       "delivery_slot": "Franja horaria preferida",
-      "delivery_slot_any": "Cualquier horario"
+      "delivery_slot_any": "Cualquier horario",
+      "discount_title": "Código de descuento",
+      "discount_placeholder": "Ingresa código de descuento",
+      "discount_apply": "Aplicar",
+      "discount_remove": "Eliminar descuento {{ code }}",
+      "discount_invalid": "No se pudo aplicar este código de descuento a tu carrito.",
+      "discount_applied": "Descuento aplicado",
+      "discounts_label": "Descuentos",
+      "save_for_later": "Guardar para después"
     },
     "announcement_bar": {
       "label": "Anuncio"
@@ -133,6 +142,8 @@
       "title": "Favoritos",
       "empty": "Tu lista de favoritos está vacía.",
       "move_to_cart": "Mover al carrito",
+      "move_all_to_cart": "Mover todo al carrito",
+      "share": "Compartir favoritos",
       "clear_all": "Borrar todo",
       "view_page": "Ver favoritos completos"
     }

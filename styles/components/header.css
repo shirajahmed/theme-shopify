@@ -1,8 +1,9 @@
 .header {
-  background-color: rgb(var(--color-background) / 90%);
+  position: relative;
+  background-color: rgb(var(--color-background) / 92%);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgb(var(--color-border) / 80%);
-  z-index: 50;
+  z-index: var(--z-header);
 }
 
 .header--sticky {
@@ -202,13 +203,14 @@
 .mobile-menu {
   position: fixed;
   inset: 0;
-  z-index: var(--z-modal);
+  z-index: var(--z-drawer);
 }
 
 .mobile-menu__overlay {
   position: fixed;
   inset: 0;
   background: rgb(0 0 0 / 50%);
+  backdrop-filter: blur(4px);
 }
 
 .mobile-menu__panel {
@@ -317,7 +319,7 @@
   position: fixed;
   left: 0;
   right: 0;
-  top: 4rem;
+  top: 100%;
   border-radius: 0;
   padding-block: 2rem;
 }

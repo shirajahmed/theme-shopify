@@ -19,35 +19,7 @@
   id="demo-showcase-{{ section.id }}"
   class="demo-showcase section-spacing {{ scheme_class }}"
   aria-labelledby="demo-showcase-heading-{{ section.id }}"
-  x-data="{
-    activeView: {{ initial_view | json }},
-    demoStep: 2,
-    headerVariant: 'logo-left',
-    footerVariant: 'columns',
-    radioStd: 'express',
-    radioCard: 'standard',
-    switchA: true,
-    switchB: false,
-    init() {
-      const hash = window.location.hash.replace('#', '');
-      if (['sections', 'cards', 'snippets'].includes(hash)) {
-        this.activeView = hash;
-      }
-      window.addEventListener('hashchange', () => {
-        const next = window.location.hash.replace('#', '');
-        if (['sections', 'cards', 'snippets'].includes(next)) {
-          this.activeView = next;
-          this.$el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    },
-    setView(view) {
-      this.activeView = view;
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', '#' + view);
-      }
-    }
-  }"
+  x-data="demoShowcase({{ initial_view | json | escape }})"
 >
   <div class="page-width">
     <div class="demo-showcase__header">

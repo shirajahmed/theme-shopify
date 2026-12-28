@@ -5,31 +5,22 @@
   role="dialog"
   aria-modal="true"
   aria-label="{{ section.settings.heading | escape }}"
-  x-data="{
-    locked: false,
-    denied: false,
-    init() {
-      if (window.Shopify?.designMode) return;
-      try {
-        if (localStorage.getItem('apex_age_verified') !== 'true') {
-          this.locked = true;
-          document.body.style.overflow = 'hidden';
-        }
-      } catch {
-        this.locked = true;
-      }
-    },
-    confirm() {
-      this.locked = false;
-      document.body.style.overflow = '';
-      try { localStorage.setItem('apex_age_verified', 'true'); } catch {}
-    }
-  }"
+  x-data="ageGate"
   x-show="locked"
+  x-transition.opacity.duration.340ms
   x-cloak
 >
   <div class="quick-view-modal__overlay" aria-hidden="true"></div>
-  <div class="quick-view-modal__panel age-gate__panel">
+  <div
+    class="quick-view-modal__panel age-gate__panel"
+    x-show="locked"
+    x-transition:enter="motion-modal-enter"
+    x-transition:enter-start="motion-modal-enter-start"
+    x-transition:enter-end="motion-modal-enter-end"
+    x-transition:leave="motion-modal-leave"
+    x-transition:leave-start="motion-modal-leave-start"
+    x-transition:leave-end="motion-modal-leave-end"
+  >
     <div class="quick-view-modal__body text-center">
       <h2>{{ section.settings.heading | escape }}</h2>
       <p class="text-muted">{{ section.settings.text | escape }}</p>

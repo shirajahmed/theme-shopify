@@ -1,7 +1,8 @@
 {%- comment -%}
   Snippet: card-product
   Advanced reusable product card supporting multiple card variants, image ratios,
-  conditional badges, quick view, color swatches, hover image, and quick add.
+  conditional badges, quick view, interactive color swatches, option pills, hover image,
+  and live selected-variant Add to Cart.
 {%- endcomment -%}
 
 {%- liquid
@@ -22,6 +23,12 @@
   if show_swatches == nil
     assign show_swatches = settings.card_show_swatches
   endif
+  if show_variant_pills == nil
+    assign show_variant_pills = settings.card_show_variant_pills
+    if show_variant_pills == nil
+      assign show_variant_pills = true
+    endif
+  endif
   if show_hover_image == nil
     assign show_hover_image = settings.card_show_hover_image
   endif
@@ -34,11 +41,34 @@
   if show_wishlist == nil
     assign show_wishlist = settings.card_show_wishlist
   endif
+
+  assign is_multi_variant = false
+  if product.variants.size > 1
+    assign is_multi_variant = true
+  endif
 -%}
+
+{%- capture card_variants_json -%}
+  [
+    {%- for variant in product.variants -%}
+      {
+        "id": {{ variant.id | json }},
+        "options": {{ variant.options | json }},
+        "available": {{ variant.available | json }},
+        "price": {{ variant.price | json }},
+        "compare_at_price": {{ variant.compare_at_price | default: null | json }},
+        "image": {% if variant.featured_image %}{{ variant.featured_image | image_url: width: 720 | json }}{% else %}null{% endif %}
+      }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+{%- endcapture -%}
 
 <article
   class="card card--product card--{{ card_style }} card--align-{{ text_align }}"
   aria-label="{{ product.title | escape }}"
+  {% if is_multi_variant %}
+    x-data="productCard({{ card_variants_json | strip | escape }}, {{ 'products.product.add_to_cart' | t | json | escape }}, {{ 'products.product.sold_out' | t | json | escape }}, {{ cart.currency.iso_code | json | escape }})"
+  {% endif %}
 >
   <div class="card__media-wrap">
     <a href="{{ product.url }}" class="card__media-link" tabindex="-1" aria-hidden="true">
@@ -50,6 +80,19 @@
           class: 'card__image',
           sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'
         -%}
+
+        {%- if is_multi_variant -%}
+          <img
+            x-show="currentImage"
+            x-cloak
+            :src="currentImage"
+            alt="{{ product.title | escape }}"
+            width="720"
+            height="900"
+            loading="lazy"
+            class="card__image card__image--variant"
+          >
+        {%- endif -%}
 
         {%- if show_hover_image and product.images[1] -%}
           {%- render 'responsive-image',
@@ -71,9 +114,9 @@
       <button
         type="button"
         class="card__wishlist-btn"
-        :class="{ 'is-active': $store.wishlist.has({{ product.handle | json }}) }"
-        :aria-pressed="$store.wishlist.has({{ product.handle | json }}).toString()"
-        @click.prevent="$store.wishlist.toggle({{ product.handle | json }}, {{ product.title | json }})"
+        :class="{ 'is-active': $store.wishlist.has({{ product.handle | json | escape }}) }"
+        :aria-pressed="$store.wishlist.has({{ product.handle | json | escape }}).toString()"
+        @click.prevent="$store.wishlist.toggle({{ product.handle | json | escape }}, {{ product.title | json | escape }})"
         aria-label="{{ 'products.product.wishlist_toggle' | t: title: product.title | escape }}"
       >
         {%- render 'icon-system', icon: 'heart', size: 16 -%}
@@ -84,7 +127,7 @@
       <button
         type="button"
         class="card__quick-view"
-        @click="$dispatch('quick-view-open', { url: '{{ product.url }}', trigger: $el })"
+        @click="$dispatch('quick-view-open', { url: {{ product.url | json | escape }}, trigger: $el })"
         aria-label="{{ 'products.product.quick_view' | t }}: {{ product.title | escape }}"
       >
         {{ 'products.product.quick_view' | t }}
@@ -105,32 +148,76 @@
       {%- render 'rating', product: product -%}
     {%- endif -%}
 
-    {%- render 'price', product: product -%}
+    {%- if is_multi_variant -%}
+      <div class="price" :class="{ 'price--on-sale': hasSale }">
+        <span class="price__current" x-text="formatMoney(currentPrice)">{{ product.price | money }}</span>
+        <s class="price__compare" x-show="hasSale" x-cloak x-text="formatMoney(currentCompareAt)"></s>
+      </div>
+    {%- else -%}
+      {%- render 'price', product: product -%}
+    {%- endif -%}
 
-    {%- if show_swatches -%}
+    {%- if is_multi_variant -%}
       {%- for option in product.options_with_values -%}
         {%- assign opt_name = option.name | downcase -%}
         {%- if opt_name == 'color' or opt_name == 'colour' -%}
-          <div class="card__swatches" aria-label="{{ option.name | escape }}">
+          {%- if show_swatches -%}
+            <div class="card__swatches" role="group" aria-label="{{ option.name | escape }}">
+              {%- for value in option.values limit: 6 -%}
+                <button
+                  type="button"
+                  class="card__swatch"
+                  :class="{ 'is-active': isSelected({{ option.position }}, {{ value | json | escape }}), 'is-sold-out': !isOptionAvailable({{ option.position }}, {{ value | json | escape }}) }"
+                  :aria-pressed="isSelected({{ option.position }}, {{ value | json | escape }}).toString()"
+                  @click="selectOption({{ option.position }}, {{ value | json | escape }})"
+                  title="{{ value | escape }}"
+                  aria-label="{{ option.name | escape }}: {{ value | escape }}"
+                  style="{%- render 'swatch-style', value: value -%}"
+                ></button>
+              {%- endfor -%}
+              {%- if option.values.size > 6 -%}
+                <a href="{{ product.url }}" class="card__swatch-more">+{{ option.values.size | minus: 6 }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- elsif show_variant_pills -%}
+          <div class="card__option-pills" role="group" aria-label="{{ option.name | escape }}">
             {%- for value in option.values limit: 5 -%}
-              <span
-                class="card__swatch"
-                title="{{ value | escape }}"
-                style="{%- render 'swatch-style', value: value -%}"
-              ></span>
+              <button
+                type="button"
+                class="card__option-pill"
+                :class="{ 'is-active': isSelected({{ option.position }}, {{ value | json | escape }}), 'is-sold-out': !isOptionAvailable({{ option.position }}, {{ value | json | escape }}) }"
+                :aria-pressed="isSelected({{ option.position }}, {{ value | json | escape }}).toString()"
+                @click="selectOption({{ option.position }}, {{ value | json | escape }})"
+              >
+                {{ value | escape }}
+              </button>
             {%- endfor -%}
             {%- if option.values.size > 5 -%}
-              <span class="card__swatch-more">+{{ option.values.size | minus: 5 }}</span>
+              <a href="{{ product.url }}" class="card__swatch-more">+{{ option.values.size | minus: 5 }}</a>
             {%- endif -%}
           </div>
-          {%- break -%}
         {%- endif -%}
       {%- endfor -%}
     {%- endif -%}
 
     {%- if show_quick_add -%}
       <div class="card__actions">
-        {%- render 'quick-add', product: product -%}
+        {%- if is_multi_variant -%}
+          <button
+            type="button"
+            class="btn btn-primary btn-sm btn-full"
+            :class="{ 'is-loading': busy }"
+            :aria-busy="busy.toString()"
+            :disabled="!isAvailable || busy"
+            @click="addSelectedToCart()"
+            x-text="buttonLabel"
+          >
+            {{ 'products.product.add_to_cart' | t }}
+          </button>
+        {%- else -%}
+          {%- render 'quick-add', product: product -%}
+        {%- endif -%}
       </div>
     {%- endif -%}
   </div>

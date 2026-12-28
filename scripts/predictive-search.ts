@@ -28,8 +28,8 @@ function debounce<T extends (...args: Parameters<T>) => void>(fn: T, delay: numb
   }) as T;
 }
 
-function registerPredictiveSearch() {
-  window.Alpine.data('predictiveSearch', () => ({
+export function registerPredictiveSearch(AlpineInstance = window.Alpine) {
+  AlpineInstance.data('predictiveSearch', () => ({
     open: false,
     query: '',
     activeTab: 'all' as 'all' | 'products' | 'collections' | 'articles' | 'pages',
@@ -47,10 +47,50 @@ function registerPredictiveSearch() {
       );
     },
 
+    get hasQuery(): boolean {
+      return this.query.trim().length > 1;
+    },
+
+    get showPopular(): boolean {
+      return this.query.trim().length < 2;
+    },
+
     get hasAnyResults(): boolean {
       const r = this.results;
       return Boolean(
         r.products?.length || r.collections?.length || r.articles?.length || r.pages?.length
+      );
+    },
+
+    get showEmpty(): boolean {
+      return this.hasQuery && !this.loading && !this.hasAnyResults;
+    },
+
+    get hasProducts(): boolean {
+      return (
+        (this.activeTab === 'all' || this.activeTab === 'products') &&
+        Boolean(this.results.products?.length)
+      );
+    },
+
+    get hasCollections(): boolean {
+      return (
+        (this.activeTab === 'all' || this.activeTab === 'collections') &&
+        Boolean(this.results.collections?.length)
+      );
+    },
+
+    get hasArticles(): boolean {
+      return (
+        (this.activeTab === 'all' || this.activeTab === 'articles') &&
+        Boolean(this.results.articles?.length)
+      );
+    },
+
+    get hasPages(): boolean {
+      return (
+        (this.activeTab === 'all' || this.activeTab === 'pages') &&
+        Boolean(this.results.pages?.length)
       );
     },
 
@@ -89,10 +129,4 @@ function registerPredictiveSearch() {
       this.results = {};
     },
   }));
-}
-
-if (window.Alpine) {
-  registerPredictiveSearch();
-} else {
-  document.addEventListener('alpine:init', registerPredictiveSearch);
 }

@@ -275,6 +275,12 @@
       },
       {
         "type": "checkbox",
+        "id": "card_show_variant_pills",
+        "label": "Show size / option pills on product card",
+        "default": true
+      },
+      {
+        "type": "checkbox",
         "id": "card_show_hover_image",
         "label": "Show second image on hover",
         "default": true
@@ -443,6 +449,23 @@
         "content": "Conversion & order options"
       },
       {
+        "type": "select",
+        "id": "cart_compare_at_price",
+        "label": "Compare-at / crossed-out price in cart",
+        "options": [
+          { "value": "show_when_on_sale", "label": "Show for sale items and applied discounts" },
+          { "value": "discount_only", "label": "Show only for applied cart discounts" },
+          { "value": "hidden", "label": "Hide compare-at prices in cart" }
+        ],
+        "default": "show_when_on_sale"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_discount",
+        "label": "Allow discount codes in cart",
+        "default": true
+      },
+      {
         "type": "checkbox",
         "id": "enable_cart_note",
         "label": "Enable order note",
@@ -451,8 +474,27 @@
       {
         "type": "checkbox",
         "id": "enable_gift_wrap",
-        "label": "Enable gift wrap toggle",
+        "label": "Enable gift wrap option",
         "default": true
+      },
+      {
+        "type": "select",
+        "id": "gift_wrap_condition",
+        "label": "Gift wrap visibility condition",
+        "options": [
+          { "value": "physical_only", "label": "Hide for Gift Card / digital-only carts" },
+          { "value": "tagged", "label": "Only when a cart product matches gift tag" },
+          { "value": "gift_cards_only", "label": "Only when cart contains a Gift Card" },
+          { "value": "always", "label": "Always show (when enabled)" }
+        ],
+        "default": "physical_only"
+      },
+      {
+        "type": "text",
+        "id": "gift_wrap_tag",
+        "label": "Product tag for gift-eligible items",
+        "default": "giftable",
+        "info": "Used when Gift wrap visibility condition is set to tagged."
       },
       {
         "type": "product",
@@ -466,15 +508,75 @@
         "default": true
       },
       {
+        "type": "select",
+        "id": "delivery_picker_condition",
+        "label": "Delivery picker visibility condition",
+        "options": [
+          { "value": "physical_only", "label": "Only for shippable (non-digital) carts" },
+          { "value": "tagged", "label": "Only when a cart product matches delivery tag" },
+          { "value": "always", "label": "Always show (when enabled)" }
+        ],
+        "default": "physical_only"
+      },
+      {
+        "type": "text",
+        "id": "delivery_picker_tag",
+        "label": "Product tag for scheduled delivery",
+        "default": "scheduled-delivery",
+        "info": "Used when Delivery picker visibility condition is set to tagged."
+      },
+      {
         "type": "checkbox",
         "id": "delivery_disable_weekends",
         "label": "Disable weekend delivery dates",
         "default": true
       },
       {
+        "type": "header",
+        "content": "Similar & featured products in cart"
+      },
+      {
         "type": "checkbox",
         "id": "enable_cart_upsells",
-        "label": "Enable complementary upsells in cart drawer",
+        "label": "Show similar / featured products in cart",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_upsells_heading",
+        "label": "Heading",
+        "default": "You may also like"
+      },
+      {
+        "type": "select",
+        "id": "cart_upsells_source",
+        "label": "Product source",
+        "options": [
+          { "value": "smart", "label": "Complementary recommendations + Featured fallback" },
+          { "value": "similar", "label": "Similar products + Featured fallback" },
+          { "value": "collection", "label": "Featured collection only" }
+        ],
+        "default": "smart"
+      },
+      {
+        "type": "collection",
+        "id": "cart_upsells_collection",
+        "label": "Featured / fallback collection",
+        "info": "Defaults to store catalog if left blank."
+      },
+      {
+        "type": "range",
+        "id": "cart_upsells_limit",
+        "label": "Max products to show",
+        "min": 2,
+        "max": 6,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_upsells_show_when_empty",
+        "label": "Show featured products when cart is empty",
         "default": true
       }
     ]

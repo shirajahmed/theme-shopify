@@ -1,68 +1,106 @@
 {%- comment -%}
   Snippet: cart-delivery-picker
-  Delivery date & pickup/delivery time slot picker saved to cart.attributes.
+  Conditional delivery date & time slot picker saved to cart.attributes.
+  Honors settings.delivery_picker_condition ('physical_only' | 'tagged' | 'always').
 {%- endcomment -%}
 
-{%- if settings.enable_delivery_picker -%}
-  {%- assign min_date = 'now' | date: '%Y-%m-%d' -%}
-  <div
-    class="cart-delivery-picker"
-    x-data="{
-      date: {{ cart.attributes['Delivery Date'] | default: '' | json }},
-      slot: {{ cart.attributes['Delivery Time Slot'] | default: '' | json }},
-      disableWeekends: {{ settings.delivery_disable_weekends | json }},
-      error: '',
-      async save() {
-        this.error = '';
-        if (this.date && this.disableWeekends) {
-          const day = new Date(this.date + 'T12:00:00').getDay();
-          if (day === 0 || day === 6) {
-            this.error = 'Weekend delivery is unavailable. Please choose a weekday.';
-            this.date = '';
-            return;
-          }
-        }
-        await fetch('/cart/update.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            attributes: {
-              'Delivery Date': this.date,
-              'Delivery Time Slot': this.slot
-            }
-          })
-        }).catch(() => {});
-      }
-    }"
-  >
-    <div class="cart-delivery-picker__grid">
-      <div class="field">
-        <label class="field__label" for="cart-delivery-date-{{ section.id }}">{{ 'sections.cart.delivery_date' | t }}</label>
-        <input
-          type="date"
-          id="cart-delivery-date-{{ section.id }}"
-          class="field__input"
-          min="{{ min_date }}"
-          x-model="date"
-          @change="save()"
-        >
-      </div>
+{%- liquid
+  assign has_physical = false
+  assign has_delivery_tag = false
+  assign target_delivery_tag = settings.delivery_picker_tag | default: 'scheduled-delivery' | strip | downcase
 
-      <div class="field">
-        <label class="field__label" for="cart-delivery-slot-{{ section.id }}">{{ 'sections.cart.delivery_slot' | t }}</label>
-        <select
-          id="cart-delivery-slot-{{ section.id }}"
-          class="field__input"
-          x-model="slot"
-          @change="save()"
-        >
-          <option value="">{{ 'sections.cart.delivery_slot_any' | t }}</option>
-          <option value="Morning (9AM - 12PM)">Morning (9AM - 12PM)</option>
-          <option value="Afternoon (12PM - 4PM)">Afternoon (12PM - 4PM)</option>
-          <option value="Evening (4PM - 8PM)">Evening (4PM - 8PM)</option>
-        </select>
+  for item in cart.items
+    if item.requires_shipping
+      assign has_physical = true
+    endif
+    if target_delivery_tag != blank
+      for tag in item.product.tags
+        assign normalized_tag = tag | strip | downcase
+        if normalized_tag == target_delivery_tag
+          assign has_delivery_tag = true
+        endif
+      endfor
+    endif
+  endfor
+
+  assign show_delivery = false
+  if settings.enable_delivery_picker
+    case settings.delivery_picker_condition
+      when 'always'
+        assign show_delivery = true
+      when 'tagged'
+        if has_delivery_tag
+          assign show_delivery = true
+        endif
+      else
+        if has_physical
+          assign show_delivery = true
+        endif
+    endcase
+  endif
+
+  assign prefix = id | default: section.id
+  assign is_collapsible = collapsible | default: false
+  assign chosen_date = cart.attributes['Delivery Date']
+  assign chosen_slot = cart.attributes['Delivery Time Slot']
+-%}
+
+{%- if show_delivery -%}
+  {%- assign min_date = 'now' | date: '%Y-%m-%d' -%}
+  {%- capture delivery_body -%}
+    <div
+      class="cart-delivery-picker"
+      x-data="cartDeliveryPicker({{ chosen_date | default: '' | json | escape }}, {{ chosen_slot | default: '' | json | escape }}, {{ settings.delivery_disable_weekends | json | escape }})"
+    >
+      <div class="cart-delivery-picker__grid">
+        <div class="field">
+          <label class="field__label" for="cart-delivery-date-{{ prefix }}">{{ 'sections.cart.delivery_date' | t }}</label>
+          <input
+            type="date"
+            id="cart-delivery-date-{{ prefix }}"
+            class="field__input"
+            min="{{ min_date }}"
+            x-model="date"
+            @change="save()"
+          >
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="cart-delivery-slot-{{ prefix }}">{{ 'sections.cart.delivery_slot' | t }}</label>
+          <select
+            id="cart-delivery-slot-{{ prefix }}"
+            class="field__input"
+            x-model="slot"
+            @change="save()"
+          >
+            <option value="">{{ 'sections.cart.delivery_slot_any' | t }}</option>
+            <option value="Morning (9AM - 12PM)">Morning (9AM - 12PM)</option>
+            <option value="Afternoon (12PM - 4PM)">Afternoon (12PM - 4PM)</option>
+            <option value="Evening (4PM - 8PM)">Evening (4PM - 8PM)</option>
+          </select>
+        </div>
       </div>
+      <p class="field__error" x-show="error" x-text="error" x-cloak role="alert"></p>
     </div>
-    <p class="field__error" x-show="error" x-text="error" x-cloak role="alert"></p>
-  </div>
+  {%- endcapture -%}
+
+  {%- if is_collapsible -%}
+    <details class="cart-drawer__accordion" {% if chosen_date != blank or chosen_slot != blank %}open{% endif %}>
+      <summary class="cart-drawer__accordion-toggle">
+        <span class="cart-drawer__accordion-label">
+          {%- render 'icon-system', icon: 'truck', size: 15 -%}
+          <span>{{ 'sections.cart.delivery_options' | t }}</span>
+          {%- if chosen_date != blank -%}
+            <span class="cart-drawer__accordion-badge">{{ chosen_date | escape }}</span>
+          {%- endif -%}
+        </span>
+        {%- render 'icon-system', icon: 'chevron-down', size: 14 -%}
+      </summary>
+      <div class="cart-drawer__accordion-body">
+        {{ delivery_body }}
+      </div>
+    </details>
+  {%- else -%}
+    {{ delivery_body }}
+  {%- endif -%}
 {%- endif -%}

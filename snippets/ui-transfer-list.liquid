@@ -7,52 +7,13 @@
 {%- if source_collection != blank and source_collection.products.size > 0 -%}
   <div
     class="ui-transfer-list"
-    x-data="{
-      available: [
-        {%- for p in source_collection.products limit: 12 -%}
-          {%- if p.first_available_variant -%}
-            { id: {{ p.first_available_variant.id }}, title: {{ p.title | json }}, price: {{ p.price }}, image: {{ p.featured_image | image_url: width: 120 | json }} }{%- unless forloop.last -%},{%- endunless -%}
-          {%- endif -%}
-        {%- endfor -%}
-      ],
-      selected: [],
-      adding: false,
-      add(item) {
-        this.available = this.available.filter(i => i.id !== item.id);
-        this.selected.push(item);
-      },
-      remove(item) {
-        this.selected = this.selected.filter(i => i.id !== item.id);
-        this.available.push(item);
-      },
-      get totalCents() {
-        return this.selected.reduce((sum, i) => sum + i.price, 0);
-      },
-      formatMoney(cents) {
-        return new Intl.NumberFormat('en-US', {
-          style: 'currency',
-          currency: window.Shopify?.currency?.active || 'USD'
-        }).format(cents / 100);
-      },
-      async addBundleToCart() {
-        if (!this.selected.length || this.adding) return;
-        this.adding = true;
-        try {
-          const items = this.selected.map(i => ({ id: i.id, quantity: 1 }));
-          const res = await fetch('/cart/add.js', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ items })
-          });
-          if (res.ok) {
-            window.__theme?.emit('cart:added', await res.json());
-            window.dispatchEvent(new CustomEvent('cart-open'));
-          }
-        } finally {
-          this.adding = false;
-        }
-      }
-    }"
+    x-data="transferList([
+      {%- for p in source_collection.products limit: 12 -%}
+        {%- if p.first_available_variant -%}
+          { id: {{ p.first_available_variant.id }}, title: {{ p.title | json | escape }}, price: {{ p.price }}, image: {{ p.featured_image | image_url: width: 120 | json | escape }} }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    ])"
   >
     <div class="ui-transfer-list__col ui-paper">
       <h3 class="ui-transfer-list__heading">Available Items (<span x-text="available.length"></span>)</h3>
@@ -77,10 +38,10 @@
           </li>
         </template>
       </ul>
-      <div class="ui-transfer-list__footer" x-show="selected.length > 0" x-cloak>
+      <div class="ui-transfer-list__footer" x-show="Boolean(selected.length)" x-cloak>
         <strong x-text="'Total: ' + formatMoney(totalCents)"></strong>
-        <button type="button" class="btn btn-primary btn-sm" :disabled="adding" @click="addBundleToCart()">
-          Add Bundle to Cart
+        <button type="button" class="btn btn-primary btn-sm" :class="{ 'is-loading': adding }" :aria-busy="adding.toString()" :disabled="adding" @click="addBundleToCart()">
+          <span x-text="adding ? 'Adding...' : 'Add Bundle to Cart'">Add Bundle to Cart</span>
         </button>
       </div>
     </div>

@@ -1,7 +1,30 @@
 {%- comment -%}
   Snippet: collection-filters
-  Renders Tree View category explorer + Shopify native filters + dual-thumb price slider.
+  Renders Tree View category explorer + Shopify native filters with conditional UI types:
+  - Color / swatch filters -> visual swatch grid
+  - Size filters -> selectable pill buttons
+  - Boolean filters -> toggle switches
+  - Standard list filters -> checkboxes with counts + Show more toggle
+  - Price range filter -> dual-thumb slider + numeric inputs
 {%- endcomment -%}
+
+{%- liquid
+  assign prefix = id_prefix | default: 'desktop'
+  assign default_open = filter_default_open | default: 'all_open'
+  assign hide_zero = hide_zero_count_values | default: false
+  assign show_counts = show_filter_count
+  if show_counts == nil
+    assign show_counts = true
+  endif
+  assign use_swatches = enable_color_swatches_filter
+  if use_swatches == nil
+    assign use_swatches = true
+  endif
+  assign use_pills = enable_pill_filters
+  if use_pills == nil
+    assign use_pills = true
+  endif
+-%}
 
 {%- if show_category_tree and category_menu != blank -%}
   <div class="collection-filters__group">
@@ -10,43 +33,199 @@
 {%- endif -%}
 
 {%- if collection.filters.size > 0 -%}
-  <form id="collection-filters-form" @filter-change="applyFilters($el)">
+  <form id="collection-filters-form-{{ prefix }}" class="collection-filters__form" @filter-change="applyFilters($el)">
     {%- for filter in collection.filters -%}
+      {%- liquid
+        assign filter_label_down = filter.label | downcase | strip
+        assign is_color_filter = false
+        assign is_size_filter = false
+        if use_swatches
+          if filter_label_down contains 'color' or filter_label_down contains 'colour'
+            assign is_color_filter = true
+          elsif filter.presentation == 'swatch'
+            assign is_color_filter = true
+          endif
+        endif
+        if use_pills
+          if filter_label_down == 'size' or filter_label_down contains 'size'
+            assign is_size_filter = true
+          endif
+        endif
+
+        assign group_active_count = filter.active_values.size
+        if filter.type == 'price_range'
+          if filter.min_value.value != nil or filter.max_value.value != nil
+            assign group_active_count = 1
+          endif
+        endif
+
+        assign is_group_open = true
+        if default_open == 'all_closed'
+          assign is_group_open = false
+        elsif default_open == 'first_only' and forloop.index > 1
+          assign is_group_open = false
+        endif
+        if group_active_count > 0
+          assign is_group_open = true
+        endif
+
+        assign visible_value_count = 0
+        if filter.type == 'list' or filter.type == 'boolean'
+          for v in filter.values
+            if hide_zero and v.count == 0 and v.active == false
+              continue
+            endif
+            assign visible_value_count = visible_value_count | plus: 1
+          endfor
+        else
+          assign visible_value_count = 1
+        endif
+      -%}
+
+      {%- if visible_value_count == 0 -%}
+        {%- continue -%}
+      {%- endif -%}
+
       <div
         class="collection-filters__group"
-        x-data="{ open: true }"
+        x-data="{ open: {{ is_group_open | json | escape }}, expanded: false }"
       >
         <button
           type="button"
           class="collection-filters__group-title"
           @click="open = !open"
-          :aria-expanded="open"
+          :aria-expanded="open.toString()"
         >
-          {{ filter.label }}
-          {%- render 'icon-system', icon: 'chevron-down', size: 16 -%}
+          <span class="collection-filters__group-label">
+            <span>{{ filter.label | escape }}</span>
+            {%- if group_active_count > 0 -%}
+              <span class="collection-filters__active-badge">{{ group_active_count }}</span>
+            {%- endif -%}
+          </span>
+          <span class="collection-filters__chevron" :class="{ 'is-open': open }">
+            {%- render 'icon-system', icon: 'chevron-down', size: 16 -%}
+          </span>
         </button>
 
-        <div x-show="open">
+        <div x-show="open" {% unless is_group_open %}x-cloak{% endunless %}>
           {%- case filter.type -%}
-            {%- when 'list' -%}
-              <ul class="list-none p-0 m-0">
+            {%- when 'boolean' -%}
+              <ul class="collection-filters__list">
                 {%- for value in filter.values -%}
+                  {%- if hide_zero and value.count == 0 and value.active == false -%}
+                    {%- continue -%}
+                  {%- endif -%}
                   <li>
-                    <label class="collection-filters__option">
+                    <label class="collection-filters__switch-row">
                       <input
                         type="checkbox"
+                        class="collection-filters__switch-input"
                         name="{{ value.param_name }}"
                         value="{{ value.value }}"
                         {% if value.active %}checked{% endif %}
                         {% if value.count == 0 and value.active == false %}disabled{% endif %}
                         @change="applyFilters($el.closest('form'))"
                       >
-                      <span>{{ value.label }}</span>
-                      <span class="ml-auto text-xs text-muted">({{ value.count }})</span>
+                      <span class="collection-filters__switch-track" aria-hidden="true">
+                        <span class="collection-filters__switch-thumb"></span>
+                      </span>
+                      <span class="collection-filters__switch-label">{{ value.label | escape }}</span>
+                      {%- if show_counts -%}
+                        <span class="collection-filters__count">({{ value.count }})</span>
+                      {%- endif -%}
                     </label>
                   </li>
                 {%- endfor -%}
               </ul>
+
+            {%- when 'list' -%}
+              {%- if is_color_filter -%}
+                <div class="collection-filters__swatches">
+                  {%- for value in filter.values -%}
+                    {%- if hide_zero and value.count == 0 and value.active == false -%}
+                      {%- continue -%}
+                    {%- endif -%}
+                    <label
+                      class="collection-filters__swatch-item{% if value.active %} is-active{% endif %}{% if value.count == 0 and value.active == false %} is-disabled{% endif %}"
+                      title="{{ value.label | escape }}{% if show_counts %} ({{ value.count }}){% endif %}"
+                    >
+                      <input
+                        type="checkbox"
+                        class="sr-only"
+                        name="{{ value.param_name }}"
+                        value="{{ value.value }}"
+                        {% if value.active %}checked{% endif %}
+                        {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        @change="applyFilters($el.closest('form'))"
+                      >
+                      <span
+                        class="collection-filters__swatch-dot"
+                        style="{%- render 'swatch-style', value: value.label -%}"
+                      ></span>
+                      <span class="collection-filters__swatch-text">{{ value.label | escape }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              {%- elsif is_size_filter -%}
+                <div class="collection-filters__pills">
+                  {%- for value in filter.values -%}
+                    {%- if hide_zero and value.count == 0 and value.active == false -%}
+                      {%- continue -%}
+                    {%- endif -%}
+                    <label
+                      class="collection-filters__pill{% if value.active %} is-active{% endif %}{% if value.count == 0 and value.active == false %} is-disabled{% endif %}"
+                    >
+                      <input
+                        type="checkbox"
+                        class="sr-only"
+                        name="{{ value.param_name }}"
+                        value="{{ value.value }}"
+                        {% if value.active %}checked{% endif %}
+                        {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        @change="applyFilters($el.closest('form'))"
+                      >
+                      <span>{{ value.label | escape }}</span>
+                      {%- if show_counts -%}
+                        <span class="collection-filters__pill-count">{{ value.count }}</span>
+                      {%- endif -%}
+                    </label>
+                  {%- endfor -%}
+                </div>
+              {%- else -%}
+                <ul class="collection-filters__list">
+                  {%- assign row_idx = 0 -%}
+                  {%- for value in filter.values -%}
+                    {%- if hide_zero and value.count == 0 and value.active == false -%}
+                      {%- continue -%}
+                    {%- endif -%}
+                    {%- assign row_idx = row_idx | plus: 1 -%}
+                    <li {% if row_idx > 8 %}x-show="expanded" x-cloak{% endif %}>
+                      <label class="collection-filters__option{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                        <input
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value }}"
+                          {% if value.active %}checked{% endif %}
+                          {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                          @change="applyFilters($el.closest('form'))"
+                        >
+                        <span>{{ value.label | escape }}</span>
+                        {%- if show_counts -%}
+                          <span class="collection-filters__count">({{ value.count }})</span>
+                        {%- endif -%}
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                {%- if row_idx > 8 -%}
+                  <button
+                    type="button"
+                    class="collection-filters__more-btn"
+                    @click="expanded = !expanded"
+                    x-text="expanded ? 'Show less' : 'Show {{ row_idx | minus: 8 }} more'"
+                  ></button>
+                {%- endif -%}
+              {%- endif -%}
 
             {%- when 'price_range' -%}
               {%- liquid
@@ -59,14 +238,7 @@
               -%}
               <div
                 class="price-slider"
-                x-data="{
-                  minVal: {{ cur_min }},
-                  maxVal: {{ cur_max }},
-                  ceiling: {{ max_ceiling }},
-                  clampMin() { if (Number(this.minVal) > Number(this.maxVal)) this.minVal = this.maxVal; },
-                  clampMax() { if (Number(this.maxVal) < Number(this.minVal)) this.maxVal = this.minVal; },
-                  submit() { $nextTick(() => applyFilters($el.closest('form'))); }
-                }"
+                x-data="priceSlider({{ cur_min }}, {{ cur_max }}, {{ max_ceiling }})"
               >
                 <div class="ui-slider">
                   <div class="ui-slider__track">
@@ -79,32 +251,32 @@
                     type="range"
                     min="0"
                     :max="ceiling"
-                    x-model="minVal"
+                    x-model.number="minVal"
                     @input="clampMin()"
                     @change="submit()"
-                    class="ui-slider__input"
+                    class="ui-slider__input ui-slider__input--min"
                     aria-label="Minimum price slider"
                   >
                   <input
                     type="range"
                     min="0"
                     :max="ceiling"
-                    x-model="maxVal"
+                    x-model.number="maxVal"
                     @input="clampMax()"
                     @change="submit()"
-                    class="ui-slider__input"
+                    class="ui-slider__input ui-slider__input--max"
                     aria-label="Maximum price slider"
                   >
                 </div>
 
-                <div class="flex gap-2 items-center mt-3">
+                <div class="price-slider__inputs">
                   <div class="field">
-                    <label class="field__label sr-only" for="filter-price-min">Min price</label>
+                    <label class="field__label sr-only" for="filter-price-min-{{ prefix }}">Min price</label>
                     <input
                       type="number"
-                      id="filter-price-min"
+                      id="filter-price-min-{{ prefix }}"
                       name="{{ filter.min_value.param_name }}"
-                      x-model="minVal"
+                      x-model.number="minVal"
                       min="0"
                       :max="ceiling"
                       placeholder="0"
@@ -112,14 +284,14 @@
                       @change="clampMin(); submit()"
                     >
                   </div>
-                  <span>&ndash;</span>
+                  <span class="price-slider__sep">&ndash;</span>
                   <div class="field">
-                    <label class="field__label sr-only" for="filter-price-max">Max price</label>
+                    <label class="field__label sr-only" for="filter-price-max-{{ prefix }}">Max price</label>
                     <input
                       type="number"
-                      id="filter-price-max"
+                      id="filter-price-max-{{ prefix }}"
                       name="{{ filter.max_value.param_name }}"
-                      x-model="maxVal"
+                      x-model.number="maxVal"
                       min="0"
                       :max="ceiling"
                       placeholder="{{ max_ceiling }}"

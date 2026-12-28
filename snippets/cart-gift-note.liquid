@@ -1,77 +1,117 @@
 {%- comment -%}
   Snippet: cart-gift-note
-  Gift wrap toggle + autosize order note / gift message saved to /cart/update.js.
+  Conditional gift wrap toggle + autosize order note / gift message saved to /cart/update.js.
+  Gift wrap honors settings.gift_wrap_condition ('physical_only' | 'tagged' | 'gift_cards_only' | 'always').
 {%- endcomment -%}
 
-{%- if settings.enable_gift_wrap or settings.enable_cart_note -%}
+{%- liquid
+  assign has_physical = false
+  assign has_gift_card = false
+  assign has_gift_tag = false
+  assign target_gift_tag = settings.gift_wrap_tag | default: 'giftable' | strip | downcase
+
+  for item in cart.items
+    if item.gift_card
+      assign has_gift_card = true
+    endif
+    if item.requires_shipping
+      assign has_physical = true
+    endif
+    if target_gift_tag != blank
+      for tag in item.product.tags
+        assign normalized_tag = tag | strip | downcase
+        if normalized_tag == target_gift_tag
+          assign has_gift_tag = true
+        endif
+      endfor
+    endif
+  endfor
+
+  assign show_gift_wrap = false
+  if settings.enable_gift_wrap
+    case settings.gift_wrap_condition
+      when 'always'
+        assign show_gift_wrap = true
+      when 'gift_cards_only'
+        if has_gift_card
+          assign show_gift_wrap = true
+        endif
+      when 'tagged'
+        if has_gift_tag
+          assign show_gift_wrap = true
+        endif
+      else
+        if has_physical
+          assign show_gift_wrap = true
+        endif
+    endcase
+  endif
+
+  assign show_note = settings.enable_cart_note
+  assign prefix = id | default: section.id
+  assign is_collapsible = collapsible | default: false
+  assign is_active = false
+  if cart.attributes['Gift Wrap'] == 'Yes' and show_gift_wrap
+    assign is_active = true
+  elsif cart.note != blank and show_note
+    assign is_active = true
+  endif
+-%}
+
+{%- if show_gift_wrap or show_note -%}
   {%- assign gift_product = all_products[settings.gift_wrap_product] -%}
-  <div
-    class="cart-gift-note"
-    x-data="{
-      giftWrap: {{ cart.attributes['Gift Wrap'] | default: 'No' | json }} === 'Yes',
-      note: {{ cart.note | default: '' | json }},
-      saving: false,
-      async toggleGift() {
-        this.saving = true;
-        try {
-          {% if gift_product != blank and gift_product.first_available_variant %}
-            const variantId = {{ gift_product.first_available_variant.id }};
-            if (this.giftWrap) {
-              await fetch('/cart/add.js', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: variantId, quantity: 1 })
-              });
-            }
-          {% endif %}
-          await fetch('/cart/update.js', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              attributes: { 'Gift Wrap': this.giftWrap ? 'Yes' : 'No' }
-            })
-          });
-          window.dispatchEvent(new CustomEvent('cart-refresh'));
-          window.__theme?.emit('cart:updated');
-        } finally {
-          this.saving = false;
-        }
-      },
-      async saveNote() {
-        await fetch('/cart/update.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ note: this.note })
-        }).catch(() => {});
-      }
-    }"
-  >
-    {%- if settings.enable_gift_wrap -%}
-      <label class="cart-gift-note__toggle">
-        <input type="checkbox" x-model="giftWrap" @change="toggleGift()" :disabled="saving">
-        <span>
-          {{ 'sections.cart.gift_wrap_label' | t }}
-          {%- if gift_product != blank -%}
-            ({{ gift_product.price | money }})
+  {%- capture gift_note_body -%}
+    <div
+      class="cart-gift-note{% if is_collapsible %} cart-gift-note--compact{% endif %}"
+      x-data="cartGiftNote({{ cart.attributes['Gift Wrap'] | default: 'No' | json | escape }} === 'Yes', {{ cart.note | default: '' | json | escape }}, {{ gift_product.first_available_variant.id | default: '' | json | escape }})"
+    >
+      {%- if show_gift_wrap -%}
+        <label class="cart-gift-note__toggle">
+          <input type="checkbox" x-model="giftWrap" @change="toggleGift()" :disabled="saving">
+          <span>
+            {{ 'sections.cart.gift_wrap_label' | t }}
+            {%- if gift_product != blank -%}
+              ({{ gift_product.price | money }})
+            {%- endif -%}
+          </span>
+        </label>
+      {%- endif -%}
+
+      {%- if show_note -%}
+        <div class="field">
+          <label class="field__label" for="cart-note-{{ prefix }}">{{ 'sections.cart.order_note' | t }}</label>
+          <textarea
+            id="cart-note-{{ prefix }}"
+            name="note"
+            rows="2"
+            class="field__input cart-gift-note__textarea"
+            placeholder="{{ 'sections.cart.order_note_placeholder' | t }}"
+            x-model="note"
+            x-autosize
+            @input.debounce.500ms="saveNote()"
+          >{{ cart.note }}</textarea>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endcapture -%}
+
+  {%- if is_collapsible -%}
+    <details class="cart-drawer__accordion" {% if is_active %}open{% endif %}>
+      <summary class="cart-drawer__accordion-toggle">
+        <span class="cart-drawer__accordion-label">
+          {%- render 'icon-system', icon: 'gift', size: 15 -%}
+          <span>{{ 'sections.cart.gift_options_title' | t }}</span>
+          {%- if is_active -%}
+            <span class="cart-drawer__accordion-badge">Added</span>
           {%- endif -%}
         </span>
-      </label>
-    {%- endif -%}
-
-    {%- if settings.enable_cart_note -%}
-      <div class="field">
-        <label class="field__label" for="cart-note-{{ id | default: section.id }}">{{ 'sections.cart.order_note' | t }}</label>
-        <textarea
-          id="cart-note-{{ id | default: section.id }}"
-          name="note"
-          rows="2"
-          class="field__input cart-gift-note__textarea"
-          placeholder="{{ 'sections.cart.order_note_placeholder' | t }}"
-          x-model="note"
-          x-autosize
-          @input.debounce.500ms="saveNote()"
-        >{{ cart.note }}</textarea>
+        {%- render 'icon-system', icon: 'chevron-down', size: 14 -%}
+      </summary>
+      <div class="cart-drawer__accordion-body">
+        {{ gift_note_body }}
       </div>
-    {%- endif -%}
-  </div>
+    </details>
+  {%- else -%}
+    {{ gift_note_body }}
+  {%- endif -%}
 {%- endif -%}

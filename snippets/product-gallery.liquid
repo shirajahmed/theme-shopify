@@ -1,88 +1,215 @@
 {%- comment -%}
   Snippet: product-gallery
-  Interactive product media gallery supporting Images, Video, 3D/AR Models,
-  Click-to-Zoom Lightbox, and 3 layouts (thumbnails-bottom, thumbnails-left, stacked-grid).
+  Interactive product media slider supporting multiple images, Video, 3D/AR Models,
+  Prev/Next slider controls, counter badge, scrollable thumbnail strip, keyboard & swipe navigation,
+  and multi-image Click-to-Zoom Lightbox across 3 layouts (thumbnails-bottom, thumbnails-left, stacked-grid).
 {%- endcomment -%}
 
-{%- assign layout = gallery_layout | default: 'thumbnails-bottom' -%}
+{%- liquid
+  assign layout = gallery_layout | default: 'thumbnails-bottom'
+  assign media_count = product.media.size
+-%}
 
 <div
   class="product-gallery product-gallery--{{ layout }}"
   x-data="productGallery"
-  @touchstart="onTouchStart($event)"
+  tabindex="0"
+  @touchstart.passive="onTouchStart($event)"
   @touchend="onTouchEnd($event)"
+  @keydown.arrow-left.prevent="prev()"
+  @keydown.arrow-right.prevent="next()"
   @keydown.escape.window="closeZoom()"
+  aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
 >
-  <div class="product-gallery__main">
-    {%- if product.media.size > 0 -%}
-      {%- for media in product.media -%}
-        <div
-          class="product-gallery__slide"
-          {% if layout != 'stacked-grid' %}
-            x-show="activeIndex === {{ forloop.index0 }}"
-            {% unless forloop.first %}x-cloak{% endunless %}
-          {% endif %}
-        >
-          {%- case media.media_type -%}
-            {%- when 'image' -%}
-              {%- assign img_alt = media.alt | default: product.title -%}
-              {%- assign img_loading = 'lazy' -%}
-              {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
-              {%- assign zoom_url = media | image_url: width: 1800 -%}
-              <button
-                type="button"
-                class="product-gallery__zoom-trigger"
-                @click="openZoom({{ zoom_url | json }})"
-                aria-label="Zoom image {{ forloop.index }}"
-              >
-                {%- render 'responsive-image',
-                  image: media,
-                  alt: img_alt,
-                  loading: img_loading,
-                  widths: '600, 900, 1200',
-                  sizes: '(min-width: 768px) 50vw, 100vw',
-                  class: 'product-gallery__image'
-                -%}
-              </button>
+  <div class="product-gallery__stage-wrap">
+    <div class="product-gallery__main">
+      {%- if media_count > 0 -%}
+        {%- if layout != 'stacked-grid' and media_count > 1 -%}
+          <div class="product-gallery__track" :style="'transform: translateX(-' + (activeIndex * 100) + '%)'">
+            {%- for media in product.media -%}
+              <div class="product-gallery__slide" data-media-id="{{ media.id }}">
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    {%- assign img_alt = media.alt | default: product.title -%}
+                    {%- assign img_loading = 'lazy' -%}
+                    {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
+                    {%- assign zoom_url = media | image_url: width: 1800 -%}
+                    <button
+                      type="button"
+                      class="product-gallery__zoom-trigger"
+                      data-zoom-src="{{ zoom_url }}"
+                      @click="openZoomAt({{ forloop.index0 }})"
+                      aria-label="Zoom image {{ forloop.index }} of {{ media_count }}"
+                    >
+                      {%- render 'responsive-image',
+                        image: media,
+                        alt: img_alt,
+                        loading: img_loading,
+                        widths: '600, 900, 1200, 1500',
+                        sizes: '(min-width: 768px) 50vw, 100vw',
+                        class: 'product-gallery__image'
+                      -%}
+                    </button>
 
-            {%- when 'video' -%}
-              {{ media | video_tag: controls: true, autoplay: false, loop: true, muted: true, class: 'product-gallery__image' }}
+                  {%- when 'video' -%}
+                    {{ media | video_tag: controls: true, autoplay: false, loop: true, muted: true, class: 'product-gallery__image' }}
 
-            {%- when 'model' -%}
-              <div class="product-gallery__model">
-                {{ media | model_viewer_tag: image_size: '1024x', reveal: 'interaction', toggleable: true }}
+                  {%- when 'model' -%}
+                    <div class="product-gallery__model">
+                      {{ media | model_viewer_tag: image_size: '1024x', reveal: 'interaction', toggleable: true }}
+                    </div>
+                {%- endcase -%}
               </div>
-          {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          {%- for media in product.media -%}
+            <div class="product-gallery__slide" data-media-id="{{ media.id }}">
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {%- assign img_alt = media.alt | default: product.title -%}
+                  {%- assign img_loading = 'lazy' -%}
+                  {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
+                  {%- assign zoom_url = media | image_url: width: 1800 -%}
+                  <button
+                    type="button"
+                    class="product-gallery__zoom-trigger"
+                    data-zoom-src="{{ zoom_url }}"
+                    @click="openZoomAt({{ forloop.index0 }})"
+                    aria-label="Zoom image {{ forloop.index }}"
+                  >
+                    {%- render 'responsive-image',
+                      image: media,
+                      alt: img_alt,
+                      loading: img_loading,
+                      widths: '600, 900, 1200, 1500',
+                      sizes: '(min-width: 768px) 50vw, 100vw',
+                      class: 'product-gallery__image'
+                    -%}
+                  </button>
+
+                {%- when 'video' -%}
+                  {{ media | video_tag: controls: true, autoplay: false, loop: true, muted: true, class: 'product-gallery__image' }}
+
+                {%- when 'model' -%}
+                  <div class="product-gallery__model">
+                    {{ media | model_viewer_tag: image_size: '1024x', reveal: 'interaction', toggleable: true }}
+                  </div>
+              {%- endcase -%}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'product-gallery__placeholder' }}
+      {%- endif -%}
+
+      {%- if media_count > 1 and layout != 'stacked-grid' -%}
+        <button
+          type="button"
+          class="product-gallery__nav product-gallery__nav--prev"
+          @click="prev()"
+          aria-label="{{ 'general.pagination.previous' | t }}"
+        >
+          {%- render 'icon-system', icon: 'chevron-left', size: 18 -%}
+        </button>
+        <button
+          type="button"
+          class="product-gallery__nav product-gallery__nav--next"
+          @click="next()"
+          aria-label="{{ 'general.pagination.next' | t }}"
+        >
+          {%- render 'icon-system', icon: 'chevron-right', size: 18 -%}
+        </button>
+        <div class="product-gallery__counter" aria-live="polite">
+          <span x-text="activeIndex + 1">1</span> / {{ media_count }}
         </div>
-      {%- endfor -%}
-    {%- else -%}
-      {{ 'product-1' | placeholder_svg_tag: 'product-gallery__placeholder' }}
+      {%- endif -%}
+
+      <span class="product-gallery__zoom-hint" aria-hidden="true">
+        {%- render 'icon-system', icon: 'search', size: 14 -%}
+      </span>
+    </div>
+
+    {%- if media_count > 1 and layout != 'stacked-grid' -%}
+      <div class="product-gallery__dots" aria-hidden="true">
+        {%- for media in product.media -%}
+          <button
+            type="button"
+            class="product-gallery__dot"
+            :class="{ 'is-active': activeIndex === {{ forloop.index0 }} }"
+            @click="setActive({{ forloop.index0 }})"
+            tabindex="-1"
+          ></button>
+        {%- endfor -%}
+      </div>
     {%- endif -%}
   </div>
 
-  {%- if product.media.size > 1 and layout != 'stacked-grid' -%}
-    <div class="product-gallery__thumbnails" role="list" aria-label="{{ 'products.product.media.gallery_viewer' | t }}">
+  {%- if media_count > 1 and layout != 'stacked-grid' -%}
+    <div
+      class="product-gallery__thumbnails"
+      x-ref="thumbStrip"
+      role="list"
+      aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
+    >
       {%- for media in product.media -%}
         <button
           type="button"
           class="product-gallery__thumb"
+          :class="{ 'is-active': activeIndex === {{ forloop.index0 }} }"
           @click="setActive({{ forloop.index0 }})"
           :aria-pressed="(activeIndex === {{ forloop.index0 }}).toString()"
           aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index }}"
         >
-          {%- render 'responsive-image', image: media.preview_image, alt: media.alt, loading: 'lazy', widths: '100, 200', sizes: '80px' -%}
+          {%- render 'responsive-image', image: media.preview_image, alt: media.alt, loading: 'lazy', widths: '120, 200', sizes: '80px' -%}
         </button>
       {%- endfor -%}
     </div>
   {%- endif -%}
 
-  {%- comment -%} Lightbox Zoom Modal {%- endcomment -%}
-  <div class="quick-view-modal product-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed product image" x-show="zoomOpen" x-cloak>
-    <div class="quick-view-modal__overlay" @click="closeZoom()" aria-hidden="true"></div>
-    <div class="product-lightbox__panel">
+  {%- comment -%} Multi-Image Lightbox Zoom Modal {%- endcomment -%}
+  <div
+    class="quick-view-modal product-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Zoomed product image"
+    x-show="zoomOpen"
+    x-transition.opacity.duration.300ms
+    x-cloak
+  >
+    <div
+      class="quick-view-modal__overlay"
+      x-show="zoomOpen"
+      x-transition:enter="motion-fade-enter"
+      x-transition:enter-start="motion-fade-enter-start"
+      x-transition:enter-end="motion-fade-enter-end"
+      x-transition:leave="motion-fade-leave"
+      x-transition:leave-start="motion-fade-leave-start"
+      x-transition:leave-end="motion-fade-leave-end"
+      @click="closeZoom()"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="product-lightbox__panel"
+      x-show="zoomOpen"
+      x-transition:enter="motion-modal-enter"
+      x-transition:enter-start="motion-modal-enter-start"
+      x-transition:enter-end="motion-modal-enter-end"
+      x-transition:leave="motion-modal-leave"
+      x-transition:leave-start="motion-modal-leave-start"
+      x-transition:leave-end="motion-modal-leave-end"
+    >
       <button type="button" class="quick-view-modal__close btn-ghost" @click="closeZoom()" aria-label="{{ 'accessibility.close' | t }}">
         {%- render 'icon-system', icon: 'close' -%}
       </button>
+      {%- if media_count > 1 -%}
+        <button type="button" class="product-gallery__nav product-gallery__nav--prev" @click="prevZoom()" aria-label="{{ 'general.pagination.previous' | t }}">
+          {%- render 'icon-system', icon: 'chevron-left', size: 20 -%}
+        </button>
+        <button type="button" class="product-gallery__nav product-gallery__nav--next" @click="nextZoom()" aria-label="{{ 'general.pagination.next' | t }}">
+          {%- render 'icon-system', icon: 'chevron-right', size: 20 -%}
+        </button>
+      {%- endif -%}
       <img :src="zoomSrc" alt="{{ product.title | escape }}" width="1600" height="1600" class="product-lightbox__img">
     </div>
   </div>

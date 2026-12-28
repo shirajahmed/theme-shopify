@@ -34,6 +34,8 @@
             "icon": "truck"
           }
         },
+        "delivery_eta": { "type": "delivery_eta" },
+        "trust_strip": { "type": "trust_strip" },
         "wishlist": { "type": "wishlist" },
         "share": { "type": "share" }
       },
@@ -47,6 +49,8 @@
         "selling_plans",
         "quantity_selector",
         "buy_buttons",
+        "delivery_eta",
+        "trust_strip",
         "pickup_availability",
         "wishlist",
         "description",

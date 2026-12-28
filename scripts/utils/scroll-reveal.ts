@@ -1,30 +1,53 @@
 /**
- * scroll-reveal.ts — Lightweight GPU-only IntersectionObserver reveal + grid stagger
+ * scroll-reveal.ts — GPU-only IntersectionObserver reveal + grid stagger
  */
+
+const REVEAL_SELECTOR = [
+  '[data-animate]',
+  '.section-header',
+  '.grid-products > .card',
+  '.featured-collections .card',
+  '.multicolumn__card',
+  '.testimonial',
+  '.trust-badge',
+  '.image-with-text__media',
+  '.image-with-text__content',
+  '.shop-the-look__media',
+  '.shop-the-look__sidebar',
+  '.before-after__viewport',
+  '.guided-quiz__card',
+  '.custom-blocks__layout > *',
+  '.faq__item',
+  '.footer__block',
+].join(', ');
 
 export function initScrollReveal(root: ParentNode = document): void {
   if (document.documentElement.dataset.animations === 'false') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
 
-  const targets = Array.from(
-    root.querySelectorAll<HTMLElement>(
-      '[data-animate], .section-header, .grid-products > .card, .multicolumn__card, .testimonial'
-    )
-  ).filter(el => !el.classList.contains('is-revealed'));
+  const targets = Array.from(root.querySelectorAll<HTMLElement>(REVEAL_SELECTOR)).filter(
+    el => !el.classList.contains('is-revealed')
+  );
 
   if (!targets.length) return;
 
+  const viewportH = window.innerHeight || 800;
+  const pending: HTMLElement[] = [];
+
   targets.forEach((el, idx) => {
     el.classList.add('reveal-on-scroll');
-    if (
-      el.classList.contains('card') ||
-      el.classList.contains('multicolumn__card') ||
-      el.classList.contains('testimonial')
-    ) {
-      el.style.setProperty('--stagger-index', String(idx % 4));
+    el.style.setProperty('--stagger-index', String(idx % 4));
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < viewportH * 0.96) {
+      requestAnimationFrame(() => el.classList.add('is-revealed'));
+    } else {
+      pending.push(el);
     }
   });
+
+  if (!pending.length) return;
 
   const observer = new IntersectionObserver(
     entries => {
@@ -34,8 +57,8 @@ export function initScrollReveal(root: ParentNode = document): void {
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
   );
 
-  targets.forEach(el => observer.observe(el));
+  pending.forEach(el => observer.observe(el));
 }

@@ -10,26 +10,36 @@
   role="dialog"
   aria-modal="true"
   aria-label="{{ 'accessibility.main_menu' | t }}"
-  x-data="{
-    open: false,
-    openMenu() {
-      this.open = true;
-      document.body.style.overflow = 'hidden';
-      this.$nextTick(() => this.$refs.closeBtn?.focus());
-    },
-    closeMenu() {
-      this.open = false;
-      document.body.style.overflow = '';
-    }
-  }"
+  x-data="mobileMenu"
   x-show="open"
+  x-transition.opacity.duration.360ms
   x-cloak
   @mobile-menu-open.window="openMenu()"
   @keydown.escape.window="closeMenu()"
 >
-  <div class="mobile-menu__overlay" @click="closeMenu()" aria-hidden="true"></div>
+  <div
+    class="mobile-menu__overlay"
+    x-show="open"
+    x-transition:enter="motion-fade-enter"
+    x-transition:enter-start="motion-fade-enter-start"
+    x-transition:enter-end="motion-fade-enter-end"
+    x-transition:leave="motion-fade-leave"
+    x-transition:leave-start="motion-fade-leave-start"
+    x-transition:leave-end="motion-fade-leave-end"
+    @click="closeMenu()"
+    aria-hidden="true"
+  ></div>
 
-  <div class="mobile-menu__panel">
+  <div
+    class="mobile-menu__panel"
+    x-show="open"
+    x-transition:enter="motion-drawer-left-enter"
+    x-transition:enter-start="motion-drawer-left-enter-start"
+    x-transition:enter-end="motion-drawer-left-enter-end"
+    x-transition:leave="motion-drawer-left-leave"
+    x-transition:leave-start="motion-drawer-left-leave-start"
+    x-transition:leave-end="motion-drawer-left-leave-end"
+  >
     <div class="mobile-menu__header">
       <span class="mobile-menu__title">{{ 'accessibility.main_menu' | t }}</span>
       <button

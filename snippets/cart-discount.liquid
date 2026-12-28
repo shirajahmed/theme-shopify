@@ -1,0 +1,120 @@
+{%- comment -%}
+  Snippet: cart-discount
+  Horizon-style discount code input + removable applied discount chips using /cart/update.js.
+  Uses a <div> wrapper (no nested <form>) so it works cleanly inside main-cart's <form>.
+{%- endcomment -%}
+
+{%- if settings.enable_cart_discount -%}
+  {%- liquid
+    assign active_codes_csv = ''
+    for app in cart.cart_level_discount_applications
+      if app.type == 'discount_code'
+        assign marker = app.title | append: '||'
+        unless active_codes_csv contains marker
+          assign active_codes_csv = active_codes_csv | append: marker
+        endunless
+      endif
+    endfor
+    for item in cart.items
+      for alloc in item.line_level_discount_allocations
+        if alloc.discount_application.type == 'discount_code'
+          assign marker = alloc.discount_application.title | append: '||'
+          unless active_codes_csv contains marker
+            assign active_codes_csv = active_codes_csv | append: marker
+          endunless
+        endif
+      endfor
+    endfor
+    assign raw_codes = active_codes_csv | split: '||'
+    assign has_active_code = false
+    if raw_codes.size > 0
+      for c in raw_codes
+        if c != blank
+          assign has_active_code = true
+        endif
+      endfor
+    endif
+    assign prefix = id | default: section.id
+    assign is_collapsible = collapsible | default: false
+  -%}
+
+  {%- capture discount_body -%}
+    <div
+      class="cart-discount"
+      x-data="cartDiscount({{ raw_codes | json | escape }}, {{ 'sections.cart.discount_invalid' | t | json | escape }}, {{ 'sections.cart.discount_applied' | t | json | escape }})"
+    >
+      <div class="cart-discount__form">
+        <label for="cart-discount-{{ prefix }}" class="sr-only">{{ 'sections.cart.discount_title' | t }}</label>
+        <input
+          id="cart-discount-{{ prefix }}"
+          type="text"
+          class="field__input cart-discount__input"
+          placeholder="{{ 'sections.cart.discount_placeholder' | t }}"
+          autocomplete="off"
+          x-model="code"
+          @keydown.enter.prevent="applyCode()"
+          :disabled="applying"
+        >
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm cart-discount__btn"
+          :class="{ 'is-loading': applying }"
+          :aria-busy="applying.toString()"
+          :disabled="applying || !code.trim()"
+          @click="applyCode()"
+        >
+          {{ 'sections.cart.discount_apply' | t }}
+        </button>
+      </div>
+
+      <p class="field__error cart-discount__error" x-show="error" x-text="error" x-cloak role="alert"></p>
+
+      {%- if has_active_code -%}
+        <ul class="cart-drawer__discounts cart-discount__chips" aria-label="{{ 'sections.cart.discounts_label' | t }}">
+          {%- for disc_code in raw_codes -%}
+            {%- if disc_code != blank -%}
+              <li>
+                <span class="ui-chip cart-discount__chip">
+                  {%- render 'icon-system', icon: 'tag', size: 12 -%}
+                  <span>{{ disc_code | escape }}</span>
+                  <button
+                    type="button"
+                    class="cart-discount__remove"
+                    :disabled="applying"
+                    @click="removeCode({{ disc_code | json | escape }})"
+                    aria-label="{{ 'sections.cart.discount_remove' | t: code: disc_code | escape }}"
+                  >
+                    {%- render 'icon-system', icon: 'close', size: 12 -%}
+                  </button>
+                </span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  {%- endcapture -%}
+
+  {%- if is_collapsible -%}
+    <details class="cart-drawer__accordion" {% if has_active_code %}open{% endif %}>
+      <summary class="cart-drawer__accordion-toggle">
+        <span class="cart-drawer__accordion-label">
+          {%- render 'icon-system', icon: 'tag', size: 15 -%}
+          <span>{{ 'sections.cart.discount_title' | t }}</span>
+          {%- if has_active_code -%}
+            <span class="cart-drawer__accordion-badge">{{ 'sections.cart.discount_applied' | t }}</span>
+          {%- endif -%}
+        </span>
+        {%- render 'icon-system', icon: 'chevron-down', size: 14 -%}
+      </summary>
+      <div class="cart-drawer__accordion-body">
+        {{ discount_body }}
+      </div>
+    </details>
+  {%- else -%}
+    <div class="cart-discount__block">
+      <p class="field__label">{{ 'sections.cart.discount_title' | t }}</p>
+      {{ discount_body }}
+    </div>
+  {%- endif -%}
+{%- endif -%}

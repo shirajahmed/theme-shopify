@@ -4,68 +4,22 @@
 <section
   class="quick-order section-spacing section-scheme--{{ section.settings.color_scheme }}"
   aria-labelledby="quick-order-{{ section.id }}"
-  x-data="{
-    search: '',
-    sortBy: 'title',
-    submitting: false,
-    rows: [
-      {%- for product in source_col.products limit: 24 -%}
-        {%- for variant in product.variants limit: 10 -%}
-          {
-            id: {{ variant.id }},
-            product: {{ product.title | json }},
-            variant: {{ variant.title | json }},
-            sku: {{ variant.sku | default: '—' | json }},
-            price: {{ variant.price }},
-            available: {{ variant.available | json }},
-            url: {{ variant.url | json }},
-            qty: 0
-          },
-        {%- endfor -%}
+  x-data="quickOrderGrid([
+    {%- for product in source_col.products limit: 24 -%}
+      {%- for variant in product.variants limit: 10 -%}
+        {
+          id: {{ variant.id }},
+          product: {{ product.title | json | escape }},
+          variant: {{ variant.title | json | escape }},
+          sku: {{ variant.sku | default: '—' | json | escape }},
+          price: {{ variant.price }},
+          available: {{ variant.available | json | escape }},
+          url: {{ variant.url | json | escape }},
+          qty: 0
+        },
       {%- endfor -%}
-    ],
-    get filteredRows() {
-      const q = this.search.toLowerCase().trim();
-      let list = this.rows.filter(r =>
-        !q || r.product.toLowerCase().includes(q) || r.variant.toLowerCase().includes(q) || r.sku.toLowerCase().includes(q)
-      );
-      if (this.sortBy === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
-      else if (this.sortBy === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
-      else list = [...list].sort((a, b) => a.product.localeCompare(b.product));
-      return list;
-    },
-    get totalItems() {
-      return this.rows.reduce((sum, r) => sum + Number(r.qty || 0), 0);
-    },
-    get totalCents() {
-      return this.rows.reduce((sum, r) => sum + (Number(r.qty || 0) * r.price), 0);
-    },
-    formatMoney(cents) {
-      return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: window.Shopify?.currency?.active || 'USD'
-      }).format(cents / 100);
-    },
-    async submitBulk() {
-      const items = this.rows.filter(r => Number(r.qty) > 0 && r.available).map(r => ({ id: r.id, quantity: Number(r.qty) }));
-      if (!items.length || this.submitting) return;
-      this.submitting = true;
-      try {
-        const res = await fetch('/cart/add.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items })
-        });
-        if (res.ok) {
-          window.__theme?.emit('cart:added', await res.json());
-          this.rows.forEach(r => { r.qty = 0; });
-          window.dispatchEvent(new CustomEvent('cart-open'));
-        }
-      } finally {
-        this.submitting = false;
-      }
-    }
-  }"
+    {%- endfor -%}
+  ])"
 >
   <div class="page-width">
     <div class="section-header">
@@ -114,7 +68,7 @@
               <td x-text="formatMoney(row.price)"></td>
               <td>
                 <div class="quantity-selector">
-                  <button type="button" class="quantity-selector__btn" @click="if (row.qty > 0) row.qty--" aria-label="Decrease">-</button>
+                  <button type="button" class="quantity-selector__btn" @click="decrement(row)" aria-label="Decrease">-</button>
                   <input type="number" min="0" class="quantity-selector__input" x-model.number="row.qty" :disabled="!row.available" aria-label="Quantity">
                   <button type="button" class="quantity-selector__btn" @click="if (row.available) row.qty++" aria-label="Increase">+</button>
                 </div>
@@ -138,10 +92,12 @@
       <button
         type="button"
         class="btn btn-primary"
+        :class="{ 'is-loading': submitting }"
+        :aria-busy="submitting.toString()"
         :disabled="totalItems === 0 || submitting"
         @click="submitBulk()"
       >
-        Add Selected to Cart
+        <span x-text="submitting ? 'Adding...' : 'Add Selected to Cart'">Add Selected to Cart</span>
       </button>
     </div>
   </div>

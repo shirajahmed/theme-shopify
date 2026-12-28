@@ -1,56 +1,41 @@
 {%- comment -%} Section: main-wishlist — Dedicated Wishlist page {%- endcomment -%}
+{%- assign wishlist_url = settings.wishlist_page.url | default: '/pages/wishlist' -%}
 <div
   class="page-width section-spacing wishlist-page"
-  x-data="{
-    items: [],
-    loading: true,
-    async init() {
-      await this.load();
-    },
-    async load() {
-      this.loading = true;
-      const handles = Alpine.store('wishlist').handles;
-      if (!handles.length) {
-        this.items = [];
-        this.loading = false;
-        return;
-      }
-      try {
-        const res = await Promise.all(
-          handles.map(h => fetch('/products/' + h + '.js').then(r => r.ok ? r.json() : null).catch(() => null))
-        );
-        this.items = res.filter(Boolean);
-      } finally {
-        this.loading = false;
-      }
-    },
-    async moveToCart(item) {
-      const variant = item.variants?.find(v => v.available) || item.variants?.[0];
-      if (!variant) return;
-      const res = await fetch('/cart/add.json', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: variant.id, quantity: 1 })
-      });
-      if (res.ok) {
-        window.__theme?.emit('cart:added', await res.json());
-        window.dispatchEvent(new CustomEvent('cart-open'));
-      }
-    },
-    formatMoney(cents) {
-      return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: window.Shopify?.currency?.active || 'USD'
-      }).format(cents / 100);
-    }
-  }"
+  x-data="mainWishlist({{ cart.currency.iso_code | json | escape }})"
   @wishlist:updated.window="load()"
 >
   <div class="cart-page__header">
     <h1>{{ 'sections.wishlist.title' | t }} (<span x-text="$store.wishlist.count"></span>)</h1>
-    <button type="button" class="btn btn-secondary btn-sm" x-show="items.length > 0" @click="$store.wishlist.clear(); items = []" x-cloak>
-      {{ 'sections.wishlist.clear_all' | t }}
-    </button>
+    <div class="wishlist-page__actions" x-show="items.length !== 0" x-cloak>
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        :class="{ 'is-loading': movingAll }"
+        :aria-busy="movingAll.toString()"
+        :disabled="movingAll"
+        @click="addAllToCart()"
+      >
+        {{ 'sections.wishlist.move_all_to_cart' | t }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        @click="shareWishlist({{ wishlist_url | json | escape }})"
+      >
+        {%- render 'icon-system', icon: 'share', size: 15 -%}
+        <span>{{ 'sections.wishlist.share' | t }}</span>
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" @click="clearAll()">
+        {{ 'sections.wishlist.clear_all' | t }}
+      </button>
+    </div>
+  </div>
+
+  <div class="grid-products" x-show="loading" aria-busy="true">
+    {%- for i in (1..4) -%}
+      {%- render 'skeleton-loader', type: 'product-card' -%}
+    {%- endfor -%}
   </div>
 
   <div class="cart-page__empty" x-show="!loading && items.length === 0" x-cloak>
@@ -58,34 +43,65 @@
     <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">{{ 'general.continue_shopping' | t }}</a>
   </div>
 
-  <div class="grid-products" x-show="!loading && items.length > 0" x-cloak>
+  <div class="grid-products" x-show="!loading && items.length !== 0" x-cloak>
     <template x-for="item in items" :key="item.id">
       <article class="card card--product card--{{ settings.card_style | default: 'bordered' }}">
         <div class="card__media-wrap">
           <a :href="item.url" class="card__media-link">
             <div class="card__media" style="aspect-ratio: {{ settings.card_image_ratio | default: '4/5' }}">
-              <img :src="item.featured_image" :alt="item.title" width="600" height="750" loading="lazy" class="card__image">
+              <img
+                x-show="item.featured_image"
+                :src="item.featured_image"
+                :alt="item.title"
+                width="600"
+                height="750"
+                loading="lazy"
+                class="card__image"
+              >
             </div>
           </a>
           <button
             type="button"
             class="card__wishlist-btn is-active"
             aria-label="Remove from wishlist"
-            @click="$store.wishlist.remove(item.handle); items = items.filter(i => i.handle !== item.handle)"
+            @click="removeItem(item.handle)"
           >
             {%- render 'icon-system', icon: 'heart', size: 16 -%}
           </button>
         </div>
         <div class="card__content">
           <h3 class="card__title"><a :href="item.url" x-text="item.title"></a></h3>
-          <div class="price"><span class="price__regular" x-text="formatMoney(item.price)"></span></div>
+          <div class="price">
+            <span class="price__current" x-text="formatMoney(item.price)"></span>
+            <s
+              class="price__compare"
+              x-show="hasDiscount(item)"
+              x-text="formatMoney(item.compare_at_price)"
+            ></s>
+          </div>
+          <select
+            class="field__input wishlist-drawer__variant"
+            aria-label="Select variant"
+            x-show="hasMultipleVariants(item)"
+            x-model.number="selectedVariants[item.id]"
+          >
+            <template x-for="v in item.variants" :key="v.id">
+              <option
+                :value="v.id"
+                :disabled="!v.available"
+                x-text="(v.title || 'Default') + (!v.available ? ' (Sold out)' : '')"
+              ></option>
+            </template>
+          </select>
           <div class="card__actions">
             <button
               type="button"
               class="btn btn-primary btn-sm btn-full"
-              :disabled="!item.available"
+              :class="{ 'is-loading': movingId === item.id }"
+              :aria-busy="(movingId === item.id).toString()"
+              :disabled="!item.available || movingId === item.id"
               @click="moveToCart(item)"
-              x-text="item.available ? {{ 'sections.wishlist.move_to_cart' | t | json }} : {{ 'products.product.sold_out' | t | json }}"
+              x-text="movingId === item.id ? 'Adding...' : (item.available ? {{ 'sections.wishlist.move_to_cart' | t | json | escape }} : {{ 'products.product.sold_out' | t | json | escape }})"
             ></button>
           </div>
         </div>

@@ -2,19 +2,7 @@
 <section
   class="guided-quiz section-spacing section-scheme--{{ section.settings.color_scheme }}"
   aria-labelledby="quiz-{{ section.id }}"
-  x-data="{
-    step: 1,
-    answers: {},
-    choose(qKey, val) {
-      this.answers[qKey] = val;
-      if (this.step < 3) this.step++;
-      else this.step = 4;
-    },
-    reset() {
-      this.answers = {};
-      this.step = 1;
-    }
-  }"
+  x-data="guidedQuiz"
 >
   <div class="narrow-width">
     <div class="section-header text-center items-center">
@@ -32,7 +20,7 @@
         <div class="guided-quiz__options">
           {%- assign q1_opts = section.settings.q1_options | split: ',' -%}
           {%- for opt in q1_opts -%}
-            <button type="button" class="btn btn-secondary" @click="choose('q1', {{ opt | strip | json }})">
+            <button type="button" class="btn btn-secondary" @click="choose('q1', {{ opt | strip | json | escape }})">
               {{ opt | strip | escape }}
             </button>
           {%- endfor -%}
@@ -44,7 +32,7 @@
         <div class="guided-quiz__options">
           {%- assign q2_opts = section.settings.q2_options | split: ',' -%}
           {%- for opt in q2_opts -%}
-            <button type="button" class="btn btn-secondary" @click="choose('q2', {{ opt | strip | json }})">
+            <button type="button" class="btn btn-secondary" @click="choose('q2', {{ opt | strip | json | escape }})">
               {{ opt | strip | escape }}
             </button>
           {%- endfor -%}
@@ -56,7 +44,7 @@
         <div class="guided-quiz__options">
           {%- assign q3_opts = section.settings.q3_options | split: ',' -%}
           {%- for opt in q3_opts -%}
-            <button type="button" class="btn btn-secondary" @click="choose('q3', {{ opt | strip | json }})">
+            <button type="button" class="btn btn-secondary" @click="choose('q3', {{ opt | strip | json | escape }})">
               {{ opt | strip | escape }}
             </button>
           {%- endfor -%}

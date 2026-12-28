@@ -1,4 +1,4 @@
-{%- comment -%} Section: quick-view — Modal portal for quick product view {%- endcomment -%}
+{%- comment -%} Section: quick-view — Reactive JSON-powered Quick View modal with gallery & variant picker {%- endcomment -%}
 
 <div
   id="quick-view-modal"
@@ -6,14 +6,36 @@
   role="dialog"
   aria-modal="true"
   aria-label="{{ 'products.product.quick_view' | t }}"
+  data-swatch-map="{{ settings.swatch_map | escape }}"
   x-data="quickView"
   x-show="open"
+  x-transition.opacity.duration.340ms
   x-cloak
   @quick-view-open.window="openQuickView($event.detail.url, $event.detail.trigger)"
   @keydown.escape.window="closeQuickView()"
 >
-  <div class="quick-view-modal__overlay" @click="closeQuickView()" aria-hidden="true"></div>
-  <div class="quick-view-modal__panel">
+  <div
+    class="quick-view-modal__overlay"
+    x-show="open"
+    x-transition:enter="motion-fade-enter"
+    x-transition:enter-start="motion-fade-enter-start"
+    x-transition:enter-end="motion-fade-enter-end"
+    x-transition:leave="motion-fade-leave"
+    x-transition:leave-start="motion-fade-leave-start"
+    x-transition:leave-end="motion-fade-leave-end"
+    @click="closeQuickView()"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="quick-view-modal__panel"
+    x-show="open"
+    x-transition:enter="motion-modal-enter"
+    x-transition:enter-start="motion-modal-enter-start"
+    x-transition:enter-end="motion-modal-enter-end"
+    x-transition:leave="motion-modal-leave"
+    x-transition:leave-start="motion-modal-leave-start"
+    x-transition:leave-end="motion-modal-leave-end"
+  >
     <button
       type="button"
       class="quick-view-modal__close btn-ghost"
@@ -22,14 +44,162 @@
     >
       {%- render 'icon-system', icon: 'close' -%}
     </button>
-    <div class="quick-view-modal__loading" x-show="loading">
-      {%- render 'loading-spinner' -%}
+
+    <div class="quick-view-modal__loading" x-show="loading" aria-busy="true">
+      {%- render 'skeleton-loader', type: 'quick-view' -%}
     </div>
-    <div class="quick-view-modal__body" x-show="!loading" x-html="html"></div>
+
+    <div class="quick-view-modal__body" x-show="!loading">
+      <div class="mb-3" x-show="error && !product" x-cloak role="alert">
+        <p class="field__error m-0" x-text="error"></p>
+      </div>
+
+      <template x-if="product">
+        <div class="qv-grid">
+          <div class="qv-media">
+            <div class="qv-media__stage">
+              <img
+                x-show="activeImage"
+                :src="activeImage"
+                :alt="product.title"
+                width="600"
+                height="750"
+                class="qv-media__img"
+              >
+              <button
+                type="button"
+                class="qv-media__nav qv-media__nav--prev"
+                x-show="hasMultipleImages"
+                @click="prevImage()"
+                aria-label="Previous image"
+              >
+                {%- render 'icon-system', icon: 'chevron-left', size: 18 -%}
+              </button>
+              <button
+                type="button"
+                class="qv-media__nav qv-media__nav--next"
+                x-show="hasMultipleImages"
+                @click="nextImage()"
+                aria-label="Next image"
+              >
+                {%- render 'icon-system', icon: 'chevron-right', size: 18 -%}
+              </button>
+            </div>
+
+            <div class="qv-media__thumbs" x-show="hasMultipleImages">
+              <template x-for="(img, idx) in images" :key="idx">
+                <button
+                  type="button"
+                  class="qv-media__thumb"
+                  :class="{ 'is-active': activeImageIndex === idx }"
+                  @click="activeImageIndex = idx"
+                  :aria-pressed="(activeImageIndex === idx).toString()"
+                  aria-label="View product image"
+                >
+                  <img :src="img" :alt="product.title" width="64" height="64" loading="lazy">
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <div class="qv-info">
+            <p class="qv-vendor" x-show="product.vendor" x-text="product.vendor"></p>
+            <h2 class="qv-title">
+              <a :href="product.url" x-text="product.title"></a>
+            </h2>
+
+            <div class="qv-price-row">
+              <div class="price" :class="{ 'price--on-sale': hasSale }">
+                <span class="price__current" x-text="formatMoney(displayPrice)"></span>
+                <s class="price__compare" x-show="hasSale" x-text="formatMoney(displayCompareAt)"></s>
+                <span class="badge badge-sale" x-show="hasSale" x-text="'-' + savePercent + '%'"></span>
+              </div>
+              <span class="inventory-status" :class="isAvailable ? 'inventory-status--in' : 'inventory-status--out'">
+                <span class="inventory-dot"></span>
+                <span x-text="isAvailable ? {{ 'products.product.inventory_in_stock' | t | json | escape }} : {{ 'products.product.sold_out' | t | json | escape }}"></span>
+              </span>
+            </div>
+
+            <div class="qv-options" x-show="hasRealOptions">
+              <template x-for="opt in product.options" :key="opt.position">
+                <div class="qv-option">
+                  <div class="qv-option__label">
+                    <span x-text="opt.name"></span>:
+                    <strong x-text="selectedOptions[opt.position]"></strong>
+                  </div>
+                  <div class="qv-option__values">
+                    <template x-for="val in opt.values" :key="val">
+                      <button
+                        type="button"
+                        :class="isColorOption(opt.name) ? 'qv-swatch' : 'qv-pill'"
+                        :style="isColorOption(opt.name) ? swatchStyle(val) : ''"
+                        :data-active="selectedOptions[opt.position] === val"
+                        :data-unavailable="!isOptionAvailable(opt.position, val)"
+                        :aria-pressed="(selectedOptions[opt.position] === val).toString()"
+                        :title="val"
+                        @click="selectOption(opt.position, val)"
+                      >
+                        <span x-show="!isColorOption(opt.name)" x-text="val"></span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+
+            <div class="qv-actions">
+              <div class="quantity-selector">
+                <button type="button" class="quantity-selector__btn" aria-label="Decrease quantity" @click="stepQty(-1)">
+                  {%- render 'icon-system', icon: 'minus', size: 14 -%}
+                </button>
+                <input
+                  type="number"
+                  class="quantity-selector__input"
+                  min="1"
+                  x-model.number="quantity"
+                  aria-label="Quantity"
+                >
+                <button type="button" class="quantity-selector__btn" aria-label="Increase quantity" @click="stepQty(1)">
+                  {%- render 'icon-system', icon: 'plus', size: 14 -%}
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-primary qv-atc-btn"
+                :class="{ 'is-loading': adding }"
+                :aria-busy="adding.toString()"
+                :disabled="!isAvailable || adding"
+                @click="addToCart()"
+                x-text="adding ? 'Adding...' : (isAvailable ? {{ 'products.product.add_to_cart' | t | json | escape }} : {{ 'products.product.sold_out' | t | json | escape }})"
+              ></button>
+
+              {%- if settings.enable_wishlist -%}
+                <button
+                  type="button"
+                  class="btn btn-secondary qv-wishlist-btn"
+                  :class="{ 'is-active': wishlisted }"
+                  :aria-pressed="wishlisted.toString()"
+                  aria-label="{{ 'products.product.wishlist_add' | t }}"
+                  @click="toggleWishlist()"
+                >
+                  {%- render 'icon-system', icon: 'heart', size: 18 -%}
+                </button>
+              {%- endif -%}
+            </div>
+
+            <p class="field__error m-0" x-show="error && product" x-text="error" role="alert"></p>
+
+            <a :href="product.url" class="qv-full-link">
+              <span>View full details</span>
+              {%- render 'icon-system', icon: 'arrow-right', size: 14 -%}
+            </a>
+          </div>
+        </div>
+      </template>
+    </div>
   </div>
 </div>
-
-<script src="{{ 'quick-view.js' | asset_url }}" defer type="module"></script>
 
 {% schema %}
 {

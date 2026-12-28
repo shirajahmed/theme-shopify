@@ -15,9 +15,13 @@
       </a>
     </div>
   {%- else -%}
-    {%- render 'free-shipping-bar', id: 'page-free-shipping' -%}
+    <div id="main-cart-wrapper" x-data="mainCartPage({{ section.id | json | escape }})">
+      <div class="mb-4" x-show="error" x-cloak role="alert">
+        <p class="field__error m-0" x-text="error"></p>
+      </div>
+      {%- render 'free-shipping-bar', id: 'page-free-shipping' -%}
 
-    <form action="{{ routes.cart_url }}" method="post" id="cart-page-form" class="cart-page__grid">
+      <form action="{{ routes.cart_url }}" method="post" id="cart-page-form" class="cart-page__grid">
       <div class="cart-page__items">
         {%- for item in cart.items -%}
           <div class="cart-page__item">
@@ -67,10 +71,48 @@
                 </ul>
               {%- endif -%}
 
-              <p class="cart-page__item-meta">{{ item.final_price | money }}</p>
+              {%- liquid
+                assign compare_mode = settings.cart_compare_at_price | default: 'show_when_on_sale'
+                assign unit_compare_price = 0
+                assign line_compare_price = 0
+                if compare_mode == 'show_when_on_sale'
+                  if item.original_price > item.final_price
+                    assign unit_compare_price = item.original_price
+                  elsif item.variant.compare_at_price > item.variant.price
+                    assign unit_compare_price = item.variant.compare_at_price
+                  endif
+                  if item.original_line_price > item.final_line_price
+                    assign line_compare_price = item.original_line_price
+                  elsif item.variant.compare_at_price > item.variant.price
+                    assign line_compare_price = item.variant.compare_at_price | times: item.quantity
+                  endif
+                elsif compare_mode == 'discount_only'
+                  if item.original_price > item.final_price
+                    assign unit_compare_price = item.original_price
+                  endif
+                  if item.original_line_price > item.final_line_price
+                    assign line_compare_price = item.original_line_price
+                  endif
+                endif
+              -%}
+              <p class="cart-page__item-meta">
+                {%- if unit_compare_price > item.final_price -%}
+                  <s class="price__compare">{{ unit_compare_price | money }}</s>
+                {%- endif -%}
+                {{ item.final_price | money }}
+              </p>
 
               <div class="cart-page__item-actions">
                 <div class="quantity-selector">
+                  <button
+                    type="button"
+                    class="quantity-selector__btn"
+                    aria-label="Decrease quantity"
+                    :disabled="updating"
+                    @click="updateQty({{ item.key | json | escape }}, {{ item.quantity | minus: 1 }})"
+                  >
+                    {%- render 'icon-system', icon: 'minus', size: 14 -%}
+                  </button>
                   <label for="cart-qty-{{ forloop.index }}" class="sr-only">Quantity</label>
                   <input
                     id="cart-qty-{{ forloop.index }}"
@@ -80,17 +122,46 @@
                     min="0"
                     class="quantity-selector__input"
                     aria-label="Quantity for {{ item.title | escape }}"
+                    :disabled="updating"
+                    @change="updateQty({{ item.key | json | escape }}, $event.target.value)"
                   >
+                  <button
+                    type="button"
+                    class="quantity-selector__btn"
+                    aria-label="Increase quantity"
+                    :disabled="updating"
+                    @click="updateQty({{ item.key | json | escape }}, {{ item.quantity | plus: 1 }})"
+                  >
+                    {%- render 'icon-system', icon: 'plus', size: 14 -%}
+                  </button>
                 </div>
-                <a href="{{ item.url_to_remove }}" class="btn-ghost" aria-label="Remove {{ item.title | escape }}">
+                {%- if settings.enable_wishlist -%}
+                  <button
+                    type="button"
+                    class="btn-ghost cart-drawer__save-later"
+                    aria-label="{{ 'sections.cart.save_for_later' | t }}: {{ item.product.title | escape }}"
+                    title="{{ 'sections.cart.save_for_later' | t }}"
+                    :disabled="updating"
+                    @click="saveForLater({{ item.key | json | escape }}, {{ item.product.handle | json | escape }}, {{ item.product.title | json | escape }})"
+                  >
+                    {%- render 'icon-system', icon: 'heart', size: 16 -%}
+                  </button>
+                {%- endif -%}
+                <button
+                  type="button"
+                  class="btn-ghost"
+                  aria-label="Remove {{ item.title | escape }}"
+                  :disabled="updating"
+                  @click="removeLine({{ item.key | json | escape }})"
+                >
                   {%- render 'icon-system', icon: 'trash', size: 16 -%}
-                </a>
+                </button>
               </div>
             </div>
 
             <div class="cart-page__item-total">
-              {%- if item.original_line_price != item.final_line_price -%}
-                <s class="price__compare">{{ item.original_line_price | money }}</s>
+              {%- if line_compare_price > item.final_line_price -%}
+                <s class="price__compare">{{ line_compare_price | money }}</s>
               {%- endif -%}
               <strong>{{ item.final_line_price | money }}</strong>
             </div>
@@ -98,9 +169,10 @@
         {%- endfor -%}
       </div>
 
-      <aside class="cart-page__summary">
-        {%- render 'cart-gift-note', id: 'page' -%}
-        {%- render 'cart-delivery-picker' -%}
+      <aside class="cart-page__summary" id="cart-page-summary">
+        {%- render 'cart-discount', id: 'page', collapsible: false -%}
+        {%- render 'cart-gift-note', id: 'page', collapsible: true -%}
+        {%- render 'cart-delivery-picker', id: 'page', collapsible: true -%}
 
         {%- for block in section.blocks -%}
           {%- if block.type == '@app' -%}
@@ -108,17 +180,11 @@
           {%- endif -%}
         {%- endfor -%}
 
-        {%- if cart.cart_level_discount_applications.size > 0 -%}
-          <ul class="cart-drawer__discounts">
-            {%- for discount in cart.cart_level_discount_applications -%}
-              <li>
-                <span class="ui-chip">
-                  {%- render 'icon-system', icon: 'tag', size: 12 -%}
-                  {{ discount.title | escape }} (-{{ discount.total_allocated_amount | money }})
-                </span>
-              </li>
-            {%- endfor -%}
-          </ul>
+        {%- if cart.total_discount > 0 -%}
+          <div class="cart-drawer__savings">
+            <span>{{ 'sections.cart.discounts_label' | t }}</span>
+            <span class="cart-drawer__savings-amount">-{{ cart.total_discount | money }}</span>
+          </div>
         {%- endif -%}
 
         <div class="cart-page__summary-row">
@@ -132,6 +198,7 @@
         </button>
       </aside>
     </form>
+    </div>
   {%- endif -%}
 </div>
 

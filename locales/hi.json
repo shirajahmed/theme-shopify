@@ -1,0 +1,222 @@
+{
+  "general": {
+    "breadcrumbs": { "home": "होम" },
+    "continue_shopping": "खरीदारी जारी रखें",
+    "search": {
+      "search": "खोजें",
+      "placeholder": "उत्पाद खोजें...",
+      "popular": "लोकप्रिय",
+      "title": "खोज परिणाम",
+      "results": "परिणाम",
+      "no_results_html": "\"{{ terms }}\" के लिए कोई परिणाम नहीं मिला",
+      "results_with_count_and_term": "\"{{ terms }}\" के लिए {{ count }} परिणाम"
+    },
+    "social": {
+      "share": "शेयर करें",
+      "share_on": "{{ network }} पर शेयर करें"
+    },
+    "pagination": {
+      "label": "पृष्ठांकन",
+      "previous": "पिछला",
+      "next": "अगला",
+      "load_more": "और लोड करें",
+      "page": "पृष्ठ {{ number }}",
+      "current_page": "पृष्ठ {{ number }}, वर्तमान पृष्ठ"
+    },
+    "password_page": {
+      "opening_soon": "जल्द खुल रहा है",
+      "login_password_button": "पासवर्ड से प्रवेश करें",
+      "login_form_password_label": "पासवर्ड",
+      "login_form_submit": "प्रवेश करें"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "मुख्य सामग्री पर जाएं",
+    "open_menu": "मेनू खोलें",
+    "close": "बंद करें",
+    "main_menu": "मुख्य मेनू",
+    "breadcrumbs": "ब्रेडक्रंब",
+    "loading": "लोड हो रहा है",
+    "cart_count": "कार्ट ({{ count }} आइटम)"
+  },
+  "newsletter": {
+    "label": "ईमेल पता",
+    "placeholder": "अपना ईमेल दर्ज करें",
+    "button_label": "सब्सक्राइब करें",
+    "success": "सब्सक्राइब करने के लिए धन्यवाद!"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "कार्ट में जोड़ें",
+      "pre_order": "प्री-ऑर्डर",
+      "add_short": "जोड़ें",
+      "sold_out": "स्टॉक समाप्त",
+      "choose_options": "विकल्प चुनें",
+      "inventory_in_stock": "स्टॉक में उपलब्ध",
+      "inventory_low": "केवल {{ count }} शेष हैं",
+      "one_time_purchase": "एक बार की खरीद",
+      "subscribe_save": "सब्सक्राइब करें और बचाएं",
+      "delivery_frequency": "डिलीवरी आवृत्ति",
+      "notify_when_available": "स्टॉक आने पर सूचित करें",
+      "notify_btn": "सूचित करें",
+      "pickup_check_stores": "अन्य स्टोर पर उपलब्धता देखें",
+      "recipient": {
+        "checkbox": "मैं इसे उपहार के रूप में भेजना चाहता/चाहती हूँ",
+        "email_label": "प्राप्तकर्ता का ईमेल",
+        "name_label": "प्राप्तकर्ता का नाम (वैकल्पिक)",
+        "message_label": "संदेश (वैकल्पिक)",
+        "send_on_label": "भेजने की तारीख (वैकल्पिक)"
+      },
+      "quick_view": "त्वरित दृश्य",
+      "wishlist_add": "विशलिस्ट में सहेजें",
+      "wishlist_saved": "विशलिस्ट में सहेजा गया",
+      "wishlist_toggle": "{{ title }} के लिए विशलिस्ट बदलें",
+      "new": "नया",
+      "price": {
+        "regular_price": "नियमित मूल्य",
+        "sale_price": "सेल मूल्य",
+        "from_price_html": "{{ price }} से",
+        "save": "{{ percent }}% बचाएं"
+      },
+      "rating": {
+        "aria_label": "{{ max }} में से {{ rating }} स्टार"
+      },
+      "media": {
+        "gallery_viewer": "उत्पाद गैलरी",
+        "load_image": "गैलरी में छवि {{ index }} लोड करें"
+      }
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "और पढ़ें"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "सभी कलेक्शन",
+      "items_with_count": "{{ count }} उत्पाद",
+      "no_matches": "कोई उत्पाद नहीं मिला"
+    },
+    "filters": {
+      "title": "फ़िल्टर"
+    }
+  },
+  "sections": {
+    "header": {
+      "cart_count": "कार्ट ({{ count }} आइटम)"
+    },
+    "cart": {
+      "title": "आपका कार्ट",
+      "empty": "आपका कार्ट खाली है",
+      "subtotal": "उप-योग",
+      "view_cart": "कार्ट देखें",
+      "checkout": "चेकआउट करें",
+      "free_shipping_progress_html": "मुफ़्त शिपिंग के लिए <strong>{{ amount }}</strong> और जोड़ें",
+      "free_shipping_unlocked": "आपको मुफ़्त शिपिंग मिल गई है!",
+      "upsells_title": "अपना ऑर्डर पूरा करें",
+      "gift_options_title": "ऑर्डर नोट और उपहार विकल्प",
+      "gift_wrap_label": "गिफ्ट रैपिंग जोड़ें",
+      "order_note": "ऑर्डर नोट / उपहार संदेश",
+      "order_note_placeholder": "डिलीवरी निर्देश या उपहार संदेश लिखें...",
+      "delivery_options": "डिलीवरी तिथि और समय स्लॉट",
+      "delivery_date": "पसंदीदा डिलीवरी तिथि",
+      "delivery_slot": "पसंदीदा समय स्लॉट",
+      "delivery_slot_any": "किसी भी समय",
+      "discount_title": "डिस्काउंट कोड",
+      "discount_placeholder": "डिस्काउंट कोड दर्ज करें",
+      "discount_apply": "लागू करें",
+      "discount_remove": "डिस्काउंट {{ code }} हटाएं",
+      "discount_invalid": "यह डिस्काउंट कोड आपके कार्ट पर लागू नहीं हो सका।",
+      "discount_applied": "डिस्काउंट लागू हुआ",
+      "discounts_label": "डिस्काउंट",
+      "save_for_later": "बाद के लिए सहेजें"
+    },
+    "announcement_bar": {
+      "label": "घोषणा"
+    },
+    "footer": {
+      "payment_methods": "भुगतान के तरीके"
+    },
+    "wishlist": {
+      "title": "विशलिस्ट",
+      "empty": "आपकी विशलिस्ट अभी खाली है।",
+      "move_to_cart": "कार्ट में ले जाएं",
+      "move_all_to_cart": "सभी कार्ट में ले जाएं",
+      "share": "विशलिस्ट शेयर करें",
+      "clear_all": "सभी हटाएं",
+      "view_page": "पूरी विशलिस्ट देखें"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "लॉग इन करें",
+      "email": "ईमेल",
+      "password": "पासवर्ड",
+      "sign_in": "साइन इन करें",
+      "forgot_password": "पासवर्ड भूल गए?",
+      "create_account": "खाता बनाएं"
+    },
+    "recover_password": {
+      "title": "पासवर्ड रीसेट करें",
+      "subtext": "हम आपको पासवर्ड रीसेट करने के लिए ईमेल भेजेंगे।",
+      "submit": "सबमिट करें",
+      "cancel": "रद्द करें"
+    },
+    "register": {
+      "title": "खाता बनाएं",
+      "first_name": "पहला नाम",
+      "last_name": "अंतिम नाम",
+      "email": "ईमेल",
+      "password": "पासवर्ड",
+      "submit": "बनाएं"
+    },
+    "account": {
+      "title": "खाता",
+      "details": "खाता विवरण",
+      "view_addresses": "पते देखें",
+      "return": "खाता विवरण पर लौटें",
+      "log_out": "लॉग आउट"
+    },
+    "orders": {
+      "title": "ऑर्डर इतिहास",
+      "order_number": "ऑर्डर",
+      "date": "तिथि",
+      "payment_status": "भुगतान स्थिति",
+      "fulfillment_status": "डिलीवरी स्थिति",
+      "total": "कुल",
+      "none": "आपने अभी तक कोई ऑर्डर नहीं दिया है।"
+    },
+    "order": {
+      "title": "ऑर्डर {{ name }}",
+      "shipping_address": "शिपिंग पता",
+      "billing_address": "बिलिंग पता"
+    },
+    "addresses": {
+      "title": "पते",
+      "add_new": "नया पता जोड़ें",
+      "add": "पता जोड़ें",
+      "default": "डिफ़ॉल्ट",
+      "delete": "हटाएं",
+      "address1": "पता",
+      "city": "शहर",
+      "country": "देश",
+      "zip": "पिन/ज़िप कोड"
+    },
+    "reset_password": {
+      "title": "खाता पासवर्ड रीसेट करें",
+      "password_confirm": "पासवर्ड की पुष्टि करें",
+      "submit": "पासवर्ड रीसेट करें"
+    },
+    "activate_account": {
+      "title": "खाता सक्रिय करें",
+      "submit": "खाता सक्रिय करें",
+      "cancel": "निमंत्रण अस्वीकार करें"
+    }
+  },
+  "404": {
+    "title": "पृष्ठ नहीं मिला",
+    "subtext": "आप जो पृष्ठ खोज रहे हैं वह मौजूद नहीं है।",
+    "link": "खरीदारी जारी रखें"
+  }
+}

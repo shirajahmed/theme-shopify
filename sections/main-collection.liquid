@@ -1,18 +1,53 @@
-{%- comment -%} Section: main-collection — Filters, Tree View, Price Slider, Grid/List View Switcher, Pagination & @app {%- endcomment -%}
+{%- comment -%} Section: main-collection — Advanced Filters (Swatches, Pills, Boolean, Price), Tree View, Grid/List Switcher, Pagination & @app {%- endcomment -%}
+
+{%- liquid
+  assign filter_layout = section.settings.filter_layout | default: 'sidebar'
+  assign cols_desktop = section.settings.columns_desktop | default: 3
+  assign cols_mobile = section.settings.columns_mobile | default: 2
+  assign show_sort = section.settings.show_sort
+  if show_sort == nil
+    assign show_sort = true
+  endif
+
+  assign active_filters = 0
+  if collection.filters.size > 0
+    for filter in collection.filters
+      assign active_filters = active_filters | plus: filter.active_values.size
+      if filter.type == 'price_range'
+        if filter.min_value.value != nil or filter.max_value.value != nil
+          assign active_filters = active_filters | plus: 1
+        endif
+      endif
+    endfor
+  endif
+-%}
 
 {%- render 'breadcrumbs' -%}
 
 <div
-  class="page-width"
+  class="page-width collection-page"
   x-data="collectionFilters"
   :class="{ 'collection-loading': loading }"
 >
-  <div class="collection-header">
-    <h1 class="collection-header__title">{{ collection.title | escape }}</h1>
-    {%- if collection.description != blank -%}
-      <div class="rte">{{ collection.description }}</div>
+  <div class="collection-header{% if section.settings.show_collection_image and collection.image != blank %} collection-header--with-image{% endif %}">
+    <div class="collection-header__content">
+      <h1 class="collection-header__title">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="rte collection-header__desc">{{ collection.description }}</div>
+      {%- endif -%}
+      <p class="collection-header__count">{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
+    </div>
+    {%- if section.settings.show_collection_image and collection.image != blank -%}
+      <div class="collection-header__media">
+        {%- render 'responsive-image',
+          image: collection.image,
+          alt: collection.title,
+          loading: 'eager',
+          sizes: '(min-width: 768px) 40vw, 100vw',
+          class: 'collection-header__img'
+        -%}
+      </div>
     {%- endif -%}
-    <p class="collection-header__count">{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
   </div>
 
   {%- for block in section.blocks -%}
@@ -21,19 +56,34 @@
     {%- endif -%}
   {%- endfor -%}
 
-  <div class="collection-layout">
-    <aside class="collection-filters" aria-label="{{ 'collections.filters.title' | t }}">
-      {%- render 'collection-filters',
-        show_category_tree: section.settings.show_category_tree,
-        category_menu: section.settings.category_menu
-      -%}
-    </aside>
+  <div class="collection-layout collection-layout--{{ filter_layout }}">
+    {%- if filter_layout == 'sidebar' -%}
+      <aside class="collection-filters" id="collection-sidebar-filters" aria-label="{{ 'collections.filters.title' | t }}">
+        {%- render 'collection-filters',
+          id_prefix: 'desktop',
+          show_category_tree: section.settings.show_category_tree,
+          category_menu: section.settings.category_menu,
+          filter_default_open: section.settings.filter_default_open,
+          hide_zero_count_values: section.settings.hide_zero_count_values,
+          enable_color_swatches_filter: section.settings.enable_color_swatches_filter,
+          enable_pill_filters: section.settings.enable_pill_filters,
+          show_filter_count: section.settings.show_filter_count
+        -%}
+      </aside>
+    {%- endif -%}
 
-    <div id="main-collection-wrapper">
+    <div id="main-collection-wrapper" class="collection-main">
       <div class="collection-toolbar">
-        <button type="button" class="btn btn-secondary collection-filters__mobile-btn" @click="toggleMobileFilters()">
+        <button
+          type="button"
+          class="btn btn-secondary collection-filters__trigger{% if filter_layout == 'sidebar' %} collection-filters__trigger--mobile-only{% endif %}"
+          @click="toggleMobileFilters()"
+        >
           {%- render 'icon-system', icon: 'menu', size: 16 -%}
-          {{ 'collections.filters.title' | t }}
+          <span>{{ 'collections.filters.title' | t }}</span>
+          {%- if active_filters > 0 -%}
+            <span class="collection-filters__active-badge">{{ active_filters }}</span>
+          {%- endif -%}
         </button>
 
         <div class="collection-toolbar__right">
@@ -62,46 +112,84 @@
             </div>
           {%- endif -%}
 
-          <div class="collection-sort">
-            <label for="sort-by" class="sr-only">Sort by</label>
-            <select id="sort-by" name="sort_by" @change="onSortChange($event.target.value)">
-              {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-              {%- for option in collection.sort_options -%}
-                <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
-                  {{ option.name }}
-                </option>
-              {%- endfor -%}
-            </select>
-          </div>
+          {%- if show_sort -%}
+            <div class="collection-sort">
+              <label for="sort-by" class="sr-only">Sort by</label>
+              <select id="sort-by" name="sort_by" @change="onSortChange($event.target.value)">
+                {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                {%- for option in collection.sort_options -%}
+                  <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+                    {{ option.name }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
         </div>
       </div>
 
-      {%- if collection.filters.size > 0 -%}
-        {%- assign active_filters = 0 -%}
-        {%- for filter in collection.filters -%}
-          {%- assign active_filters = active_filters | plus: filter.active_values.size -%}
-        {%- endfor -%}
-        {%- if active_filters > 0 -%}
-          <div class="collection-active-filters">
-            {%- for filter in collection.filters -%}
-              {%- for value in filter.active_values -%}
+      {%- if active_filters > 0 -%}
+        <div class="collection-active-filters" aria-label="Active filters">
+          {%- for filter in collection.filters -%}
+            {%- for value in filter.active_values -%}
+              <span class="filter-chip">
+                <span>{{ filter.label | escape }}: {{ value.label | escape }}</span>
+                <a
+                  href="{{ value.url_to_remove }}"
+                  class="filter-chip__remove"
+                  aria-label="Remove filter {{ value.label | escape }}"
+                  @click.prevent="removeFilterUrl({{ value.url_to_remove | json | escape }})"
+                >
+                  {%- render 'icon-system', icon: 'close', size: 12 -%}
+                </a>
+              </span>
+            {%- endfor -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
                 <span class="filter-chip">
-                  {{ value.label }}
-                  <a href="{{ value.url_to_remove }}" class="filter-chip__remove" aria-label="Remove filter {{ value.label }}">
+                  <span>
+                    {{ filter.label | escape }}:
+                    {{ filter.min_value.value | default: 0 | money }} &ndash;
+                    {{ filter.max_value.value | default: filter.range_max | money }}
+                  </span>
+                  <a
+                    href="{{ filter.url_to_remove }}"
+                    class="filter-chip__remove"
+                    aria-label="Remove price filter"
+                    @click.prevent="removeFilterUrl({{ filter.url_to_remove | json | escape }})"
+                  >
                     {%- render 'icon-system', icon: 'close', size: 12 -%}
                   </a>
                 </span>
-              {%- endfor -%}
-            {%- endfor -%}
-            <a href="{{ collection.url }}" class="filter-chip">Clear all</a>
-          </div>
-        {%- endif -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <a
+            href="{{ collection.url }}"
+            class="filter-chip filter-chip--clear"
+            @click.prevent="clearFilters()"
+          >
+            Clear all
+          </a>
+        </div>
       {%- endif -%}
 
       {%- paginate collection.products by section.settings.products_per_page -%}
         <div
-          class="grid-products"
+          class="grid-products grid-products--mobile-{{ cols_mobile }} grid-products--desktop-{{ cols_desktop }}"
+          x-show="loading"
+          x-cloak
+          aria-busy="true"
+        >
+          {%- for i in (1..8) -%}
+            {%- render 'skeleton-loader', type: 'product-card' -%}
+          {%- endfor -%}
+        </div>
+
+        <div
+          class="grid-products grid-products--mobile-{{ cols_mobile }} grid-products--desktop-{{ cols_desktop }}"
           id="main-collection-content"
+          x-show="!loading"
           :class="{ 'grid-products--list': viewMode === 'list' }"
         >
           {%- for product in collection.products -%}
@@ -111,7 +199,7 @@
               lazy: 'lazy'
             -%}
           {%- else -%}
-            <div class="col-span-full">
+            <div class="collection-empty-span">
               {%- assign no_matches = 'collections.general.no_matches' | t -%}
               {%- render 'empty-state',
                 title: no_matches,
@@ -126,30 +214,101 @@
     </div>
   </div>
 
-  <div class="collection-filters__drawer" x-show="mobileOpen" x-cloak @keydown.escape.window="mobileOpen = false">
-    <div class="collection-filters__drawer-overlay" @click="mobileOpen = false" aria-hidden="true"></div>
-    <div class="collection-filters__drawer-panel">
+  <div
+    class="collection-filters__drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ 'collections.filters.title' | t }}"
+    x-show="mobileOpen"
+    x-transition.opacity.duration.340ms
+    x-cloak
+    @keydown.escape.window="closeMobileFilters()"
+  >
+    <div
+      class="collection-filters__drawer-overlay"
+      x-show="mobileOpen"
+      x-transition:enter="motion-fade-enter"
+      x-transition:enter-start="motion-fade-enter-start"
+      x-transition:enter-end="motion-fade-enter-end"
+      x-transition:leave="motion-fade-leave"
+      x-transition:leave-start="motion-fade-leave-start"
+      x-transition:leave-end="motion-fade-leave-end"
+      @click="closeMobileFilters()"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="collection-filters__drawer-panel"
+      x-show="mobileOpen"
+      x-transition:enter="motion-drawer-left-enter"
+      x-transition:enter-start="motion-drawer-left-enter-start"
+      x-transition:enter-end="motion-drawer-left-enter-end"
+      x-transition:leave="motion-drawer-left-leave"
+      x-transition:leave-start="motion-drawer-left-leave-start"
+      x-transition:leave-end="motion-drawer-left-leave-end"
+    >
       <div class="collection-filters__drawer-header">
         <h2 class="collection-filters__title">{{ 'collections.filters.title' | t }}</h2>
-        <button type="button" class="btn-ghost" @click="mobileOpen = false" aria-label="{{ 'accessibility.close' | t }}">
+        <button type="button" class="btn-ghost" @click="closeMobileFilters()" aria-label="{{ 'accessibility.close' | t }}">
           {%- render 'icon-system', icon: 'close' -%}
         </button>
       </div>
-      {%- render 'collection-filters',
-        show_category_tree: section.settings.show_category_tree,
-        category_menu: section.settings.category_menu
-      -%}
+      <div id="collection-mobile-filters">
+        {%- render 'collection-filters',
+          id_prefix: 'mobile',
+          show_category_tree: section.settings.show_category_tree,
+          category_menu: section.settings.category_menu,
+          filter_default_open: section.settings.filter_default_open,
+          hide_zero_count_values: section.settings.hide_zero_count_values,
+          enable_color_swatches_filter: section.settings.enable_color_swatches_filter,
+          enable_pill_filters: section.settings.enable_pill_filters,
+          show_filter_count: section.settings.show_filter_count
+        -%}
+      </div>
     </div>
   </div>
 </div>
-
-<script src="{{ 'collection-filters.js' | asset_url }}" defer type="module"></script>
 
 {% schema %}
 {
   "name": "Collection",
   "tag": "section",
   "settings": [
+    {
+      "type": "header",
+      "content": "Header & Layout"
+    },
+    { "type": "checkbox", "id": "show_collection_image", "label": "Show collection featured image", "default": false },
+    {
+      "type": "select",
+      "id": "filter_layout",
+      "label": "Filter layout",
+      "options": [
+        { "value": "sidebar", "label": "Sidebar (desktop) / Drawer (mobile)" },
+        { "value": "drawer", "label": "Slide-over drawer only (full-width grid)" }
+      ],
+      "default": "sidebar"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "2", "label": "2 columns" },
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ],
+      "default": "2"
+    },
     { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
     {
       "type": "select",
@@ -160,8 +319,28 @@
         { "value": "load-more", "label": "Load more button" },
         { "value": "infinite", "label": "Infinite scroll" }
       ],
-      "default": "numbered"
+      "default": "load-more"
     },
+    {
+      "type": "header",
+      "content": "Filter Display & Conditions"
+    },
+    {
+      "type": "select",
+      "id": "filter_default_open",
+      "label": "Initial filter group state",
+      "options": [
+        { "value": "all_open", "label": "All groups open" },
+        { "value": "first_only", "label": "Only first group open" },
+        { "value": "all_closed", "label": "All groups collapsed" }
+      ],
+      "default": "all_open"
+    },
+    { "type": "checkbox", "id": "enable_color_swatches_filter", "label": "Display color filters as swatches", "default": true },
+    { "type": "checkbox", "id": "enable_pill_filters", "label": "Display size filters as pills", "default": true },
+    { "type": "checkbox", "id": "hide_zero_count_values", "label": "Hide filter options with 0 matching products", "default": false },
+    { "type": "checkbox", "id": "show_filter_count", "label": "Show product count next to options", "default": true },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sort dropdown", "default": true },
     { "type": "checkbox", "id": "show_view_switcher", "label": "Show Grid / List switcher", "default": true },
     { "type": "checkbox", "id": "show_quick_add", "label": "Show quick add", "default": true },
     { "type": "checkbox", "id": "show_category_tree", "label": "Show nested category tree in sidebar", "default": true },

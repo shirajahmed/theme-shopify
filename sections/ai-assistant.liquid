@@ -7,75 +7,7 @@
 {%- if section.settings.enabled -%}
 <div
   class="ai-assistant"
-  x-data="{
-    open: false,
-    input: '',
-    loading: false,
-    messages: [
-      { role: 'assistant', text: {{ section.settings.greeting | json }}, products: [] }
-    ],
-    async send(customText) {
-      const text = (customText || this.input).trim();
-      if (!text || this.loading) return;
-      this.input = '';
-      this.messages.push({ role: 'user', text, products: [] });
-      this.loading = true;
-      this.$nextTick(() => {
-        const log = this.$refs.log;
-        if (log) log.scrollTop = log.scrollHeight;
-      });
-
-      try {
-        const endpoint = {{ section.settings.endpoint_url | json }};
-        if (endpoint) {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              message: text,
-              shop: window.Shopify?.shop || '',
-              locale: window.Shopify?.locale || 'en',
-              productHandle: {{ product.handle | default: '' | json }}
-            })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            this.messages.push({
-              role: 'assistant',
-              text: data.reply || data.answer || 'Here is what I found.',
-              products: Array.isArray(data.products) ? data.products : []
-            });
-            return;
-          }
-        }
-
-        // Fallback: instant storefront intent + /search/suggest.json
-        const lower = text.toLowerCase();
-        if (lower.includes('ship') || lower.includes('deliver') || lower.includes('return')) {
-          this.messages.push({ role: 'assistant', text: {{ section.settings.shipping_answer | json }}, products: [] });
-        } else if (lower.includes('size') || lower.includes('fit')) {
-          this.messages.push({ role: 'assistant', text: {{ section.settings.sizing_answer | json }}, products: [] });
-        } else {
-          const res = await fetch('/search/suggest.json?q=' + encodeURIComponent(text) + '&resources[type]=product&resources[limit]=3');
-          const data = await res.json();
-          const products = data?.resources?.results?.products || [];
-          this.messages.push({
-            role: 'assistant',
-            text: products.length ? 'Here are matching products from our catalog:' : 'I could not find an exact product match—try searching our catalog.',
-            products
-          });
-        }
-      } catch {
-        this.messages.push({ role: 'assistant', text: 'Sorry, something went wrong. Please try again.', products: [] });
-      } finally {
-        this.loading = false;
-        this.$nextTick(() => {
-          const log = this.$refs.log;
-          if (log) log.scrollTop = log.scrollHeight;
-        });
-      }
-    }
-  }"
+  x-data="aiAssistant({{ section.settings.greeting | json | escape }}, {{ section.settings.endpoint_url | json | escape }}, {{ section.settings.shipping_answer | json | escape }}, {{ section.settings.sizing_answer | json | escape }}, {{ product.handle | default: '' | json | escape }})"
 >
   <button
     type="button"
@@ -94,7 +26,12 @@
     aria-label="{{ section.settings.title | escape }}"
     x-show="open"
     x-cloak
-    x-transition
+    x-transition:enter="motion-modal-enter"
+    x-transition:enter-start="motion-modal-enter-start"
+    x-transition:enter-end="motion-modal-enter-end"
+    x-transition:leave="motion-modal-leave"
+    x-transition:leave-start="motion-modal-leave-start"
+    x-transition:leave-end="motion-modal-leave-end"
     @keydown.escape.window="open = false"
   >
     <div class="ai-assistant__header">
@@ -111,7 +48,7 @@
       <template x-for="(msg, i) in messages" :key="i">
         <div class="ai-assistant__msg" :class="'ai-assistant__msg--' + msg.role">
           <p class="m-0" x-text="msg.text"></p>
-          <div class="ai-assistant__products" x-show="msg.products && msg.products.length > 0">
+          <div class="ai-assistant__products" x-show="Boolean(msg.products && msg.products.length)">
             <template x-for="p in msg.products" :key="p.id || p.url">
               <a :href="p.url" class="ai-assistant__product-link" x-text="p.title"></a>
             </template>
@@ -127,7 +64,7 @@
         {%- for p in prompts -%}
           {%- assign clean_p = p | strip -%}
           {%- if clean_p != blank -%}
-            <button type="button" class="ui-chip" @click="send({{ clean_p | json }})">{{ clean_p | escape }}</button>
+            <button type="button" class="ui-chip" @click="send({{ clean_p | json | escape }})">{{ clean_p | escape }}</button>
           {%- endif -%}
         {%- endfor -%}
       </div>

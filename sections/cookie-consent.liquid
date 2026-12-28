@@ -4,23 +4,7 @@
   class="cookie-banner ui-paper"
   role="region"
   aria-label="Cookie consent"
-  x-data="{
-    visible: false,
-    init() {
-      try {
-        if (!localStorage.getItem('apex_cookie_consent')) this.visible = true;
-      } catch {
-        this.visible = true;
-      }
-    },
-    decide(accepted) {
-      this.visible = false;
-      try { localStorage.setItem('apex_cookie_consent', accepted ? 'accepted' : 'declined'); } catch {}
-      if (window.Shopify?.customerPrivacy?.setTrackingConsent) {
-        window.Shopify.customerPrivacy.setTrackingConsent({ analytics: accepted, marketing: accepted, preferences: accepted }, () => {});
-      }
-    }
-  }"
+  x-data="cookieConsent"
   x-show="visible"
   x-cloak
   x-transition

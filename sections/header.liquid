@@ -15,18 +15,7 @@
 <header
   class="header header--{{ header_layout }} {% if sticky_mode == 'always' %}header--sticky{% elsif sticky_mode == 'scroll-up' %}header--sticky header--scroll-up{% endif %}"
   role="banner"
-  x-data="{
-    hidden: false,
-    lastY: 0,
-    init() {
-      if ('{{ sticky_mode }}' !== 'scroll-up') return;
-      window.addEventListener('scroll', () => {
-        const y = window.scrollY;
-        this.hidden = y > 120 && y > this.lastY;
-        this.lastY = y;
-      }, { passive: true });
-    }
-  }"
+  x-data="siteHeader({{ sticky_mode | json | escape }})"
   :class="{ 'header--hidden': hidden }"
 >
   <div class="page-width header__inner">
@@ -103,7 +92,7 @@
           {%- render 'icon-system', icon: 'heart' -%}
           <span
             class="cart-count-bubble"
-            x-show="$store.wishlist.count > 0"
+            x-show="Boolean($store.wishlist.count)"
             x-text="$store.wishlist.count"
             x-cloak
             aria-hidden="true"

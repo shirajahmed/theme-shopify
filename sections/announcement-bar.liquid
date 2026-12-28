@@ -16,18 +16,7 @@
   style="{{ custom_style }}"
   role="region"
   aria-label="{{ 'sections.announcement_bar.label' | t }}"
-  x-data="{
-    visible: true,
-    active: 0,
-    total: {{ section.blocks.size }},
-    init() {
-      if (this.total > 1 && {{ section.settings.auto_rotate | json }}) {
-        setInterval(() => { this.active = (this.active + 1) % this.total; }, 4500);
-      }
-    },
-    prev() { this.active = (this.active - 1 + this.total) % this.total; },
-    next() { this.active = (this.active + 1) % this.total; }
-  }"
+  x-data="announcementBar({{ section.blocks.size }}, {{ section.settings.auto_rotate | json | escape }})"
   x-show="visible"
   x-transition
 >

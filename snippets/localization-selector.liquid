@@ -1,56 +1,100 @@
 {%- comment -%}
   Snippet: localization-selector
-  Shopify Markets Country/Currency & Language selector.
-  Zero inline onchange handlers — uses Alpine @change submit.
+  Shopify Markets Country/Currency (e.g., INR, USD) & Language (e.g., English, Hindi) selector.
+  Shows the active currency/language cleanly even with a single market, and enables instant
+  switching once multiple countries/currencies or languages are published in Shopify Admin.
 {%- endcomment -%}
 
 {%- liquid
   assign show_country = show_country | default: false
   assign show_language = show_language | default: false
+  assign has_multi_countries = false
+  if localization.available_countries.size > 1
+    assign has_multi_countries = true
+  endif
+  assign has_multi_languages = false
+  if localization.available_languages.size > 1
+    assign has_multi_languages = true
+  endif
 -%}
 
-{%- if show_country and localization.available_countries.size > 1 or show_language and localization.available_languages.size > 1 -%}
+{%- if show_country or show_language -%}
   <div class="localization-selectors" x-data>
-    {%- if show_country and localization.available_countries.size > 1 -%}
-      {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
-        <label for="FooterCountrySelect" class="sr-only">Country/region</label>
-        <select
-          id="FooterCountrySelect"
-          name="country_code"
-          class="localization-select"
-          @change="$el.closest('form').submit()"
-        >
-          {%- for country in localization.available_countries -%}
-            <option
-              value="{{ country.iso_code }}"
-              {% if country.iso_code == localization.country.iso_code %}selected{% endif %}
+    {%- if show_country -%}
+      {%- if has_multi_countries -%}
+        {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
+          <label for="FooterCountrySelect" class="sr-only">Country/region and currency</label>
+          <div class="localization-select-wrap">
+            <select
+              id="FooterCountrySelect"
+              name="country_code"
+              class="localization-select"
+              aria-label="Country and currency"
+              @change="$el.closest('form').submit()"
             >
-              {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
-            </option>
-          {%- endfor -%}
-        </select>
-      {%- endform -%}
+              {%- for country in localization.available_countries -%}
+                <option
+                  value="{{ country.iso_code }}"
+                  {% if country.iso_code == localization.country.iso_code %}selected{% endif %}
+                >
+                  {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                </option>
+              {%- endfor -%}
+            </select>
+            <span class="localization-select-chevron" aria-hidden="true">
+              {%- render 'icon-system', icon: 'chevron-down', size: 14 -%}
+            </span>
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <span
+          class="localization-pill"
+          title="Enable additional countries/currencies (e.g., USD) in Shopify Admin → Settings → Markets"
+        >
+          {{ localization.country.name | default: shop.address.country | default: 'Store' }}
+          ({{ cart.currency.iso_code }} {{ cart.currency.symbol }})
+        </span>
+      {%- endif -%}
     {%- endif -%}
 
-    {%- if show_language and localization.available_languages.size > 1 -%}
-      {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
-        <label for="FooterLanguageSelect" class="sr-only">Language</label>
-        <select
-          id="FooterLanguageSelect"
-          name="locale_code"
-          class="localization-select"
-          @change="$el.closest('form').submit()"
-        >
-          {%- for language in localization.available_languages -%}
-            <option
-              value="{{ language.iso_code }}"
-              {% if language.iso_code == localization.language.iso_code %}selected{% endif %}
+    {%- if show_language -%}
+      {%- if has_multi_languages -%}
+        {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
+          <label for="FooterLanguageSelect" class="sr-only">Language</label>
+          <div class="localization-select-wrap localization-select-wrap--icon">
+            <span class="localization-select-icon" aria-hidden="true">
+              {%- render 'icon-system', icon: 'globe', size: 14 -%}
+            </span>
+            <select
+              id="FooterLanguageSelect"
+              name="locale_code"
+              class="localization-select localization-select--with-icon"
+              aria-label="Language"
+              @change="$el.closest('form').submit()"
             >
-              {{ language.endonym_name | capitalize }}
-            </option>
-          {%- endfor -%}
-        </select>
-      {%- endform -%}
+              {%- for language in localization.available_languages -%}
+                <option
+                  value="{{ language.iso_code }}"
+                  {% if language.iso_code == localization.language.iso_code %}selected{% endif %}
+                >
+                  {{ language.endonym_name | capitalize }}
+                </option>
+              {%- endfor -%}
+            </select>
+            <span class="localization-select-chevron" aria-hidden="true">
+              {%- render 'icon-system', icon: 'chevron-down', size: 14 -%}
+            </span>
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <span
+          class="localization-pill"
+          title="Publish additional languages (e.g., Hindi) in Shopify Admin → Settings → Languages"
+        >
+          {%- render 'icon-system', icon: 'globe', size: 14 -%}
+          <span>{{ localization.language.endonym_name | default: request.locale.name | capitalize }}</span>
+        </span>
+      {%- endif -%}
     {%- endif -%}
   </div>
 {%- endif -%}

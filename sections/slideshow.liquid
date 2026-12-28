@@ -2,18 +2,7 @@
 <section
   class="slideshow"
   style="min-height: {{ section.settings.min_height }}px;"
-  x-data="{
-    active: 0,
-    total: {{ section.blocks.size }},
-    timer: null,
-    init() {
-      if ({{ section.settings.autoplay | json }} && this.total > 1) {
-        this.timer = setInterval(() => this.next(), {{ section.settings.interval | default: 5 | times: 1000 }});
-      }
-    },
-    prev() { this.active = (this.active - 1 + this.total) % this.total; },
-    next() { this.active = (this.active + 1) % this.total; }
-  }"
+  x-data="slideshow({{ section.blocks.size }}, {{ section.settings.autoplay | json | escape }}, {{ section.settings.interval | default: 5 }})"
   aria-roledescription="carousel"
   aria-label="Slideshow"
 >

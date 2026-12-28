@@ -121,3 +121,28 @@
 .btn-full {
   width: 100%;
 }
+/* Loading spinner state on any button */
+@keyframes apex-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn.is-loading,
+.btn[aria-busy='true'] {
+  pointer-events: none;
+  opacity: 0.86;
+}
+
+.btn.is-loading::before,
+.btn[aria-busy='true']::before {
+  content: '';
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: apex-btn-spin 0.65s linear infinite;
+}
