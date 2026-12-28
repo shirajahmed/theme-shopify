@@ -227,23 +227,25 @@
                 </div>
 
                 {%- if qty_rule.increment > 1 or qty_rule.min > 1 or qty_rule.max != nil -%}
-                  <p class="text-xs text-muted mt-1">
+                  <p class="text-xs text-muted mt-1" data-qty-rule-label>
                     {%- if qty_rule.min > 1 -%}Min {{ qty_rule.min }}{%- endif -%}
                     {%- if qty_rule.max != nil -%}{% if qty_rule.min > 1 %} &middot; {% endif %}Max {{ qty_rule.max }}{%- endif -%}
                     {%- if qty_rule.increment > 1 -%}{% if qty_rule.min > 1 or qty_rule.max != nil %} &middot; {% endif %}Increments of {{ qty_rule.increment }}{%- endif -%}
                   </p>
+                {%- else -%}
+                  <p class="text-xs text-muted mt-1" data-qty-rule-label hidden></p>
                 {%- endif -%}
 
-                {%- if current_variant.quantity_price_breaks.size > 0 -%}
-                  <div class="ui-table-wrap mt-3">
-                    <table class="ui-table" aria-label="Volume pricing tiers">
-                      <thead>
-                        <tr>
-                          <th>Quantity</th>
-                          <th>Price each</th>
-                        </tr>
-                      </thead>
-                      <tbody>
+                <div class="ui-table-wrap mt-3" data-volume-pricing {% unless current_variant.quantity_price_breaks.size > 0 %}hidden{% endunless %}>
+                  <table class="ui-table" aria-label="Volume pricing tiers">
+                    <thead>
+                      <tr>
+                        <th>Quantity</th>
+                        <th>Price each</th>
+                      </tr>
+                    </thead>
+                    <tbody data-volume-pricing-body>
+                      {%- if current_variant.quantity_price_breaks.size > 0 -%}
                         <tr>
                           <td>{{ qty_min }}+</td>
                           <td>{{ current_variant.price | money }}</td>
@@ -254,10 +256,10 @@
                             <td>{{ price_break.price | money }}</td>
                           </tr>
                         {%- endfor -%}
-                      </tbody>
-                    </table>
-                  </div>
-                {%- endif -%}
+                      {%- endif -%}
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
             {%- when 'buy_buttons' -%}
@@ -517,6 +519,20 @@
   });
 
   const variants = {{ product.variants | json }};
+  const b2bMeta = {
+    {%- for variant in product.variants -%}
+      {{ variant.id | json }}: {
+        min: {{ variant.quantity_rule.min | default: 1 }},
+        max: {{ variant.quantity_rule.max | default: null | json }},
+        step: {{ variant.quantity_rule.increment | default: 1 }},
+        breaks: [
+          {%- for pb in variant.quantity_price_breaks -%}
+            { minQty: {{ pb.minimum_quantity }}, price: {{ pb.price }} }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  };
   const selected = {};
   document.querySelectorAll('.product__option-btn--active, .product__swatch-btn.is-active').forEach(function(b) {
     selected[b.dataset.optionPosition] = b.dataset.value;
@@ -554,14 +570,15 @@
       }
     }
 
+    const fmt = function(cents) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: window.Shopify?.currency?.active || {{ cart.currency.iso_code | json }}
+      }).format(cents / 100);
+    };
+
     const priceWrap = document.querySelector('[data-price-block]');
     if (priceWrap) {
-      const fmt = function(cents) {
-        return new Intl.NumberFormat('en-US', {
-          style: 'currency',
-          currency: window.Shopify?.currency?.active || {{ cart.currency.iso_code | json }}
-        }).format(cents / 100);
-      };
       const onSale = match.compare_at_price && match.compare_at_price > match.price;
       let html = '<div class="price' + (onSale ? ' price--on-sale' : '') + '">';
       html += '<span class="price__current">' + fmt(match.price) + '</span>';
@@ -572,6 +589,47 @@
       }
       html += '</div>';
       priceWrap.innerHTML = html;
+    }
+
+    const meta = b2bMeta[match.id];
+    if (meta && qtyInputEl) {
+      qtyInputEl.min = String(meta.min);
+      qtyInputEl.step = String(meta.step);
+      if (meta.max !== null) qtyInputEl.max = String(meta.max);
+      else qtyInputEl.removeAttribute('max');
+      const curVal = parseInt(qtyInputEl.value || '1', 10);
+      if (curVal < meta.min) qtyInputEl.value = String(meta.min);
+      else if (meta.max !== null && curVal > meta.max) qtyInputEl.value = String(meta.max);
+
+      const ruleLabel = document.querySelector('[data-qty-rule-label]');
+      if (ruleLabel) {
+        const parts = [];
+        if (meta.min > 1) parts.push('Min ' + meta.min);
+        if (meta.max !== null) parts.push('Max ' + meta.max);
+        if (meta.step > 1) parts.push('Increments of ' + meta.step);
+        if (parts.length) {
+          ruleLabel.textContent = parts.join(' · ');
+          ruleLabel.hidden = false;
+        } else {
+          ruleLabel.hidden = true;
+        }
+      }
+
+      const volWrap = document.querySelector('[data-volume-pricing]');
+      const volBody = document.querySelector('[data-volume-pricing-body]');
+      if (volWrap && volBody) {
+        if (meta.breaks && meta.breaks.length) {
+          let rows = '<tr><td>' + meta.min + '+</td><td>' + fmt(match.price) + '</td></tr>';
+          meta.breaks.forEach(function(pb) {
+            rows += '<tr><td>' + pb.minQty + '+</td><td>' + fmt(pb.price) + '</td></tr>';
+          });
+          volBody.innerHTML = rows;
+          volWrap.hidden = false;
+        } else {
+          volBody.innerHTML = '';
+          volWrap.hidden = true;
+        }
+      }
     }
 
     const invBlock = document.querySelector('[data-inventory-block]');

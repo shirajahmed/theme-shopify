@@ -55,12 +55,11 @@
     </a>
 
     {%- if header_layout != 'minimal-drawer' -%}
-      {%- if section.settings.menu != blank or section.settings.show_demo_menu -%}
+      {%- if section.settings.menu != blank -%}
         <nav class="header__nav" aria-label="{{ 'accessibility.main_menu' | t }}">
           {%- render 'mega-menu',
             menu: section.settings.menu,
             mega_menu_style: section.settings.mega_menu_style,
-            show_demo_menu: section.settings.show_demo_menu,
             blocks: section.blocks
           -%}
         </nav>
@@ -147,7 +146,7 @@
   </div>
 </header>
 
-{%- render 'mobile-menu', menu: section.settings.menu, show_demo_menu: section.settings.show_demo_menu -%}
+{%- render 'mobile-menu', menu: section.settings.menu -%}
 
 {% schema %}
 {
@@ -217,12 +216,6 @@
       "id": "menu",
       "label": "Menu",
       "default": "main-menu"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_demo_menu",
-      "label": "Show Demo Pages dropdown in navigation",
-      "default": false
     },
     {
       "type": "checkbox",

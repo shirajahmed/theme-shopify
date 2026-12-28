@@ -80,45 +80,4 @@
       {%- endif -%}
     </li>
   {%- endfor -%}
-
-  {%- if show_demo_menu -%}
-    <li class="mega-menu__item mega-menu__item--has-dropdown">
-      <a
-        href="{{ routes.root_url }}#sections"
-        class="mega-menu__link"
-        aria-haspopup="true"
-        aria-expanded="false"
-      >
-        Demos
-        {%- render 'icon-system', icon: 'chevron-down', size: 16 -%}
-      </a>
-      <div class="mega-menu__dropdown {% if menu_style == 'full-width' %}mega-menu__dropdown--full{% endif %}" role="region">
-        <div class="{% if menu_style == 'full-width' %}page-width mega-menu__grid{% endif %}">
-          <ul class="mega-menu__sub-list" role="list">
-            <li class="mega-menu__sub-item">
-              <a href="{{ routes.root_url }}#sections" class="mega-menu__sub-link">Demo Hub: Sections (Home)</a>
-            </li>
-            <li class="mega-menu__sub-item">
-              <a href="{{ routes.root_url }}#cards" class="mega-menu__sub-link">Demo Hub: Cards &amp; Buttons (Home)</a>
-            </li>
-            <li class="mega-menu__sub-item">
-              <a href="{{ routes.root_url }}#snippets" class="mega-menu__sub-link">Demo Hub: UI Snippets (Home)</a>
-            </li>
-            <li class="mega-menu__sub-item">
-              <a href="/pages/demo-sections" class="mega-menu__sub-link">Page 1: All Sections</a>
-            </li>
-            <li class="mega-menu__sub-item">
-              <a href="/pages/demo-blocks" class="mega-menu__sub-link">Page 2: 20 Theme Blocks</a>
-            </li>
-            <li class="mega-menu__sub-item">
-              <a href="/pages/demo-ui-kit" class="mega-menu__sub-link">Page 3: UI Snippets Kit</a>
-            </li>
-            <li class="mega-menu__sub-item">
-              <a href="/pages/wishlist" class="mega-menu__sub-link">Wishlist Page</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </li>
-  {%- endif -%}
 </ul>

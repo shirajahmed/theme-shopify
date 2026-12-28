@@ -479,6 +479,23 @@
   gap: 0.625rem;
 }
 
+.cart-upsells__list--slider {
+  flex-direction: row;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+}
+
+.cart-upsells__list--slider::-webkit-scrollbar {
+  display: none;
+}
+
+.cart-upsells__list--slider .cart-upsells__item {
+  flex: 0 0 15.5rem;
+  scroll-snap-align: start;
+}
+
 .cart-upsells__item {
   display: flex;
   align-items: center;

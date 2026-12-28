@@ -27,7 +27,7 @@
         {{ 'sections.cart.upsells_title' | t }}
       {%- endif -%}
     </h3>
-    <div class="cart-upsells__list">
+    <div class="cart-upsells__list{% if settings.cart_upsells_layout == 'slider' %} cart-upsells__list--slider{% endif %}">
       <template x-for="prod in upsells" :key="prod.id">
         <div class="cart-upsells__item">
           <img

@@ -15,6 +15,9 @@
           price: {{ variant.price }},
           available: {{ variant.available | json | escape }},
           url: {{ variant.url | json | escape }},
+          min: {{ variant.quantity_rule.min | default: 1 }},
+          max: {{ variant.quantity_rule.max | default: null | json | escape }},
+          step: {{ variant.quantity_rule.increment | default: 1 }},
           qty: 0
         },
       {%- endfor -%}
@@ -69,8 +72,17 @@
               <td>
                 <div class="quantity-selector">
                   <button type="button" class="quantity-selector__btn" @click="decrement(row)" aria-label="Decrease">-</button>
-                  <input type="number" min="0" class="quantity-selector__input" x-model.number="row.qty" :disabled="!row.available" aria-label="Quantity">
-                  <button type="button" class="quantity-selector__btn" @click="if (row.available) row.qty++" aria-label="Increase">+</button>
+                  <input
+                    type="number"
+                    min="0"
+                    :max="row.max || null"
+                    :step="row.step || 1"
+                    class="quantity-selector__input"
+                    x-model.number="row.qty"
+                    :disabled="!row.available"
+                    aria-label="Quantity"
+                  >
+                  <button type="button" class="quantity-selector__btn" @click="increment(row)" aria-label="Increase">+</button>
                 </div>
               </td>
               <td x-text="formatMoney((row.qty || 0) * row.price)"></td>

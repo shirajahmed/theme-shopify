@@ -62,6 +62,7 @@
     "cart_upsells_source": "smart",
     "cart_upsells_limit": 4,
     "cart_upsells_show_when_empty": true,
+    "cart_upsells_layout": "list",
     "enable_wishlist": true
   },
   "presets": {

@@ -20,6 +20,9 @@ interface QuickOrderRow {
   price: number;
   available: boolean;
   url: string;
+  min?: number;
+  max?: number | null;
+  step?: number;
   qty: number;
 }
 
@@ -730,7 +733,19 @@ export function registerAlpineComponents(): void {
       return this.rows.reduce((sum, r) => sum + Number(r.qty || 0) * r.price, 0);
     },
     decrement(row: QuickOrderRow) {
-      if (Number(row.qty) > 0) row.qty = Number(row.qty) - 1;
+      const step = Math.max(1, Number(row.step || 1));
+      const min = Math.max(1, Number(row.min || 1));
+      const cur = Number(row.qty || 0);
+      if (cur <= 0) return;
+      row.qty = cur <= min ? 0 : Math.max(0, cur - step);
+    },
+    increment(row: QuickOrderRow) {
+      if (!row.available) return;
+      const step = Math.max(1, Number(row.step || 1));
+      const min = Math.max(1, Number(row.min || 1));
+      const cur = Number(row.qty || 0);
+      const next = cur === 0 ? min : cur + step;
+      row.qty = row.max ? Math.min(Number(row.max), next) : next;
     },
     formatMoney(cents: number): string {
       return formatMoney(cents);

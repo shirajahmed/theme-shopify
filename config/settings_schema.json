@@ -578,6 +578,16 @@
         "id": "cart_upsells_show_when_empty",
         "label": "Show featured products when cart is empty",
         "default": true
+      },
+      {
+        "type": "select",
+        "id": "cart_upsells_layout",
+        "label": "Upsell layout",
+        "options": [
+          { "value": "list", "label": "Vertical list" },
+          { "value": "slider", "label": "Horizontal slider" }
+        ],
+        "default": "list"
       }
     ]
   },

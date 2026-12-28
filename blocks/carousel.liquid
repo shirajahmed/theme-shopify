@@ -1,0 +1,20 @@
+{%- comment -%} Theme Block: carousel — Standalone horizontal scroll-snap carousel container supporting @theme and @app blocks {%- endcomment -%}
+<div class="theme-block-carousel" {{ block.shopify_attributes }}>
+  <div class="theme-block-carousel__track" style="gap: {{ block.settings.gap | default: 16 }}px;">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Carousel",
+  "settings": [
+    { "type": "range", "id": "gap", "label": "Gap between slides", "min": 8, "max": 40, "step": 4, "unit": "px", "default": 16 }
+  ],
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" }
+  ],
+  "presets": [{ "name": "Carousel" }]
+}
+{% endschema %}

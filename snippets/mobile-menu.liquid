@@ -80,40 +80,6 @@
             {%- endif -%}
           </li>
         {%- endfor -%}
-
-        {%- if show_demo_menu -%}
-          <li class="mobile-menu__item">
-            <details class="mobile-menu__details" open>
-              <summary class="mobile-menu__link mobile-menu__link--parent">
-                Demos
-                {%- render 'icon-system', icon: 'chevron-down', size: 16 -%}
-              </summary>
-              <ul class="mobile-menu__sub-list" role="list">
-                <li>
-                  <a href="{{ routes.root_url }}#sections" class="mobile-menu__sub-link" @click="closeMenu()">Demo Hub: Sections (Home)</a>
-                </li>
-                <li>
-                  <a href="{{ routes.root_url }}#cards" class="mobile-menu__sub-link" @click="closeMenu()">Demo Hub: Cards &amp; Buttons (Home)</a>
-                </li>
-                <li>
-                  <a href="{{ routes.root_url }}#snippets" class="mobile-menu__sub-link" @click="closeMenu()">Demo Hub: UI Snippets (Home)</a>
-                </li>
-                <li>
-                  <a href="/pages/demo-sections" class="mobile-menu__sub-link">Page 1: All Sections</a>
-                </li>
-                <li>
-                  <a href="/pages/demo-blocks" class="mobile-menu__sub-link">Page 2: 20 Theme Blocks</a>
-                </li>
-                <li>
-                  <a href="/pages/demo-ui-kit" class="mobile-menu__sub-link">Page 3: UI Snippets Kit</a>
-                </li>
-                <li>
-                  <a href="/pages/wishlist" class="mobile-menu__sub-link">Wishlist Page</a>
-                </li>
-              </ul>
-            </details>
-          </li>
-        {%- endif -%}
       </ul>
     </nav>
 
