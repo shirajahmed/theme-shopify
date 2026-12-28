@@ -200,6 +200,9 @@
               {%- endif -%}
 
             {%- when 'quantity_selector' -%}
+              {%- assign qty_rule = current_variant.quantity_rule -%}
+              {%- assign qty_min = qty_rule.min | default: 1 -%}
+              {%- assign qty_step = qty_rule.increment | default: 1 -%}
               <div class="product__quantity" {{ block.shopify_attributes }}>
                 <label class="field__label sr-only" for="quantity-{{ section.id }}">Quantity</label>
                 <div class="quantity-selector">
@@ -211,8 +214,10 @@
                     id="quantity-{{ section.id }}"
                     name="quantity"
                     form="{{ product_form_id }}"
-                    value="1"
-                    min="1"
+                    value="{{ qty_min }}"
+                    min="{{ qty_min }}"
+                    {% if qty_rule.max != nil %}max="{{ qty_rule.max }}"{% endif %}
+                    step="{{ qty_step }}"
                     class="quantity-selector__input"
                     aria-label="Quantity"
                   >
@@ -220,6 +225,39 @@
                     {%- render 'icon-system', icon: 'plus', size: 16 -%}
                   </button>
                 </div>
+
+                {%- if qty_rule.increment > 1 or qty_rule.min > 1 or qty_rule.max != nil -%}
+                  <p class="text-xs text-muted mt-1">
+                    {%- if qty_rule.min > 1 -%}Min {{ qty_rule.min }}{%- endif -%}
+                    {%- if qty_rule.max != nil -%}{% if qty_rule.min > 1 %} &middot; {% endif %}Max {{ qty_rule.max }}{%- endif -%}
+                    {%- if qty_rule.increment > 1 -%}{% if qty_rule.min > 1 or qty_rule.max != nil %} &middot; {% endif %}Increments of {{ qty_rule.increment }}{%- endif -%}
+                  </p>
+                {%- endif -%}
+
+                {%- if current_variant.quantity_price_breaks.size > 0 -%}
+                  <div class="ui-table-wrap mt-3">
+                    <table class="ui-table" aria-label="Volume pricing tiers">
+                      <thead>
+                        <tr>
+                          <th>Quantity</th>
+                          <th>Price each</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>{{ qty_min }}+</td>
+                          <td>{{ current_variant.price | money }}</td>
+                        </tr>
+                        {%- for price_break in current_variant.quantity_price_breaks -%}
+                          <tr>
+                            <td>{{ price_break.minimum_quantity }}+</td>
+                            <td>{{ price_break.price | money }}</td>
+                          </tr>
+                        {%- endfor -%}
+                      </tbody>
+                    </table>
+                  </div>
+                {%- endif -%}
               </div>
 
             {%- when 'buy_buttons' -%}
