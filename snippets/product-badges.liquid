@@ -19,10 +19,18 @@
   if days_old < 30
     assign is_new = true
   endif
+
+  assign is_preorder = false
+  if product.tags contains 'pre-order' or product.metafields.custom.pre_order == true
+    assign is_preorder = true
+  endif
 -%}
 
-{%- if is_sold_out or is_on_sale or is_new -%}
+{%- if is_sold_out or is_on_sale or is_new or is_preorder -%}
   <div class="product-badges product-badges--{{ settings.badge_style | default: 'rounded' }}" aria-hidden="true">
+    {%- if is_preorder -%}
+      <span class="badge badge-custom">{{ 'products.product.pre_order' | t }}</span>
+    {%- endif -%}
     {%- if is_sold_out -%}
       <span class="badge badge-sold-out">{{ 'products.product.sold_out' | t }}</span>
     {%- elsif is_on_sale -%}
