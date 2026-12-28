@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "custom.overlay",
+  "name": "Overlay group",
+  "sections": {
+    "cart-drawer": {
+      "type": "cart-drawer",
+      "settings": {}
+    },
+    "wishlist-drawer": {
+      "type": "wishlist-drawer",
+      "settings": {}
+    },
+    "predictive-search": {
+      "type": "predictive-search",
+      "settings": {}
+    },
+    "quick-view": {
+      "type": "quick-view",
+      "settings": {}
+    },
+    "promo-popup": {
+      "type": "promo-popup",
+      "settings": {
+        "enabled": false
+      }
+    },
+    "cookie-consent": {
+      "type": "cookie-consent",
+      "settings": {
+        "enabled": false
+      }
+    },
+    "age-gate": {
+      "type": "age-gate",
+      "settings": {
+        "enabled": false
+      }
+    },
+    "ai-assistant": {
+      "type": "ai-assistant",
+      "settings": {
+        "enabled": false
+      }
+    },
+    "floating-actions": {
+      "type": "floating-actions",
+      "settings": {
+        "enable_back_to_top": true,
+        "enable_speed_dial": false
+      }
+    }
+  },
+  "order": [
+    "cart-drawer",
+    "wishlist-drawer",
+    "predictive-search",
+    "quick-view",
+    "promo-popup",
+    "cookie-consent",
+    "age-gate",
+    "ai-assistant",
+    "floating-actions"
+  ]
+}

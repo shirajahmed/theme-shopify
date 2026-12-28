@@ -116,5 +116,31 @@
         {%- endif -%}
       </ul>
     </nav>
+
+    <div class="mobile-menu__footer">
+      <div class="mobile-menu__footer-row">
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="mobile-menu__footer-link"
+          @click="closeMenu()"
+        >
+          {%- render 'icon-system', icon: 'account', size: 18 -%}
+          <span>{%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.login.title' | t }}{%- endif -%}</span>
+        </a>
+        {%- if settings.show_theme_toggle -%}
+          {%- render 'theme-toggle' -%}
+        {%- endif -%}
+      </div>
+      {%- if settings.enable_wishlist -%}
+        <button
+          type="button"
+          class="mobile-menu__footer-link"
+          @click="closeMenu(); $dispatch('wishlist-open')"
+        >
+          {%- render 'icon-system', icon: 'heart', size: 18 -%}
+          <span>{{ 'sections.wishlist.title' | t }} (<span x-text="$store.wishlist.count"></span>)</span>
+        </button>
+      {%- endif -%}
+    </div>
   </div>
 </div>

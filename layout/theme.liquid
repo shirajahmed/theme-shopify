@@ -89,15 +89,8 @@
 
     {%- sections 'footer-group' -%}
 
-    {%- comment -%} Cart & Wishlist drawers rendered outside main flow for z-index/focus {%- endcomment -%}
-    {%- section 'cart-drawer' -%}
-    {%- section 'wishlist-drawer' -%}
-
-    {%- comment -%} Predictive search overlay {%- endcomment -%}
-    {%- section 'predictive-search' -%}
-
-    {%- comment -%} Quick view modal & global portals {%- endcomment -%}
-    {%- section 'quick-view' -%}
+    {%- comment -%} Overlays, drawers, search, quick view & popups managed via Section Group {%- endcomment -%}
+    {%- sections 'overlay-group' -%}
     <div id="modal-portal" aria-live="polite"></div>
     {%- render 'ui-toast' -%}
   </body>
