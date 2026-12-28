@@ -16,7 +16,7 @@
     {%- for loop_copy in (1..2) -%}
       <div class="marquee-section__group" {% if loop_copy == 2 %}aria-hidden="true"{% endif %}>
         {%- for block in section.blocks -%}
-          <span class="marquee-section__item" {{ block.shopify_attributes }}>
+          <span class="marquee-section__item"{% if loop_copy == 1 %} {{ block.shopify_attributes }}{% endif %}>
             {{ block.settings.text | escape }}
           </span>
           <span class="marquee-section__sep" aria-hidden="true">{{ section.settings.separator | escape }}</span>

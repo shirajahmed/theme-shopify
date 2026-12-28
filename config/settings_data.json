@@ -45,7 +45,7 @@
     "container_padding_x": 24,
     "grid_columns_desktop": 4,
     "grid_columns_tablet": 3,
-    "grid_columns_mobile": 2,
+    "grid_columns_mobile": "2",
     "grid_gutter_x": 24,
     "grid_gutter_y": 28,
     "z_index_base": 0,
