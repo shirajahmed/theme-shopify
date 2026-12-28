@@ -1,0 +1,108 @@
+{%- comment -%}
+  Section: data-table
+  Customizable responsive comparison / specification table with 3 style variants
+  (striped, bordered, minimal) and optional figure caption.
+{%- endcomment -%}
+
+<section
+  class="data-table-section section-spacing section-scheme--{{ section.settings.color_scheme | default: 'default' }}"
+  aria-labelledby="data-table-{{ section.id }}"
+>
+  <div class="{% if section.settings.narrow %}narrow-width{% else %}page-width{% endif %}">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header">
+        <h2 id="data-table-{{ section.id }}" class="section-header__title">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="section-header__subtitle">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <figure class="data-table-figure">
+      <div class="ui-table-wrap data-table--{{ section.settings.style_variant | default: 'bordered' }}">
+        <table class="ui-table">
+          {%- if section.settings.col_1_heading != blank or section.settings.col_2_heading != blank or section.settings.col_3_heading != blank -%}
+            <thead>
+              <tr>
+                {%- if section.settings.col_1_heading != blank -%}<th>{{ section.settings.col_1_heading | escape }}</th>{%- endif -%}
+                {%- if section.settings.col_2_heading != blank -%}<th>{{ section.settings.col_2_heading | escape }}</th>{%- endif -%}
+                {%- if section.settings.col_3_heading != blank -%}<th>{{ section.settings.col_3_heading | escape }}</th>{%- endif -%}
+                {%- if section.settings.col_4_heading != blank -%}<th>{{ section.settings.col_4_heading | escape }}</th>{%- endif -%}
+              </tr>
+            </thead>
+          {%- endif -%}
+          <tbody>
+            {%- for block in section.blocks -%}
+              <tr {{ block.shopify_attributes }}>
+                {%- if section.settings.col_1_heading != blank -%}<td>{{ block.settings.col_1 | escape }}</td>{%- endif -%}
+                {%- if section.settings.col_2_heading != blank -%}<td>{{ block.settings.col_2 | escape }}</td>{%- endif -%}
+                {%- if section.settings.col_3_heading != blank -%}<td>{{ block.settings.col_3 | escape }}</td>{%- endif -%}
+                {%- if section.settings.col_4_heading != blank -%}<td>{{ block.settings.col_4 | escape }}</td>{%- endif -%}
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      {%- if section.settings.caption != blank -%}
+        <figcaption class="figure__caption">{{ section.settings.caption | escape }}</figcaption>
+      {%- endif -%}
+    </figure>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customizable table",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style_variant",
+      "label": "Table style variant",
+      "options": [
+        { "value": "bordered", "label": "Bordered" },
+        { "value": "striped", "label": "Striped rows" },
+        { "value": "minimal", "label": "Minimal horizontal lines" }
+      ],
+      "default": "bordered"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "default", "label": "White" },
+        { "value": "surface", "label": "Light gray" },
+        { "value": "dark", "label": "Black (inverted)" }
+      ],
+      "default": "default"
+    },
+    { "type": "checkbox", "id": "narrow", "label": "Use narrow container", "default": false },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Specifications" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    { "type": "text", "id": "col_1_heading", "label": "Column 1 heading", "default": "Feature" },
+    { "type": "text", "id": "col_2_heading", "label": "Column 2 heading", "default": "Standard" },
+    { "type": "text", "id": "col_3_heading", "label": "Column 3 heading", "default": "Pro" },
+    { "type": "text", "id": "col_4_heading", "label": "Column 4 heading (optional)" },
+    { "type": "text", "id": "caption", "label": "Figure caption (optional)" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Table row",
+      "settings": [
+        { "type": "text", "id": "col_1", "label": "Column 1", "default": "Material" },
+        { "type": "text", "id": "col_2", "label": "Column 2", "default": "Cotton" },
+        { "type": "text", "id": "col_3", "label": "Column 3", "default": "Organic Cotton" },
+        { "type": "text", "id": "col_4", "label": "Column 4" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customizable table",
+      "blocks": [{ "type": "row" }, { "type": "row" }, { "type": "row" }]
+    }
+  ]
+}
+{% endschema %}

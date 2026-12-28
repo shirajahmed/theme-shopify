@@ -1770,3 +1770,16 @@
     flex-shrink: 0;
   }
 }
+/* Customizable Data Table Variants */
+.data-table--striped tbody tr:nth-child(even) td {
+  background: rgb(var(--color-surface));
+}
+
+.data-table--minimal {
+  border: none;
+  border-radius: 0;
+}
+
+.data-table--minimal th {
+  background: transparent;
+}

@@ -78,3 +78,15 @@ p:last-child {
   padding-left: 1.5rem;
   margin-bottom: 1em;
 }
+/* Figures & captions */
+figure {
+  margin: 0;
+}
+
+figcaption,
+.figure__caption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: rgb(var(--color-muted));
+  line-height: 1.5;
+}
