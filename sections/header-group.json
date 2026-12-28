@@ -17,7 +17,28 @@
     },
     "header": {
       "type": "header",
-      "settings": {}
+      "blocks": {
+        "promo-outerwear": {
+          "type": "mega_promo",
+          "settings": {
+            "menu_label": "Shop",
+            "title": "Winter Outerwear",
+            "link": "/collections/outerwear"
+          }
+        },
+        "promo-carry": {
+          "type": "mega_promo",
+          "settings": {
+            "menu_label": "Shop",
+            "title": "Structured Carry",
+            "link": "/collections/accessories"
+          }
+        }
+      },
+      "block_order": ["promo-outerwear", "promo-carry"],
+      "settings": {
+        "mega_menu_style": "full-width"
+      }
     }
   },
   "order": ["announcement-bar", "header"]
