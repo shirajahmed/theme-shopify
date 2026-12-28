@@ -10,8 +10,8 @@
 -%}
 
 <div
-  class="theme-block-group theme-block-group--{{ block.settings.direction }}"
-  style="gap: {{ block.settings.gap }}px; align-items: {{ block.settings.align }}; justify-content: {{ block.settings.justify }}; {{ bg_style }}"
+  class="theme-block-group theme-block-group--{{ block.settings.direction }} u-text-{{ block.settings.text_align | default: 'left' }} u-overflow-{{ block.settings.overflow | default: 'visible' }} u-shadow-{{ block.settings.shadow | default: 'none' }} {{ block.settings.custom_class | escape }}"
+  style="gap: {{ block.settings.gap }}px; align-items: {{ block.settings.align }}; justify-content: {{ block.settings.justify }}; opacity: {{ block.settings.opacity | default: 100 | divided_by: 100.0 }};{% if block.settings.z_index > 0 %} position: relative; z-index: {{ block.settings.z_index }};{% endif %} {{ bg_style }}"
   {{ block.shopify_attributes }}
 >
   {% content_for 'blocks' %}
@@ -59,7 +59,44 @@
     { "type": "color", "id": "bg_color", "label": "Background color", "default": "#f6f6f6" },
     { "type": "range", "id": "padding", "label": "Padding", "min": 0, "max": 48, "step": 4, "unit": "px", "default": 24 },
     { "type": "range", "id": "border_radius", "label": "Corner radius", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 4 },
-    { "type": "checkbox", "id": "show_border", "label": "Show border", "default": false }
+    { "type": "checkbox", "id": "show_border", "label": "Show border", "default": false },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "shadow",
+      "label": "Shadow",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "sm", "label": "Small" },
+        { "value": "md", "label": "Medium" },
+        { "value": "lg", "label": "Large" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "overflow",
+      "label": "Overflow",
+      "options": [
+        { "value": "visible", "label": "Visible" },
+        { "value": "hidden", "label": "Hidden" },
+        { "value": "auto", "label": "Auto scroll" }
+      ],
+      "default": "visible"
+    },
+    { "type": "range", "id": "opacity", "label": "Opacity", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "z_index", "label": "Z-index (0 = auto)", "min": 0, "max": 500, "step": 10, "default": 0 },
+    { "type": "text", "id": "custom_class", "label": "Custom CSS / Utility classes (e.g. .u-*)" }
   ],
   "blocks": [
     { "type": "@theme" },

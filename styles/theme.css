@@ -29,6 +29,7 @@
 @import url('./components/ui.css');
 /* Utilities */
 @import url('./utilities/layout.css');
+@import url('./utilities/design-utilities.css');
 @import url('./utilities/sr-only.css');
 @import url('./utilities/print.css');
 
