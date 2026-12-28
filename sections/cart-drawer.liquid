@@ -198,32 +198,29 @@
     </div>
 
     <div class="cart-drawer__footer" id="cart-drawer-footer">
-      {%- if cart.total_discount > 0 -%}
-        <div class="cart-drawer__savings">
-          <span>{{ 'sections.cart.discounts_label' | t }}</span>
-          <span class="cart-drawer__savings-amount">-{{ cart.total_discount | money }}</span>
+      {%- if cart.item_count > 0 -%}
+        {%- if cart.total_discount > 0 -%}
+          <div class="cart-drawer__savings">
+            <span>{{ 'sections.cart.discounts_label' | t }}</span>
+            <span class="cart-drawer__savings-amount">-{{ cart.total_discount | money }}</span>
+          </div>
+        {%- endif -%}
+
+        <div class="cart-drawer__subtotal">
+          <span>{{ 'sections.cart.subtotal' | t }}</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <div class="cart-drawer__cta-row">
+          <a href="{{ routes.cart_url }}" class="btn btn-secondary btn-full">
+            {{ 'sections.cart.view_cart' | t }}
+          </a>
+          <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__checkout-form">
+            <button type="submit" name="checkout" class="btn btn-primary btn-full">
+              {{ 'sections.cart.checkout' | t }}
+            </button>
+          </form>
         </div>
       {%- endif -%}
-
-      <div class="cart-drawer__subtotal">
-        <span>{{ 'sections.cart.subtotal' | t }}</span>
-        <span>{{ cart.total_price | money }}</span>
-      </div>
-      <div class="cart-drawer__cta-row">
-        <a href="{{ routes.cart_url }}" class="btn btn-secondary btn-full">
-          {{ 'sections.cart.view_cart' | t }}
-        </a>
-        <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__checkout-form">
-          <button
-            type="submit"
-            name="checkout"
-            class="btn btn-primary btn-full"
-            {% if cart.item_count == 0 %}disabled aria-disabled="true"{% endif %}
-          >
-            {{ 'sections.cart.checkout' | t }}
-          </button>
-        </form>
-      </div>
     </div>
   </div>
 </div>

@@ -165,6 +165,10 @@
   flex-shrink: 0;
 }
 
+.cart-drawer__footer:empty {
+  display: none;
+}
+
 .cart-drawer__subtotal {
   display: flex;
   justify-content: space-between;
