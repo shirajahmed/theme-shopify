@@ -1264,4 +1264,36 @@ export function registerAlpineComponents(): void {
       obs.observe(host.$el);
     },
   }));
+
+  Alpine.data('scrollSpy', () => ({
+    activeId: '',
+    init() {
+      const root = (this as unknown as { $el?: HTMLElement }).$el;
+      if (!root) return;
+      const links = Array.from(root.querySelectorAll<HTMLElement>('[data-spy-target]'));
+      const ids = links.map(l => l.dataset.spyTarget || '').filter(Boolean);
+      if (!ids.length) return;
+      this.activeId = ids[0];
+      if (!('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver(
+        entries => {
+          const visible = entries.filter(e => e.isIntersecting);
+          if (visible.length) {
+            this.activeId = visible[0].target.id;
+          }
+        },
+        { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+      );
+      ids.forEach(id => {
+        const target = document.getElementById(id);
+        if (target) obs.observe(target);
+      });
+    },
+    scrollTo(id: string) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      this.activeId = id;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+  }));
 }

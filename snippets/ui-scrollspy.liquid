@@ -1,0 +1,36 @@
+{%- comment -%}
+  Snippet: ui-scrollspy
+  Accessible sticky section navigation powered by IntersectionObserver (scrollSpy Alpine component).
+  Usage: {%- render 'ui-scrollspy', items: 'overview:Overview|specs:Specifications|reviews:Reviews' -%}
+{%- endcomment -%}
+
+{%- if items != blank -%}
+  {%- assign entries = items | split: '|' -%}
+  <nav
+    class="ui-scrollspy ui-scrollspy--{{ style_variant | default: 'underline' }}"
+    aria-label="{{ label | default: 'On this page' | escape }}"
+    x-data="scrollSpy"
+  >
+    <ul class="ui-scrollspy__list" role="list">
+      {%- for entry in entries -%}
+        {%- assign parts = entry | split: ':' -%}
+        {%- if parts.size == 2 -%}
+          {%- assign target_id = parts[0] | strip -%}
+          {%- assign target_label = parts[1] | strip -%}
+          <li>
+            <a
+              href="#{{ target_id }}"
+              class="ui-scrollspy__link"
+              data-spy-target="{{ target_id }}"
+              :class="{ 'is-active': activeId === {{ target_id | json | escape }} }"
+              :aria-current="activeId === {{ target_id | json | escape }} ? 'location' : null"
+              @click.prevent="scrollTo({{ target_id | json | escape }})"
+            >
+              {{ target_label | escape }}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}

@@ -1,0 +1,70 @@
+{%- comment -%} Theme Block: list-group — Stacked list group with 3 variants (bordered, flush, striped) and optional badges/links {%- endcomment -%}
+<ul
+  class="ui-list-group ui-list-group--{{ block.settings.style_variant | default: 'bordered' }}"
+  {{ block.shopify_attributes }}
+>
+  {%- for i in (1..5) -%}
+    {%- assign label_key = 'item_' | append: i | append: '_label' -%}
+    {%- assign badge_key = 'item_' | append: i | append: '_badge' -%}
+    {%- assign link_key = 'item_' | append: i | append: '_link' -%}
+    {%- assign item_label = block.settings[label_key] -%}
+    {%- assign item_badge = block.settings[badge_key] -%}
+    {%- assign item_link = block.settings[link_key] -%}
+
+    {%- if item_label != blank -%}
+      <li class="ui-list-group__item{% if forloop.first and block.settings.highlight_first %} is-active{% endif %}">
+        {%- if item_link != blank -%}
+          <a href="{{ item_link }}" class="ui-list-group__link">
+            <span>{{ item_label | escape }}</span>
+            {%- if item_badge != blank -%}
+              <span class="ui-chip">{{ item_badge | escape }}</span>
+            {%- endif -%}
+          </a>
+        {%- else -%}
+          <div class="ui-list-group__link">
+            <span>{{ item_label | escape }}</span>
+            {%- if item_badge != blank -%}
+              <span class="ui-chip">{{ item_badge | escape }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+
+{% schema %}
+{
+  "name": "List group",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style_variant",
+      "label": "Style variant",
+      "options": [
+        { "value": "bordered", "label": "Bordered card" },
+        { "value": "flush", "label": "Flush (horizontal lines only)" },
+        { "value": "striped", "label": "Striped rows" }
+      ],
+      "default": "bordered"
+    },
+    { "type": "checkbox", "id": "highlight_first", "label": "Highlight first item", "default": false },
+    { "type": "text", "id": "item_1_label", "label": "Item 1 label", "default": "Free Express Shipping" },
+    { "type": "text", "id": "item_1_badge", "label": "Item 1 badge" },
+    { "type": "url", "id": "item_1_link", "label": "Item 1 link" },
+    { "type": "text", "id": "item_2_label", "label": "Item 2 label", "default": "30-Day Hassle-Free Returns" },
+    { "type": "text", "id": "item_2_badge", "label": "Item 2 badge" },
+    { "type": "url", "id": "item_2_link", "label": "Item 2 link" },
+    { "type": "text", "id": "item_3_label", "label": "Item 3 label", "default": "2-Year Product Warranty" },
+    { "type": "text", "id": "item_3_badge", "label": "Item 3 badge" },
+    { "type": "url", "id": "item_3_link", "label": "Item 3 link" },
+    { "type": "text", "id": "item_4_label", "label": "Item 4 label" },
+    { "type": "text", "id": "item_4_badge", "label": "Item 4 badge" },
+    { "type": "url", "id": "item_4_link", "label": "Item 4 link" },
+    { "type": "text", "id": "item_5_label", "label": "Item 5 label" },
+    { "type": "text", "id": "item_5_badge", "label": "Item 5 badge" },
+    { "type": "url", "id": "item_5_link", "label": "Item 5 link" }
+  ],
+  "presets": [{ "name": "List group" }]
+}
+{% endschema %}

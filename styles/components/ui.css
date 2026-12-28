@@ -563,3 +563,114 @@
   color: rgb(var(--color-foreground));
   border: 1px solid rgb(var(--color-border));
 }
+/* List Group (bordered, flush, striped) */
+.ui-list-group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ui-list-group--bordered {
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-card, var(--radius-md));
+  overflow: hidden;
+  background: rgb(var(--color-background));
+}
+
+.ui-list-group__item {
+  border-bottom: 1px solid rgb(var(--color-border));
+}
+
+.ui-list-group__item:last-child {
+  border-bottom: none;
+}
+
+.ui-list-group__item.is-active .ui-list-group__link {
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-background));
+}
+
+.ui-list-group--striped .ui-list-group__item:nth-child(even) {
+  background: rgb(var(--color-surface));
+}
+
+.ui-list-group__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-smooth);
+}
+
+a.ui-list-group__link:hover {
+  background: rgb(var(--color-surface));
+}
+/* Scrollspy Navigation */
+.ui-scrollspy {
+  position: sticky;
+  top: 4.5rem;
+  z-index: var(--z-sticky);
+  background: rgb(var(--color-background) / 92%);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgb(var(--color-border));
+}
+
+.ui-scrollspy__list {
+  display: flex;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.ui-scrollspy__list::-webkit-scrollbar {
+  display: none;
+}
+
+.ui-scrollspy__link {
+  display: inline-block;
+  padding-block: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(var(--color-muted));
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-smooth),
+    border-color var(--duration-fast) var(--ease-smooth);
+}
+
+.ui-scrollspy__link:hover,
+.ui-scrollspy__link.is-active {
+  color: rgb(var(--color-foreground));
+  border-bottom-color: rgb(var(--color-foreground));
+}
+
+.ui-scrollspy--pills {
+  border-bottom: none;
+}
+
+.ui-scrollspy--pills .ui-scrollspy__list {
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+}
+
+.ui-scrollspy--pills .ui-scrollspy__link {
+  padding: 0.4rem 0.875rem;
+  border-bottom: none;
+  border-radius: var(--radius-full);
+  background: rgb(var(--color-surface));
+}
+
+.ui-scrollspy--pills .ui-scrollspy__link.is-active {
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-background));
+}
