@@ -68,6 +68,12 @@
     {%- endif -%}
 
     <div class="header__actions">
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          <div class="header__app-block" {{ block.shopify_attributes }}>{% render block %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+
       {%- if settings.show_theme_toggle -%}
         {%- render 'theme-toggle' -%}
       {%- endif -%}
@@ -244,6 +250,7 @@
     }
   ],
   "blocks": [
+    { "type": "@app" },
     {
       "type": "mega_promo",
       "name": "Mega menu promo tile",

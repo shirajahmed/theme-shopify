@@ -1,0 +1,52 @@
+{%- comment -%} Theme Block: grid — Nested responsive CSS Grid container block supporting @theme and @app {%- endcomment -%}
+<div
+  class="theme-block-grid"
+  style="display: grid; grid-template-columns: repeat({{ block.settings.columns_desktop | default: 2 }}, minmax(0, 1fr)); gap: {{ block.settings.gap | default: 24 }}px; align-items: {{ block.settings.align | default: 'stretch' }};"
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between blocks",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Vertical alignment",
+      "options": [
+        { "value": "stretch", "label": "Stretch" },
+        { "value": "start", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Bottom" }
+      ],
+      "default": "stretch"
+    }
+  ],
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" }
+  ],
+  "presets": [{ "name": "Grid" }]
+}
+{% endschema %}
